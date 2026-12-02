@@ -68,7 +68,15 @@ const NAMES = new Set(["max", "ben", "lily", "anna", "sam", "maria", "lopez", "d
   // Beginner section (en-level-beginner.ts); "may", "rose" and "sock" are also common words, see OVERRIDES
   "alex", "amy", "dan", "eli", "ken", "mia",
   // Books section (en-books.ts); "ruby" only appears there as a name
-  "elsie", "finch", "hugo", "leon", "lin", "marcus", "ruby", "shaw"]);
+  "elsie", "finch", "hugo", "leon", "lin", "marcus", "ruby", "shaw",
+  // Story refresh (Dec 2026): characters in the rewritten and new graded stories
+  "adam", "adrian", "aisha", "amara", "ames", "ana", "anika", "barlow", "bev", "brenda", "callum", "carlos", "carter",
+  "chloe", "danny", "dave", "delgado", "dev", "dominic", "dorothy", "doug", "felix", "ferreira", "ffion", "fiona",
+  "gareth", "gary", "gerald", "gina", "gordon", "granger", "hannah", "harmon", "harriet", "hart", "henderson",
+  "hendersons", "jaya", "jess", "joan", "josh", "kai", "keith", "kenji", "kofi", "kowalski", "lauren", "leanne",
+  "liam", "linda", "lindqvist", "lucas", "lucia", "malhotra", "manuel", "marco", "mochi", "morgan", "nakamura",
+  "nathan", "okafor", "okonjo", "omar", "patel", "patricia", "phil", "rachel", "raj", "reyes", "rita", "rourke",
+  "sarah", "shah", "sharma", "sian", "stan", "tiago", "tobi", "toby", "tyler", "vanessa", "webb", "zara", "zoe"]);
 
 function short(translation) {
   const lines = translation.split("\\n").map((l) => l.replace(/\\r/g, "").trim())
@@ -111,6 +119,12 @@ const OVERRIDES = {
   lining: "n. 衬里，内衬；v. 排成行（line）", lettering: "n. 字体；（写或刻的）字", screening: "n. 放映（场次）；筛查",
   sanding: "v. 用砂纸打磨（sand）", fairness: "n. 公平，公正", batteries: "n. 电池（battery 的复数）",
   sweets: "n. 糖果（sweet 的复数）", ringing: "n. 铃声；v. 按铃，响（ring）",
+  // Story refresh (Dec 2026): names that are also words, a joke spelling, and place names
+  carol: "n. 颂歌；（也作人名）", jordan: "（人名）；n. 约旦", nonna: "n. （意大利语）奶奶", poppy: "n. 罂粟花；（也作人名）",
+  smoky: "a. 冒烟的，烟熏味的；（也作猫名）", jade: "n. 玉；（也作人名）", dendith: "（麻药下说不清的 dentist 牙医）",
+  llan: "（威尔士地名常见开头）", attendee: "n. 参加者，与会者", download: "v. 下载", eighties: "n. 八十年代（the eighties）",
+  emojis: "n. 表情符号（emoji 的复数）", la: "（唱歌时的）啦", osaka: "n. 大阪（日本城市）", recycling: "n. 回收利用",
+  "who've": "who have 的缩写", d: "（字母 D，如 4D 号公寓）", s: "（字母 S）", sardinha: "n. （葡萄牙语）沙丁鱼", casa: "n. （葡萄牙语、西班牙语）家，房子",
 };
 
 function lookup(key) {

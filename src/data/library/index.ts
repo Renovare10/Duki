@@ -18,16 +18,17 @@ import p12 from "./p12";
 import p13 from "./p13";
 import p14 from "./p14";
 import p15 from "./p15";
+import p16 from "./p16";
 
 /** Every pack file, including drafts still waiting for a hand rewrite. Checked by scripts/validate-library.mjs. */
-export const ALL_PACKS: LibraryPack[] = [p01, p02, p03, p04, p05, p06, p07, p08, p09, p10, p11, p12, p13, p14, p15];
+export const ALL_PACKS: LibraryPack[] = [p01, p02, p03, p04, p05, p06, p07, p08, p09, p10, p11, p12, p13, p14, p15, p16];
 
 /**
  * Packs shown in the app. Only packs that have been rewritten by hand go here
  * (append in order; never remove a pack once shipped, since progress is keyed by id).
- * All packs p01–p15 are rewritten and published.
+ * All packs p01–p16 are rewritten and published (p16: story refresh, Dec 2026).
  */
-export const PACKS: LibraryPack[] = [p01, p02, p03, p04, p05, p06, p07, p08, p09, p10, p11, p12, p13, p14, p15];
+export const PACKS: LibraryPack[] = [p01, p02, p03, p04, p05, p06, p07, p08, p09, p10, p11, p12, p13, p14, p15, p16];
 
 /** Topic tags for pack texts, keyed by text id. First topic is the main one. */
 export const LIBRARY_TOPICS: Record<string, string[]> = Object.fromEntries(

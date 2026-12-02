@@ -431,6 +431,48 @@ Her phone rings. It is her sister.
 
 The next afternoon, there is a knock at the door. This time, Ruth is on the other side. She gets up to let her sister in.`,
   },
+  {
+    ...original,
+    id: "en-l1-grandmas-new-phone", level: 1, title: "Grandma's New Phone",
+    blurb: "Grandma has a new phone. She calls me ten times before lunch.",
+    createdAt: 240_020,
+    body: `Grandma has a new phone. It is big and pink. She likes it a lot.
+
+At nine o'clock, my phone rings. It is Grandma.
+
+"Hello?" I say.
+
+No one talks. I can hear a radio and a cat.
+
+At ten o'clock, she calls again. Then at ten fifteen. Then at ten thirty.
+
+"Grandma!" I say. "Are you there?"
+
+"Oh!" she says. "Hello! How do I stop the phone? It is in my bag. It calls you all the time."
+
+I laugh. "Put it on the table, Grandma. Then come for lunch. I can help you."
+
+She comes for lunch. Her phone calls me from the bus.`,
+  },
+  {
+    ...original,
+    id: "en-l2-not-my-cat", level: 2, title: "Not My Cat",
+    blurb: "A grey cat visits Sam every evening for dinner. Then Sam finds a note on its collar.",
+    createdAt: 240_021,
+    body: `Every evening at six, a grey cat comes to Sam's back door. It sits on the step and looks at him with big yellow eyes.
+
+"Are you hungry?" Sam asks. The cat says nothing, but it looks very hungry.
+
+So Sam gives it a little fish. The next day, he buys cat food. Soon the cat comes every evening. It eats, sleeps on his sofa for an hour and then goes home. Sam calls it Smoky.
+
+One evening, there is a small piece of paper on Smoky's collar. Sam opens it. It says:
+
+"Hello. His name is Toby. He lives at number eight with us. He is on a diet. The doctor says he is too fat. Please stop giving him dinner. He has dinner at our house too!"
+
+Sam laughs. He looks at the cat. The cat looks at the food.
+
+The next day, Sam writes a note too: "Sorry! Can Toby still visit? No food. Only the sofa."`,
+  },
 ];
 
 export const EN_BEGINNER_TOPICS: Record<string, string[]> = {
@@ -454,4 +496,6 @@ export const EN_BEGINNER_TOPICS: Record<string, string[]> = {
   "en-l2-the-library-bookmark": ["daily-life", "literature"],
   "en-l2-snow-on-the-phone": ["weather", "daily-life", "humor"],
   "en-l2-the-new-key": ["daily-life", "family", "feelings"],
+  "en-l1-grandmas-new-phone": ["family", "science", "humor"],
+  "en-l2-not-my-cat": ["nature", "humor", "daily-life"],
 };

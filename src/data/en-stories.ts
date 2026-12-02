@@ -212,87 +212,135 @@ When the boat came to collect him in autumn, the captain asked whether he had be
   },
   {
     id: "en-l8-the-apology", level: 8, title: "The Apology",
-    blurb: "Twenty years late, a letter that is harder to write than to send.",
-    topics: ["letters", "feelings", "family"],
-    body: `It took Robert three weeks and fourteen drafts to write a letter of fewer than two hundred words. The difficulty was not that he lacked something to say; it was that every version seemed either to excuse what he had done or to dramatize his regret until the apology became, somehow, about him.
+    blurb: "Twenty years after ruining his brother's wedding, Robert finally picks up the phone.",
+    topics: ["family", "feelings"],
+    body: `It took Robert three weeks and fourteen drafts to write a text message of fewer than fifty words. Every version sounded wrong. Some made excuses. Others were so dramatic that the apology seemed to be about him rather than his brother.
 
-Twenty years earlier, at his brother's wedding, he had given a speech that was intended to be funny and turned out to be cruel. He had been drinking, he had been jealous, and he had revealed, in front of two hundred guests, a secret his brother had told him in confidence. The marriage survived. The brothers' relationship, for all practical purposes, did not.
+Twenty years earlier, at his brother Paul's wedding, Robert had given the best man's speech. He had been nervous, and he had drunk four glasses of champagne to help. In the middle of the speech, trying to be funny, he had told two hundred guests about Paul's ex-girlfriend. The bride had left the room in tears. Paul had not spoken to him since.
 
-Over the years Robert had constructed a version of events in which the damage was mutual, in which his brother's coldness afterward was an overreaction that cancelled out the original offense. It was a comfortable story, and like most comfortable stories, it required him not to examine it too closely.
+Now their mother was ill, and the doctors were talking in careful voices. Robert knew that if he waited any longer, they might meet again for the first time at a funeral.
 
-What changed his mind was not a dramatic event but a minor one: his own son, at fourteen, repeating a friend's secret at the dinner table to get a laugh. Robert recognized the expression on the boy's face, that brief flash of power, and felt something close to nausea.
+In the end, he deleted all fourteen drafts and simply called.
 
-The letter he finally sent contained no explanations. It named what he had done, acknowledged that he could not undo it and asked for nothing in return. His brother's reply arrived a month later. It was a single page, cautious and unsentimental, and it ended with a suggestion that they meet for coffee. It was, Robert thought, considerably more than he deserved.`,
+Paul answered on the fourth ring. "Robert?" His voice was older, but it was the same.
+
+"I'm sorry," said Robert. "About the speech. About everything. I was an idiot, and I've been an idiot for twenty years for not saying so."
+
+There was a long silence. Robert could hear a television somewhere and a child laughing.
+
+"You know the worst part?" Paul said at last. "The speech was actually quite funny. Until that bit."
+
+Robert laughed, and then, to his surprise, found that he was crying.
+
+"Mum's asked for us both on Sunday," said Paul. "Can you come?"
+
+"Yes," said Robert. "Of course."
+
+"Good," said Paul. "And Robert? You're not giving a speech."`,
   },
   {
     id: "en-l8-the-algorithm", level: 8, title: "The Algorithm",
-    blurb: "A data scientist discovers what her model learned when no one was watching.",
-    topics: ["science", "work"],
-    body: `The model had performed brilliantly in every test. Trained on ten years of loan applications, it predicted which borrowers would repay with an accuracy that left the bank's executives visibly delighted. Priya, who had led the project, should have been delighted too.
+    blurb: "Priya's loan model is a huge success. Then she discovers what it learned on its own.",
+    topics: ["work", "science"],
+    body: `The model had passed every test. Trained on ten years of loan applications, it predicted which customers would repay with an accuracy that made the bank's directors visibly delighted. At the launch meeting, someone opened a bottle of champagne.
 
-Instead, she found herself unable to stop examining a pattern that appeared only when she sorted the results by postal code. Applicants from certain neighborhoods were rejected at noticeably higher rates, even when their incomes and credit histories were identical to those of approved applicants elsewhere.
+Priya, who had led the project, should have been delighted too. Instead, she could not stop looking at one strange pattern in the results.
 
-The model had never been given any information about race or ethnicity. It had not needed to. Postal codes, shopping habits and even the type of phone used to submit the application had allowed it to reconstruct, with uncomfortable precision, the very distinctions the law prohibited. It had learned the bank's history faithfully, including the parts of that history the bank would rather forget.
+Applicants from certain postcodes were rejected far more often than others, even when their incomes and credit histories were almost identical. Nobody had told the model to consider postcodes. She had removed them from the data herself. But the model had found other clues: the distance to the nearest branch, the type of phone used to apply, the time of day the form was completed.
 
-Her manager listened politely and then pointed out that the model was simply reflecting reality: those neighborhoods did, statistically, have higher default rates. Priya replied that the defaults themselves might be partly the consequence of decades of worse loan terms, a loop the model would now automate and accelerate.
+"It's learned where people live," she told her manager, Martin, the next morning. "And in this city, where people live tells you a lot about their background. We've built something that discriminates, and it's very good at hiding it."
 
-The meeting ended without a decision. That night she wrote a detailed report, attached the evidence and sent it not only to her manager but to the bank's compliance office. She was aware that this might be the end of her career at the bank. She was also aware that once the model went live, its decisions would be described, by everyone, as objective.`,
+Martin looked at the screen for a long time. "Can you prove it?"
+
+"Give me a week."
+
+It took her nine days. She tested the model with thousands of invented applicants who were identical except for the small details. The results were clear and impossible to ignore.
+
+Martin read her report twice. Then he took it to the directors, who were considerably less delighted than before.
+
+The launch was delayed by four months. Priya's team rebuilt the model and added regular checks for unfair patterns. It was slightly less accurate. It was also, for the first time, something she was proud of.
+
+At the second launch, nobody opened champagne. But the director shook her hand and said, "Thank you for spoiling our party."`,
   },
   {
-    id: "en-l9-the-cartographer", level: 9, title: "The Cartographer's Error",
-    blurb: "An invented island survives on maps for a century.",
-    topics: ["history", "science", "culture"],
-    body: `In 1874, an exhausted survey ship returning from the South Pacific recorded a small island at a position where, as later expeditions would establish, there was nothing but several thousand meters of open ocean. Whether the sighting was a bank of low cloud, a mass of floating pumice or simply the product of a navigator's fatigue, no one has ever determined.
+    id: "en-l9-the-cartographer", level: 9, title: "The Wedding Speech",
+    blurb: "The best man has written the perfect speech. His phone is at the bottom of a lake.",
+    topics: ["feelings", "humor", "family"],
+    body: `Callum had spent six weeks writing the best man's speech for his oldest friend, Josh, and it was, in his own modest opinion, a masterpiece. It had jokes that built gently towards a big laugh. It had a touching story about the summer they were twelve. It had a carefully timed pause before the final line, which he had practised in the bathroom mirror until his flatmate begged him to stop. He had saved it on his phone, because paper was for amateurs.
 
-What is remarkable is not the error itself, which was common enough in an era of sextants and dead reckoning, but its extraordinary persistence. The island was copied from chart to chart for over a century, acquiring along the way a name, an estimated area and, in one particularly imaginative atlas, a brief description of its vegetation. Mapmakers, reluctant to remove a feature that might endanger shipping if it did exist, preferred the cautious inclusion of a phantom to the risk of an omission.
+At three o'clock on the wedding day, during the photographs beside the lake, the photographer asked the groomsmen to jump in the air at the same time. Callum jumped. His phone did not jump with him. It slid out of his jacket pocket, bounced once on the wooden jetty and disappeared into the dark green water with a small, polite splash.
 
-Several vessels in the twentieth century reported searching for it without success, yet each failure was interpreted as a problem of inadequate searching rather than evidence of absence. The burden of proof, in effect, had been inverted: the island did not need to demonstrate its existence; its critics needed to demonstrate a negative, which is notoriously difficult to do at sea.
+For a moment, nobody moved. Then Josh, who had seen everything, started laughing so hard that the photographer had to wait for him to recover.
 
-It was finally removed in 1983, after a dedicated satellite survey. Even then, one publisher retained it for two further editions, apparently on the grounds that customers had come to expect it.
+"Tell me you've got a copy," said Josh's brother.
 
-Historians of science sometimes cite the episode as a parable about institutional inertia, and it certainly is one. But it also reveals something more sympathetic: the instinct to preserve, rather than discard, the uncertain testimony of people who had risked a great deal to bring it home.`,
+Callum did not have a copy.
+
+He spent the dinner in a state of quiet panic, trying to remember his jokes and finding that they had all gone into the lake with the phone. When the moment came, he stood up with nothing in his hands and two hundred faces looking at him.
+
+So he told the truth. He told them about the speech, the six weeks and the splash. Then he told them about Josh, not in carefully practised sentences, but simply, as he really was: loyal, hopeless with directions and the kindest person Callum knew.
+
+Afterwards, the bride's grandmother found him at the bar. "Best speech I've heard in fifty years," she said. "Lose your phone more often."`,
   },
   {
     id: "en-l9-the-understudy", level: 9, title: "The Understudy",
-    blurb: "Eight months of waiting in the wings, and one unforgiving night.",
+    blurb: "Claire has waited backstage for eight months. Tonight, it's finally her turn.",
     topics: ["arts", "work", "feelings"],
-    body: `For eight months, Claire had attended every performance of the play without once setting foot on stage. As the understudy for the lead role, she had memorized every line, every pause and every change of costume, rehearsing alone in an empty studio on Tuesday afternoons while the principal cast enjoyed their day off.
+    body: `For eight months, Claire had attended every performance of the play without once stepping onto the stage. As the understudy for the lead role, she had memorised every line, every movement and every change of costume. She rehearsed alone in an empty studio on Tuesday afternoons and watched every show from the side of the stage, mouthing the words in the dark.
 
-The job demanded an unusual kind of discipline: to prepare exhaustively for an opportunity that, in all likelihood, would never arrive, and to do so without wishing misfortune on a colleague whose health was the only obstacle between her and the role. Claire had become adept at suppressing the thought, though she could not entirely prevent it from surfacing in the half-second before the stage manager's daily phone call.
+The star of the show, an actress called Vanessa Hart, had never missed a single performance. She was famous for it. "Vanessa would perform with a broken leg," the director liked to say. Claire had begun to believe that she would spend her entire career watching from the side.
 
-The call that mattered came at half past five on a Saturday, ninety minutes before curtain. The lead actress had lost her voice entirely. Claire would go on.
+Then, on a wet Thursday in February, ten minutes before the curtain went up, the stage manager ran into the dressing room. "Vanessa's lost her voice," she said. "Completely. You're on."
 
-What surprised her afterward was how little she remembered. There were fragments: the unfamiliar heat of the lights, a cough from the third row during the long silence in the second act, the moment she realized she had skipped a line and the actor opposite her smoothly improvised a bridge. The rest had dissolved, as if her mind had been too occupied to keep records.
+Claire's hands began to shake so badly that she could not fasten her dress. A costume assistant did it for her, quickly and without speaking. Somewhere, a voice announced over the speakers that tonight the role would be played by Claire Morgan. She heard a small, disappointed sigh from the audience. It was the loneliest sound she had ever heard.
 
-The reviews, published two days later, did not mention her; the critics had attended the previous week. The lead actress returned on Tuesday, fully recovered, and thanked her warmly in the dressing room. Claire went back to her Tuesday rehearsals in the empty studio, a little more convinced than before that the work had been worth doing, and considerably less certain how to explain why.`,
+She walked onto the stage. The lights were much brighter than she had imagined. For one terrible second, her mind was completely empty.
+
+Then the other actor said his first line, and her own answer came back to her, as naturally as breathing.
+
+She did not remember much of the next two hours. She remembered the laughter in the second scene, which came earlier and louder than it ever did for Vanessa. She remembered the silence during the final speech.
+
+And she remembered the moment at the end, when the audience stood up, and somebody in the third row shouted her name.`,
   },
   {
-    id: "en-l10-on-boredom", level: 10, title: "In Defense of Boredom",
-    blurb: "An essay on the empty hours we have learned to fear.",
-    topics: ["culture", "feelings"],
-    body: `It has become almost a reflex to treat boredom as a technical problem, a gap in the schedule awaiting the appropriate application, podcast or notification. We fill the minutes at bus stops, in elevators and in the queues of supermarkets with a reliability that would have astonished earlier generations, for whom such intervals were simply part of the texture of ordinary life.
+    id: "en-l10-on-boredom", level: 10, title: "The Phone-Free Weekend",
+    blurb: "The Okafor family bets they can survive a weekend with no screens. Dad has a secret.",
+    topics: ["family", "science", "humor"],
+    body: `It began as a joke at Sunday lunch. Fourteen-year-old Ada complained that her parents were always on their phones, which was rich, her father pointed out, coming from someone who had once watched videos for six hours without blinking. The argument escalated until her mother, exasperated, proposed a challenge. Next weekend, from Friday at six until Sunday at six, nobody in the house would touch a phone, a tablet, a laptop or a television. The first person to break the rule would do the washing-up for a month.
 
-Yet there is a respectable tradition of thought, stretching from the moral philosophers of antiquity to contemporary psychologists, that regards boredom not as a defect to be eliminated but as a signal worth heeding. On this view, the restless discomfort of an unoccupied mind is less an absence than an invitation: a prompt to notice what we actually want, as opposed to what we have merely become accustomed to consuming.
+Everyone agreed, partly out of pride and partly because nobody believed the others would last.
 
-Several studies have suggested, with the caution such findings deserve, that people who have endured a deliberately tedious task subsequently perform better on tests of creative thinking. The proposed mechanism is intuitive enough. Deprived of external stimulation, the mind begins to wander, assembling unexpected associations from the materials it already possesses.
+On Friday evening, they placed four phones in a shoebox on top of the fridge. The silence that followed was strange and slightly alarming. Ada's younger brother, Tobi, walked from room to room as though he had lost something. Their mother picked up a novel she had been meaning to read for two years. Their father went into the garden and stared at it, then came back inside and asked, quite seriously, what people used to do on Friday nights before the internet. Nobody could remember.
 
-None of this is an argument for nostalgia. Previous eras were not more contemplative by virtue; they were merely short of alternatives, and plenty of people filled their empty hours with gossip, worry or drink. The point is rather that we have, for the first time, the means to abolish boredom almost entirely, and we have done so largely without asking whether it was performing any useful function.
+By Saturday morning, something unexpected was happening. They were talking. They played a board game that had been in the cupboard since Christmas, and Tobi won and was unbearable about it. They walked to the park and fed ducks. In the afternoon, Ada and her mother baked a cake, which collapsed, and they laughed until they cried.
 
-The experiment, if one wished to conduct it, is inexpensive. Leave the phone in a pocket for the duration of a single train journey and observe, without judgment, what the mind does with the time. The results may be uncomfortable. They are unlikely to be uninteresting.`,
+On Saturday night, at eleven, Ada came downstairs for a glass of water and found her father in the dark kitchen, standing very still beside the fridge.
+
+He was holding a small glowing rectangle.
+
+"It's the football scores," he whispered. "It was the cup final."
+
+Ada looked at him for a long, judicial moment. "One month," she said. "Starting tomorrow. And I want to know the score."`,
   },
   {
     id: "en-l10-the-inheritance", level: 10, title: "The Inheritance",
-    blurb: "Three siblings, one house, and the arithmetic of memory.",
-    topics: ["family", "literature"],
-    body: `The will was unambiguous, which, as the lawyer observed with professional melancholy, rarely prevents a dispute and occasionally provokes one. The house on Alder Lane was to be divided equally among the three children, who were by now in their fifties and had not occupied the same room, voluntarily, in over a decade.
+    blurb: "Three siblings who never agree must divide their mother's house. There's one condition.",
+    topics: ["family", "feelings", "humor"],
+    body: `The will was perfectly clear, which, as the lawyer observed with a tired smile, rarely prevents an argument and sometimes starts one. The house on Alder Lane was to be divided equally among the three children, who were now in their fifties and had not spent more than an hour in the same room, voluntarily, for over a decade.
 
-Margaret, the eldest, wanted to sell. She had nursed their mother through her final illness, commuting three hours each weekend, and regarded the house less as a repository of memories than as the scene of an exhausting and largely unacknowledged obligation. James, the middle child, wanted to keep it as a holiday home, a proposal his sisters suspected was inseparable from his recent and rather public financial difficulties. Ruth, the youngest, who lived abroad, claimed to want nothing but agreement, a position her siblings found both admirable and infuriating, since it allowed her to occupy the moral high ground without contributing anything to the negotiation.
+Margaret, the eldest, wanted to sell it immediately. She lived in London, worked long hours and had a mortgage. James, the middle child, wanted to keep it and rent it out, because property, he said, was the only sensible investment left. Ruth, the youngest, who lived ten minutes away and had looked after their mother for the last three years, said nothing at all, which the others found more irritating than any opinion.
 
-The arguments followed familiar channels, worn smooth by decades of use. Each sibling possessed a private ledger of grievances, meticulously maintained and never fully disclosed, in which every past kindness had been entered as a debt and every slight as an unpaid account.
+There was, however, one condition. Before anything could be decided, the three of them had to spend a single weekend in the house together and clear out the attic. Their mother had written this in her own hand at the bottom of the will, underlined twice.
 
-What finally broke the impasse was not reconciliation but archaeology. Clearing the attic before the valuation, they discovered a box of letters their mother had written to each of them and never sent, spanning forty years. The letters were not sentimental. They were frank, occasionally critical and frequently funny, and each revealed that the grievance its recipient had nursed for longest had been, from their mother's perspective, either a misunderstanding or an event she had entirely forgotten.
+"She's doing this on purpose," said James.
 
-They sold the house in the spring. The proceeds were divided equally, as instructed. The letters, by unanimous and slightly embarrassed agreement, were not.`,
+"Of course she is," said Margaret.
+
+The attic was full of boxes. Inside them, the three siblings found their entire childhood: school reports, broken toys, a terrible painting James had made of the family dog, and Margaret's diary from 1984, which Ruth read aloud while Margaret tried to grab it.
+
+At first they argued about everything, from who had broken the dog painting to who had been their mother's favourite. By Saturday night, they were sitting on the attic floor eating fish and chips, laughing harder than they had in thirty years.
+
+They sold the house in the spring and divided the money equally, as instructed. But they kept the attic boxes, and they now meet every summer to argue about whose turn it is to store them.`,
   },
 ];
 

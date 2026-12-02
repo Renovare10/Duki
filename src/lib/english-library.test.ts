@@ -54,17 +54,17 @@ describe("English stories", () => {
 
   it("keeps every English section in order without duplicating ids or timestamps", () => {
     expect(EN_SAMPLES).toEqual([...EN_STORY_TEXTS, ...EN_ELEMENTARY_TEXTS, ...EN_INTERMEDIATE_TEXTS, ...EN_ADVANCED_TEXTS, ...EN_NATIVE_TEXTS, ...EN_WIKI_TEXTS, ...EN_BEGINNER_TEXTS, ...EN_CLASSICS_TEXTS, ...EN_BOOK_TEXTS]);
-    expect(EN_SAMPLES).toHaveLength(183);
+    expect(EN_SAMPLES).toHaveLength(193);
     expect(new Set(EN_SAMPLES.map((t) => t.id)).size).toBe(EN_SAMPLES.length);
     expect(new Set(EN_SAMPLES.map((t) => t.createdAt)).size).toBe(EN_SAMPLES.length);
   });
 
-  it("adds ten Elementary stories per level on top of the two seed stories", () => {
-    expect(EN_ELEMENTARY_TEXTS).toHaveLength(20);
+  it("adds eleven Elementary stories per level on top of the two seed stories", () => {
+    expect(EN_ELEMENTARY_TEXTS).toHaveLength(22);
     for (const level of [3, 4]) {
-      expect(EN_ELEMENTARY_TEXTS.filter((t) => t.level === level)).toHaveLength(10);
-      expect(EN_SAMPLES.filter((t) => t.level === level && t.kind !== "wiki" && !isClassicText(t) && !t.seriesId)).toHaveLength(12);
-      expect(EN_SAMPLES.filter((t) => t.level === level && !isClassicText(t) && !t.seriesId)).toHaveLength(level === 3 ? 12 : 17); // + five Wikipedia adaptations at L4–L9
+      expect(EN_ELEMENTARY_TEXTS.filter((t) => t.level === level)).toHaveLength(11);
+      expect(EN_SAMPLES.filter((t) => t.level === level && t.kind !== "wiki" && !isClassicText(t) && !t.seriesId)).toHaveLength(13);
+      expect(EN_SAMPLES.filter((t) => t.level === level && !isClassicText(t) && !t.seriesId)).toHaveLength(level === 3 ? 13 : 18); // + five Wikipedia adaptations at L4–L9
     }
   });
 
@@ -108,12 +108,12 @@ describe("English stories", () => {
     }
   });
 
-  it("adds ten Intermediate texts per level on top of the two seed stories", () => {
-    expect(EN_INTERMEDIATE_TEXTS).toHaveLength(20);
+  it("adds eleven Intermediate texts per level on top of the two seed stories", () => {
+    expect(EN_INTERMEDIATE_TEXTS).toHaveLength(22);
     for (const level of [5, 6]) {
-      expect(EN_INTERMEDIATE_TEXTS.filter((t) => t.level === level)).toHaveLength(10);
-      expect(EN_SAMPLES.filter((t) => t.level === level && t.kind !== "wiki" && !isClassicText(t) && !t.seriesId)).toHaveLength(12);
-      expect(EN_SAMPLES.filter((t) => t.level === level && !isClassicText(t) && !t.seriesId)).toHaveLength(level === 3 ? 12 : 17); // + five Wikipedia adaptations at L4–L9
+      expect(EN_INTERMEDIATE_TEXTS.filter((t) => t.level === level)).toHaveLength(11);
+      expect(EN_SAMPLES.filter((t) => t.level === level && t.kind !== "wiki" && !isClassicText(t) && !t.seriesId)).toHaveLength(13);
+      expect(EN_SAMPLES.filter((t) => t.level === level && !isClassicText(t) && !t.seriesId)).toHaveLength(level === 3 ? 13 : 18); // + five Wikipedia adaptations at L4–L9
     }
   });
 
@@ -157,12 +157,12 @@ describe("English stories", () => {
     }
   });
 
-  it("adds ten Advanced readings per level on top of the two seed stories", () => {
-    expect(EN_ADVANCED_TEXTS).toHaveLength(20);
+  it("adds eleven Advanced readings per level on top of the two seed stories", () => {
+    expect(EN_ADVANCED_TEXTS).toHaveLength(22);
     for (const level of [7, 8]) {
-      expect(EN_ADVANCED_TEXTS.filter((t) => t.level === level)).toHaveLength(10);
-      expect(EN_SAMPLES.filter((t) => t.level === level && t.kind !== "wiki" && !isClassicText(t) && !t.seriesId)).toHaveLength(12);
-      expect(EN_SAMPLES.filter((t) => t.level === level && !isClassicText(t) && !t.seriesId)).toHaveLength(level === 3 ? 12 : 17); // + five Wikipedia adaptations at L4–L9
+      expect(EN_ADVANCED_TEXTS.filter((t) => t.level === level)).toHaveLength(11);
+      expect(EN_SAMPLES.filter((t) => t.level === level && t.kind !== "wiki" && !isClassicText(t) && !t.seriesId)).toHaveLength(13);
+      expect(EN_SAMPLES.filter((t) => t.level === level && !isClassicText(t) && !t.seriesId)).toHaveLength(level === 3 ? 13 : 18); // + five Wikipedia adaptations at L4–L9
     }
   });
 
@@ -206,10 +206,10 @@ describe("English stories", () => {
     }
   });
 
-  it("adds eight L9 and seven L10 readings without duplicate library rows", () => {
-    expect(EN_NATIVE_TEXTS).toHaveLength(15);
-    expect(EN_NATIVE_TEXTS.filter((t) => t.level === 9)).toHaveLength(8);
-    expect(EN_NATIVE_TEXTS.filter((t) => t.level === 10)).toHaveLength(7);
+  it("adds nine L9 and eight L10 readings without duplicate library rows", () => {
+    expect(EN_NATIVE_TEXTS).toHaveLength(17);
+    expect(EN_NATIVE_TEXTS.filter((t) => t.level === 9)).toHaveLength(9);
+    expect(EN_NATIVE_TEXTS.filter((t) => t.level === 10)).toHaveLength(8);
     for (const t of [...EN_STORY_TEXTS, ...EN_NATIVE_TEXTS]) {
       expect(EN_SAMPLES.filter((sample) => sample.id === t.id)).toEqual([t]);
     }
@@ -320,11 +320,11 @@ describe("English stories", () => {
     }
   });
 
-  it("adds ten new Beginner stories per level to the English shelf", () => {
-    expect(EN_BEGINNER_TEXTS).toHaveLength(20);
+  it("adds eleven new Beginner stories per level to the English shelf", () => {
+    expect(EN_BEGINNER_TEXTS).toHaveLength(22);
     for (const level of [1, 2]) {
-      expect(EN_BEGINNER_TEXTS.filter((t) => t.level === level)).toHaveLength(10);
-      expect(EN_SAMPLES.filter((t) => t.level === level && !isClassicText(t) && !t.seriesId)).toHaveLength(12); // classics sit on their own shelf
+      expect(EN_BEGINNER_TEXTS.filter((t) => t.level === level)).toHaveLength(11);
+      expect(EN_SAMPLES.filter((t) => t.level === level && !isClassicText(t) && !t.seriesId)).toHaveLength(13); // classics sit on their own shelf
     }
     expect(new Set(EN_SAMPLES.map((t) => t.id)).size).toBe(EN_SAMPLES.length);
     expect(new Set(EN_SAMPLES.map((t) => t.createdAt)).size).toBe(EN_SAMPLES.length);
@@ -332,7 +332,7 @@ describe("English stories", () => {
 
 
   it("gives each Beginner reading complete metadata and 80–200 readable words", () => {
-    expect(EN_BEGINNER_TEXTS).toHaveLength(20);
+    expect(EN_BEGINNER_TEXTS).toHaveLength(22);
     for (const [index, t] of EN_BEGINNER_TEXTS.entries()) {
       expect(t.id).toMatch(/^en-l[12]-[a-z0-9-]+$/);
       expect(t.lang).toBe("en");
@@ -456,7 +456,7 @@ describe("English stories", () => {
   });
 
   it("glosses character names as names, not dictionary senses", () => {
-    for (const name of ["nina", "leo", "maya", "jack", "pip", "sophie", "eva", "mara", "leah", "frances", "olbers", "bell", "vale", "graham", "reeves", "celia", "amy", "mia", "ken", "dan"]) expect(EN_GLOSSES[name]).toBe("（人名）");
+    for (const name of ["nina", "leo", "maya", "jack", "pip", "sophie", "eva", "mara", "leah", "frances", "kenji", "bell", "vale", "graham", "reeves", "celia", "amy", "mia", "ken", "dan"]) expect(EN_GLOSSES[name]).toBe("（人名）");
   });
 
   it("keeps a safe fallback for English words awaiting the gloss rebuild", () => {

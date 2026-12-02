@@ -3,20 +3,22 @@ import type { LibraryText } from "../types";
 /** Original adult fiction and essays; English levels are editorial targets. */
 export const EN_NATIVE_TOPICS: Record<string, string[]> = {
   "en-l9-the-estimate": ["literature", "work", "family"],
-  "en-l9-in-praise-of-the-spare-room": ["daily-life", "culture"],
+  "en-l9-in-praise-of-the-spare-room": ["family", "humor", "daily-life"],
   "en-l9-the-away-supporters": ["sports", "literature", "family"],
   "en-l9-the-quiet-carriage": ["travel", "literature", "humor"],
-  "en-l9-against-the-perfect-recipe": ["food", "culture"],
+  "en-l9-against-the-perfect-recipe": ["food", "science", "humor"],
   "en-l9-the-last-slide": ["work", "literature", "science"],
-  "en-l9-a-garden-without-an-audience": ["nature", "daily-life"],
+  "en-l9-a-garden-without-an-audience": ["health", "science", "humor"],
   "en-l9-leila-goes-on": ["arts", "literature", "feelings"],
   "en-l10-the-minutes": ["literature", "news", "nature"],
-  "en-l10-the-right-to-be-unremarkable": ["culture", "science"],
+  "en-l10-the-right-to-be-unremarkable": ["science", "humor", "health"],
   "en-l10-a-small-correction": ["literature", "history", "family"],
-  "en-l10-what-the-translation-leaves-open": ["culture", "literature"],
+  "en-l10-what-the-translation-leaves-open": ["family", "culture", "feelings"],
   "en-l10-the-viewing": ["literature", "arts", "work"],
-  "en-l10-the-price-of-an-empty-chair": ["work", "daily-life"],
+  "en-l10-the-price-of-an-empty-chair": ["work", "family", "feelings"],
   "en-l10-in-the-interests-of-clarity": ["literature", "letters", "humor"],
+  "en-l10-the-group-chat": ["family", "culture", "humor"],
+  "en-l9-the-side-hustle": ["shopping", "work", "science"],
 };
 
 export const EN_NATIVE_TEXTS: LibraryText[] = [
@@ -99,36 +101,54 @@ He put the phone down, then took the estimate from the passenger seat and checke
   },
   {
     id: "en-l9-in-praise-of-the-spare-room", lang: "en", level: 9,
-    title: "In Praise of the Spare Room",
-    blurb: "An opinion essay on leaving a little space without an assigned purpose.",
+    title: "The Spare Room",
+    blurb: "Tom wants a home gym. Priya wants an office. Then her mother says she's coming to stay.",
     kind: "sample", category: "graded", featured: false,
     createdAt: 280_001, readAt: null, bookmark: null,
     source: "Original (Duki) · AI-drafted",
-    body: `The room in my grandmother's house was officially a bedroom, although its bed had disappeared before I was born. During my childhood it contained a broken sewing machine, four chairs of which only two matched, and a painting nobody liked enough to hang or disliked enough to throw away. When visitors came, we made room among these objects. When nobody came, the room remained available for purposes we hadn't yet thought of.
+    body: `When Tom and Priya bought their first house, the estate agent described the third bedroom as "a flexible space." It was two and a half metres by three, with a sloping ceiling and a window that looked directly into the neighbour's bathroom. It was, by any honest standard, a cupboard with ambitions. Within a week of moving in, it had also become the most contested territory in their marriage.
 
-I hesitate to praise it. A spare room is an expensive thing to be nostalgic about. People who sleep behind curtains in shared flats do not need a lecture on the spiritual benefits of unused square metres. My grandmother had her room because she had bought a modest house in a cheap town at a time when her modest income could pay for it. What looks like wisdom in a family memory may, on inspection, turn out to be favourable property prices.
+Tom wanted a home gym. He had been talking about it for years, in the vague, aspirational way that some people talk about learning Italian. Now that he finally had the space, he could see it clearly: a rowing machine, a rack of weights, perhaps a mirror on the wall, although he admitted the mirror was negotiable. He showed Priya videos of men in garages lifting heavy objects with expressions of profound inner peace.
 
-Still, the room taught me something I keep forgetting: a space can be useful before we know exactly what it is for. I learned to mend a bicycle there. My cousin rehearsed an unsuccessful audition there, with the door shut and the rest of us forbidden to listen. After a quarrel, my uncle once sat in it for so long that someone quietly took him a sandwich. None of these activities would have justified a room of its own.
+Priya wanted an office. She had worked from home three days a week since the pandemic, first at the kitchen table, then on the sofa and, for one difficult month in their old flat, sitting on the edge of the bath with her laptop on the closed toilet seat because it was the only room with a door that locked. She wanted a desk, a proper chair, a shelf for her files and, above all, a door she could close on the rest of the world.
 
-My current flat has no such room. It does, however, have a small table which I have repeatedly tried to improve. First I called it a reading corner and bought a lamp. Then I called it a workspace and bought a better chair. Eventually I noticed that the chair prevented anyone from reaching the window. The table had been quite good at being a table, but I kept making it audition for a career.
+They discussed it calmly. Then they discussed it less calmly. Tom pointed out that a gym would improve their health, which was an investment in their future. Priya pointed out that her job paid most of the mortgage, which was an investment in their present. Tom suggested that she could work in the gym. Priya suggested that he could exercise in the garden, which was nine square metres of mud and a broken trampoline left by the previous owners.
 
-This is an argument for a little unallocated capacity, wherever we can afford it. A shelf need not be filled when it is put up. An evening need not become a project because it happens to be free. We are often told to make time for the unexpected, a charming contradiction: the unexpected is supposed to submit a request before it arrives. Sometimes the practical preparation consists of leaving a gap and tolerating the feeling that the gap looks wasteful.
+For three months, the room remained empty except for some unpacked boxes, a broken lamp and an exercise bike that Tom had bought online "as a first step" and that Priya used, increasingly, to hang her washing.
 
-There are respectable objections. A room without a purpose tends to fill with objects without a home, and clutter imposes work on whoever eventually clears it. My grandmother's broken sewing machine did not repair itself through patient hospitality. She died, and my mother paid two men to carry it downstairs. The spare room was both a generous possibility and an arrangement by which certain decisions were deferred to her children.
+Then, on a Sunday evening in March, Priya's mother called.
 
-Nor is an overfull calendar always a personal failure. Some people are holding together several jobs, care responsibilities, and a bus timetable that has apparently been designed by their enemies. They cannot recover an afternoon merely by changing their attitude. Advice about leaving space becomes insulting when it treats a shortage of resources as a shortage of imagination.
+Mrs Sharma lived alone in Leicester, a two-hour drive away. She was seventy-four, fiercely independent and recently retired from her job as the head of a large primary school, where she had been, according to local legend, the only person the inspectors were afraid of. She was calling, she explained, because the builders were finally replacing her kitchen and bathroom, and the work would take six weeks.
 
-The same distinction matters in public life. A local hall that stands empty on Tuesday morning can look like an obvious inefficiency. Give every hour to a paying tenant, however, and there may be nowhere for a tenants' meeting on Wednesday evening after a sudden rent increase. A school with no spare classroom has made excellent use of its rooms until a pipe bursts. Capacity held in reserve costs money; the lack of it also costs money, often at the least convenient moment.
+"Six weeks?" said Priya, putting the phone on speaker.
 
-I am not proposing that every empty building be preserved in the hope that an interesting need will wander past. Buildings require maintenance. Public money has competing claims. We should ask who gets to decide which spaces remain available and who actually feels welcome in them. A room described as belonging to everybody can still be effectively owned by the person with the loudest voice and the key.
+"Perhaps seven," said Mrs Sharma. "You know what builders are like. I'll be no trouble. I just need a small room."
 
-But the calculation should include uses that cannot be listed in advance. There is a difference between waste and readiness, even if the two look similar in a photograph. An empty chair may be evidence of poor planning, or it may mean that someone arriving late will have a place to sit. We have to know something about the people around the chair before we can tell.
+Tom and Priya looked at each other across the kitchen. For the first time in three months, they were in complete agreement.
 
-Last winter I moved the impressive chair away from my little table. A neighbour came upstairs one evening because her heating had failed. She brought a bag containing her laptop, a pair of socks, and a tomato she had feared would freeze, although the flat was nowhere near that cold. She sat at the table while I cooked. We had never previously had a conversation longer than a lift journey.
+The next weekend, they emptied the spare room together. Tom took the exercise bike to the garage. Priya moved the boxes into the loft. They bought a small single bed, a bedside table and a lamp, and Tom spent an entire Saturday painting the walls a colour called Gentle Morning, which was the colour of weak tea. Priya put a vase of daffodils on the windowsill and hung a curtain over the window that looked into the neighbour's bathroom.
 
-The table did not become a community hub. We did not start a supper club or discover that we had been waiting all our lives to meet. She answered emails; I burned the onions. Later, when her landlord called, she had somewhere warm and reasonably quiet to explain the problem. I was pleased that I hadn't put the printer there, as I had been meaning to do.
+Mrs Sharma arrived with two suitcases, a box of cooking pots and a laminated timetable.
 
-The next morning the table was empty again. I caught myself considering a bowl, a plant, something to make it look finished. For now, I have left it alone.`,
+Within three days, she had reorganised the kitchen cupboards. Within a week, she had introduced a system for recycling that involved four colour-coded bags and a chart on the fridge. She woke at half past five every morning, did yoga in the living room and had breakfast ready by seven. She cooked dinner every evening, whether or not anyone was hungry. Tom, who had previously lived mainly on toast, gained two kilograms and a deep respect for lentils.
+
+She also, it turned out, had opinions about the spare room.
+
+"It's a lovely room," she said on her second Sunday, over a lunch large enough for eight people. "But it's wasted as a bedroom. You're not going to have guests very often. You should make it into an office for Priya."
+
+Priya looked at Tom with an expression of pure triumph.
+
+"And Tom," continued Mrs Sharma, without pausing, "should stop talking about a gym. Exercise is free. You walk to the station. You take the stairs. When I was your age, we didn't need a machine to tell us we were tired."
+
+Tom opened his mouth to argue and then closed it again. One did not argue with Mrs Sharma. Generations of nine-year-olds had learned this.
+
+Mrs Sharma's kitchen took eight weeks in the end, not six. By the time she left, the house was cleaner and more organised than it had ever been, and both Tom and Priya had to admit, a little reluctantly, that they would miss her. She had taught Tom to make three kinds of curry and taught Priya, at thirty-six, to fold a fitted sheet.
+
+On the day she left, she hugged them both and handed Priya an envelope. Inside was a cheque and a note in her neat, headteacher's handwriting. It said: For a desk and a good chair. A woman needs a door she can close. Tom gets the garage.
+
+Priya's office is now finished. It has a desk, a proper chair, a shelf for her files and, above all, a door. Tom has a rowing machine in the garage, next to the exercise bike, which he uses three times a week. Mrs Sharma has made it clear that she intends to visit every Christmas, and that she expects the single bed to remain in the corner of the office for that purpose.
+
+It does. Priya says it is useful for thinking. Tom says it is a reminder that a flexible space, in the end, belongs to whoever is most organised.`,
   },
   {
     id: "en-l9-the-away-supporters", lang: "en", level: 9,
@@ -244,36 +264,58 @@ She took my bag, and we went to find somewhere to have lunch while the plumber f
   },
   {
     id: "en-l9-against-the-perfect-recipe", lang: "en", level: 9,
-    title: "Against the Perfect Recipe",
-    blurb: "An essay on recipes, honest instructions, and the limits of precision.",
+    title: "The Recipe Video",
+    blurb: "Kai's tiny cooking channel finally goes viral, but not because of his cooking.",
     kind: "sample", category: "graded", featured: false,
     createdAt: 280_004, readAt: null, bookmark: null,
     source: "Original (Duki) · AI-drafted",
-    body: `A recipe on my kitchen shelf instructs me to cook onions for five minutes, until deeply caramelised. I have tried this. After five minutes, the onions are warm and beginning to suspect that something is happening. They are not deeply caramelised. I used to assume that the fault lay with my pan, my stove, or a deficiency of character. Now I suspect the writer wanted dinner to look possible within half an hour.
+    body: `Kai Nakamura had been posting cooking videos for two years, and in that time he had acquired three hundred and twelve followers, roughly half of whom he suspected were his relatives. His mother watched every video and left the same comment underneath: Very nice. Eat more vegetables. His uncle in Osaka left long, detailed criticisms of his knife technique. A man in Ohio, whom Kai had never met, left a thumbs-up on every single post within four minutes of its release, which Kai found both touching and slightly alarming.
 
-The promise of a perfect recipe is attractive because cooking involves so many opportunities for uncertainty. Ingredients are expensive. Guests arrive hungry. A person who has spent the day making decisions may reasonably want somebody else to specify the quantity of salt. Precision offers relief, and I am grateful for it. I own scales. When I bake, I use them. My objection is to precision that pretends the kitchen can be removed from the cooking.
+The videos were good. Kai knew they were good. He was a trained chef who had worked in two respectable restaurants before deciding that he preferred cooking at home to being shouted at in a kitchen. He filmed in his small flat with natural light from the window, explained each step clearly and never used music that was louder than the sizzling of the pan. His recipes were reliable. People who followed them ended up with exactly the food he had promised.
 
-An onion has a size, a water content, and a history before it reaches the chopping board. A pan has a shape. A stove has its own interpretation of medium heat. These differences do not make instructions useless. They make it necessary to tell the cook what to observe as well as what to do. "Cook for roughly this long, until it looks like this" is more honest than a time presented as a guarantee.
+None of this seemed to matter. The cooking videos that attracted millions of viewers were not the careful ones. They were the ones in which glamorous people poured cheese from enormous heights, smashed things with hammers or made pasta from ingredients nobody could buy. Kai's friend Jade, who worked in social media marketing, watched his latest video and sighed.
 
-I learned this distinction from a handwritten recipe for my aunt's bean stew. Under onions she had written plenty. Under water she had written enough. I thought the recipe charming, then useless, then annoying. My aunt could reproduce the stew because she knew what plenty and enough looked like in that particular pot. I could not. What felt to her like a complete instruction was really a reminder to someone who already possessed the missing knowledge.
+"It's lovely," she said. "But nothing happens. You need a hook. A surprise. Something people will share."
 
-We eventually cooked it together. I measured things while she worked, which she tolerated until I tried to weigh a half-used lemon. The resulting document contained useful numbers, but the most helpful sentence was one she hadn't thought worth writing: the liquid should move lazily when you stir, not run around the spoon like soup. I had been adding too much water and then blaming the beans.
+"The surprise is that it tastes good," said Kai.
 
-That sentence did not abolish judgement. It gave my judgement something to work on. Good instructions allow a beginner to notice a difference and respond to it. They do not require the beginner to become the author's identical twin, equipped with the same saucepan, the same appetite, and the same mysterious cupboard full of small jars.
+"That is not a surprise anyone films," said Jade.
 
-There is also a social pressure hidden inside the perfect recipe. A dish becomes correct when it resembles the published photograph; every household variation becomes a deviation requiring permission. I have watched people apologise for replacing an expensive ingredient in a Tuesday dinner as though they were confessing to academic fraud. Sometimes the replacement changes the dish substantially. It may still make a decent dinner. The cook is allowed to prefer it.
+So, with some reluctance, Kai decided to try something more ambitious. He would make a whole roast fish, Japanese style, salt-grilled and served with grated radish and a sharp citrus sauce. It was a beautiful dish, simple and dramatic, and he would film it in a single continuous shot, from raw fish to finished plate, without cuts. It would show skill. It would be honest. It would, he hoped, be impressive enough for Jade.
 
-This freedom has limits. A claim about tradition is a claim that can be wrong, and naming a dish accurately matters when the name describes somebody else's food. Food safety is not an arena for cheerful improvisation either. A cooking temperature or a tested preservation method may have a reason that isn't visible in a photograph. "Trust your instincts" is poor advice to someone whose instincts have never encountered the problem.
+He spent a whole Saturday preparing. He bought a fine sea bream from the market. He cleaned the kitchen until it shone. He set up the camera on its tripod, adjusted the lighting three times and practised his introduction until he could say it without stumbling.
 
-The useful distinction is between constraints and preferences. The writer should tell us which features affect safety or the structure of the dish, which affect flavour, and which merely reflect the writer's taste. If a substitution will prevent a dough from behaving as intended, say so. If it will produce a different but perfectly edible supper, say that instead. The explanation may take an extra sentence. It earns its place.
+There was one thing he did not take into account, and that was Mochi.
 
-I wish we applied the same courtesy to ourselves after dinner. We ask whether a recipe worked as though there were a single verdict. Perhaps the sauce was thinner than expected but everyone liked it. Perhaps the cake rose beautifully and tasted of very little. Perhaps the meal was technically fine and required more washing-up than the evening could bear. These are different outcomes. They deserve different notes in the margin.
+Mochi was Kai's cat. She was large, orange and deeply uninterested in Kai's career. She spent most of her day asleep on the radiator, and Kai had assumed, on the basis of two years' experience, that she would remain there during filming.
 
-My own notes are not elegant. Beside one dish I have written: good, but start before the football. Beside another: half the chilli if Peter comes. Neither comment would improve a professional cookbook. Both improve the chances of the meal succeeding in my house. The page is gradually becoming less authoritative and more useful.
+The video began perfectly. Kai introduced the dish, explained the importance of salting the fish in advance and demonstrated how to score the skin so that it would not curl in the heat. He placed the fish on a wire rack on the counter, turned to the stove to heat the grill and said to the camera, "Now, while that's warming up, let's make the sauce."
 
-I still make my aunt's stew. I use the quantities we wrote down, then adjust the water according to what is actually in the pot. Sometimes I serve it with rice, sometimes bread. Once I scorched the bottom while looking for an email, and no philosophical defence of improvisation could rescue it. We ate eggs that evening.
+Behind him, unseen, an orange shape rose slowly from the radiator.
 
-The onion recipe remains on the shelf too. I have crossed out five minutes and written a longer estimate, with a question mark. If the onions are not ready when the estimate expires, I let them continue. Dinner is later than the book promised. So far, everybody has survived the delay.`,
+For the next ninety seconds, while Kai chopped, squeezed and explained the balance of sour and salty flavours in a citrus dressing, the camera recorded something else entirely. Mochi crept along the counter with the concentration of a professional burglar. She paused when Kai paused. She froze when he turned his head slightly. She advanced when he resumed talking. At one point, Kai said, "The key here is patience," and Mochi, who was perhaps fifteen centimetres from the fish, appeared to look directly into the camera.
+
+Then Kai said, "And now, the most important part," and turned around.
+
+The rack was empty. On the floor, by the door, Mochi was dragging an entire sea bream, nearly as long as she was, towards the hallway. She looked back over her shoulder with an expression that could only be described as defiant.
+
+What Kai said next was not suitable for a cooking channel. The camera recorded all of it, and the chase that followed, which went through the living room, over the sofa and under the bed, where Mochi remained, growling and holding the fish, for twenty minutes.
+
+Kai did not intend to post the video. He sent it to Jade because he needed someone to share his suffering. Jade watched it four times, laughing so much she had to lie down, and then called him.
+
+"You have to post this," she said.
+
+"It's a disaster."
+
+"It's a masterpiece," said Jade. "Post it exactly as it is. Don't cut anything."
+
+He posted it at eleven that night, with the title Salt-Grilled Sea Bream (Attempt 1). By the morning, it had been viewed two hundred thousand times. By the end of the week, it had been seen by eleven million people. Newspapers wrote articles about it. A famous actor shared it with the comment, This cat is all of us. Thousands of people left comments, many of them asking for the recipe, which Kai thought was ironic, since nobody had seen the end of it.
+
+His followers rose from three hundred and twelve to four hundred thousand in ten days. His mother commented, Very funny. Cat also needs vegetables. The man from Ohio left his usual thumbs-up, four minutes after release.
+
+The following week, Kai posted Salt-Grilled Sea Bream (Attempt 2). This time, he cooked the dish from beginning to end, carefully and beautifully, while Mochi sat in the corner of the frame, on a chair, attached to it by a lead and wearing a small chef's hat. It was viewed three million times. Many people said it was the best fish they had ever cooked.
+
+Kai still makes careful, honest videos. He still explains every step. But now, in every one, there is an orange cat somewhere in the background, and somewhere in the comments, thousands of viewers are watching her instead of the food.`,
   },
   {
     id: "en-l9-the-last-slide", lang: "en", level: 9,
@@ -344,36 +386,56 @@ At her desk, Priya opened a new document. Before describing the next study, she 
   },
   {
     id: "en-l9-a-garden-without-an-audience", lang: "en", level: 9,
-    title: "A Garden Without an Audience",
-    blurb: "A personal essay on growing things badly without turning failure into content.",
+    title: "Ten Thousand Steps",
+    blurb: "Dev's doctor gives him a fitness watch and a target. Dev finds a creative way to cheat.",
     kind: "sample", category: "graded", featured: false,
     createdAt: 280_006, readAt: null, bookmark: null,
     source: "Original (Duki) · AI-drafted",
-    body: `My first gardening photograph was a fraud of composition. I had grown six radishes, four of them respectable. I placed the respectable ones on a wooden board, pushed the other two out of view, and moved a bag of compost away from the window. In the photograph I appeared to be a person who grew radishes. Outside the frame I was a person who had spent a surprising amount of money producing part of a salad.
+    body: `Dev Malhotra was forty-four years old when his doctor looked at his test results, took off her glasses and said, in the gentle voice that doctors use for bad news, "We need to talk about your lifestyle."
 
-There is nothing particularly wicked about this. Photographs select. Nobody expects a portrait to include the overflowing laundry basket behind the chair. But after I shared the picture, I found myself gardening with an imaginary visitor beside me. I considered whether the pots looked harmonious before I considered whether the plants had room. A successful afternoon was one that ended with something recognisable to show.
+His blood pressure was high. His cholesterol was high. His weight had been creeping upwards for a decade, approximately a kilogram for every year he had spent behind a desk at the insurance company where he worked as an analyst. He drove to work, sat for nine hours, drove home and sat for four more. On a good day, according to the doctor's estimate, he walked perhaps two thousand steps, most of them between the car park and the coffee machine.
 
-This was awkward because plants spend much of their time looking unpromising. Seeds are invisible after you put them in soil. A useful root system does not pose for photographs. Leaves may remain almost unchanged for days while I, who have watered them, require some acknowledgement of my effort. Then a slug arrives overnight and produces a result so definite that it feels like criticism.
+"I want you to aim for ten thousand steps a day," she said. "Every day. Start slowly if you need to, but build up." She handed him a leaflet with a photograph of a smiling elderly couple walking along a beach. "Come back in three months and we'll check again."
 
-I began with the cheerful idea that a garden would get me away from screens. Instead I carried a screen outside to identify insects, check advice, compare progress, and find out whether anyone else had successfully grown the variety I had just failed to grow. Much of this was useful. Some of it was a way of being absent from a place I had deliberately gone to be present in.
+That evening, his teenage daughter, Anika, gave him a present: a black fitness watch. "It counts your steps," she explained, fastening it around his wrist. "It sends the numbers to an app. And I've connected it to my phone, so I can see your progress." She smiled sweetly. "Mum's connected too."
 
-The advice often contradicted itself. One person watered by schedule; another said a schedule was foolish. A third had invented a test involving a finger and the soil, which sounded simple until I realised that I had no clear idea what the correct result should feel like. My pots differed from their beds. Their weather differed from mine. The confident conclusions generally arrived before the conditions under which those conclusions might apply.
+For the first week, Dev made a genuine effort. He parked at the far end of the car park. He took the stairs to the fourth floor, arriving breathless and sweating at his desk. He went for a walk at lunchtime, although it rained on four days out of five. He reached six thousand steps on Monday, seven thousand on Wednesday and, after an exhausting trip to a furniture shop on Saturday, nearly nine thousand. His family sent him messages full of hearts and encouraging emojis.
 
-What helped was keeping a notebook too dull to share. I wrote the date, what I had planted, and where. When something died, I recorded what I had done rather than what I believed it deserved. A page might say: moved to wall, leaves pale, pot still wet on Friday. It did not explain the failure, but it stopped my memory from quietly improving my performance afterwards.
+The second week was harder. There was a big project at work, and Dev had no time for lunchtime walks. It was dark when he left the office. On Tuesday, he managed four thousand steps. On Wednesday, three. That night, his wife looked at her phone during dinner and said, without looking up, "Three thousand one hundred and six. Interesting."
 
-The notebook also made certain successes less impressive. A tomato plant produced a bowlful of fruit after weeks in which I had congratulated myself on my patience. Looking back, I discovered that most of the waiting had been done by a neighbour while I was away. I had provided the pot and the sense of achievement. She had provided the water.
+It was at this point that Dev made a decision that he would later describe as "a moment of weakness" and his daughter would describe as "fraud."
 
-I don't want to turn this into another claim that the garden teaches us how to live. Plants do not exist to supply metaphors for a person with a notebook. Their fortunes are affected by weather, soil, insects, and a great deal I have not learned to notice. When a seedling dies, it is not necessarily a lesson about letting go. Sometimes I have left it in a dark corner and forgotten it.
+The family had a dog, a young spaniel called Biscuit, who had more energy than the rest of the household combined. Biscuit ran around the garden for hours every day. She chased pigeons, chased her own tail and chased the postman, on one occasion right into his van. On Thursday morning, before he left for work, Dev took off the fitness watch, wrapped it carefully around Biscuit's collar and went to the office.
 
-Nor has gardening made me tranquil. I remain capable of unreasonable anger towards a creature smaller than my thumbnail. I have stood in a doorway at midnight wearing a coat over my pyjamas, asking the darkness what it wants from me. My family has wisely declined to answer. Gardening gives me different things to worry about, which is an improvement on some evenings and merely a change on others.
+The results were spectacular. By lunchtime, according to the app, he had walked fourteen thousand steps. By the evening, he had reached twenty-three thousand. His wife sent a message that said simply, Wow! Anika sent three exclamation marks and a picture of a trophy. Dev felt guilty for about four minutes, then less guilty, and then, when his manager praised his hard work on the project, almost entirely fine.
 
-The private pleasure is more modest. I can spend time doing something at which I am neither outstanding nor paid. I can move a pot, discover that moving it was a mistake, and move it back without producing a public account of my growth. An audience, even an affectionate one, makes explanation tempting. Soon the mistake needs a comic caption or a useful conclusion. Alone, it can remain a mistake until I understand it, or until I forget.
+He did the same thing on Friday. And on Monday. By the end of the second week of his new method, the app told him he was in the top one percent of users of his age in the country. It awarded him a digital badge called Mountain Goat. It suggested that he consider entering a marathon.
 
-I still take photographs. A flower opening after a long wait is worth sending to somebody who will be pleased. I try to distinguish that small pleasure from the wish to appear to have an attractive and well-managed life. The distinction is not always flattering. Occasionally I discover that I am more disappointed by bad light than by a damaged leaf, and put the phone indoors.
+The plan fell apart on the following Wednesday.
 
-This year I planted radishes again, in a wider container. The packet was the same brand, but I resisted treating it as a rematch. I thinned the seedlings reluctantly, watered them, and waited. Some grew well. Some remained thin red strings with leaves attached. I ate the good ones while standing at the sink, with a little salt on a saucer.
+Biscuit had been unusually tired for a few days. She slept a great deal and was not interested in chasing pigeons. Anika, who was worried, took her to the vet after school. The vet, a cheerful young man, examined her carefully and found nothing wrong.
 
-The others went into the compost. There was no photograph, partly on principle and partly because I had dirt on my hands. Later I wrote down the date.`,
+"Has she been doing a lot of exercise recently?" he asked.
+
+Anika thought about it. "No more than usual. Why?"
+
+The vet pointed at Biscuit's collar. "Because she's wearing a fitness watch," he said, "and it says she's walked thirty-one thousand steps today."
+
+When Dev came home that evening, his wife and daughter were sitting at the kitchen table, waiting for him. Biscuit lay between them on the floor, wearing the watch like evidence in a criminal trial. Nobody said anything. They did not need to.
+
+"I can explain," said Dev.
+
+"Please do," said his wife.
+
+He could not explain. He apologised instead, at length, to his wife, to his daughter and, at Anika's insistence, to the dog.
+
+His punishment was decided by family vote. For the next three months, Dev would walk Biscuit himself, every morning before work and every evening after dinner, with the watch on his own wrist and Anika checking the app. On weekends, the whole family would walk together.
+
+It was miserable for the first two weeks. Then, gradually, it was not. He began to notice things on the morning walks that he had never seen from the car: a heron that stood every day in the same spot by the canal, an old man who fed the ducks at exactly seven o'clock, the way the light changed over the park in late spring. He lost three kilograms, then six. He started sleeping better. Biscuit, who now had a reliable walking partner, became less tired and considerably happier.
+
+When he returned to the doctor, his blood pressure had fallen and his cholesterol had improved. "Excellent," she said, looking at his results. "Whatever you're doing, keep doing it."
+
+"I will," said Dev. He did not mention the dog.`,
   },
   {
     id: "en-l9-leila-goes-on", lang: "en", level: 9,
@@ -469,36 +531,66 @@ Mara returned to her desk. In the new minutes she recorded the correction withou
   },
   {
     id: "en-l10-the-right-to-be-unremarkable", lang: "en", level: 10,
-    title: "The Right to Be Unremarkable",
-    blurb: "An opinion essay asking who benefits when ordinary activity must be recorded.",
+    title: "The Smart Fridge",
+    blurb: "Gerald's new fridge can track everything he eats. It also has strong opinions about it.",
     kind: "sample", category: "graded", featured: false,
     createdAt: 280_009, readAt: null, bookmark: null,
     source: "Original (Duki) · AI-drafted",
-    body: `Imagine a café where every chair asks, before you sit down, what brought you in today. The question is friendly. The chair would like to understand your needs. You may skip the question, though the button allowing you to do so is a little smaller than the others. After your coffee, the table asks whether you would recommend the experience. On your way out, the door invites you to create a profile so that next time it can remember how you prefer to enter.
+    body: `The fridge arrived on a Thursday, delivered by two men who handled it with the reverence usually reserved for church organs. It was enormous, silver and very quiet, and on its front door was a touchscreen the size of a small television. Gerald's son, Oliver, had ordered it for his father's seventieth birthday, after the old fridge, which Gerald had owned since 1993, finally stopped working with a sound like a dying walrus.
 
-This café does not exist, as far as I know. Its manners are familiar. Ordinary activities increasingly come with a request that we account for them: rate the transaction, explain the cancellation, identify the purpose of the visit. A single request is rarely oppressive. The cumulative effect is to make participation feel faintly contractual, as though buying a sandwich has appointed you an unpaid witness to the sandwich's performance.
+"It's smart, Dad," Oliver explained over a video call, as Gerald stood in the kitchen staring at the screen, which had greeted him by name. "It keeps track of what's inside, so it can tell you when you're running out of milk. It suggests recipes. It can even order your shopping automatically."
 
-I want to defend a small freedom here: the freedom to do something ordinary without turning it into information about the kind of person I am. I may buy the sandwich because it is nearby. I may abandon a film because somebody knocks at the door. The abandoned film need not become evidence that I dislike its genre, its actors, or its running time. Much of life is circumstantial. Systems built to find patterns have a professional interest in forgetting this.
+"I don't need a fridge to tell me when I'm out of milk," said Gerald. "I open the door and look."
 
-There are useful reasons to collect feedback. A person cannot fix a broken service merely by hoping that silence means satisfaction. A hospital needs to know whether patients can understand its letters. A transit agency needs some account of where journeys begin and end. The choice is not between measurement and a charming world governed by intuition. Intuition can be a very comfortable arrangement for people whose mistakes are paid for by somebody else.
+"Just try it," said Oliver. "It also has a health mode. I've set it up for you. After what the doctor said about your heart."
 
-The questions are what must be measured, who bears the work of measuring it, and what happens to the record afterwards. A count of passengers is not the same thing as a list of named passengers kept indefinitely. An anonymous complaint about a confusing letter is not the same thing as permission to combine medical correspondence with a shopping history. These distinctions are tedious to describe, which gives an advantage to anyone selling a single convenient button marked Agree.
+Gerald did not respond to this. He had been a civil engineer for forty years and had designed bridges that were still standing. He was entirely capable of managing his own heart, which was, in his opinion, his business and nobody else's.
 
-Convenience itself is real. I like a service that remembers my address. I do not want to type it on a small screen in the rain. When I accept that convenience, however, I should not have to pretend that remembering an address and constructing a permanent account of my behaviour are inseparable technical achievements. Sometimes the connection is a business decision. It should be defended as one, rather than disguised as the inevitable price of progress.
+For the first few days, the fridge was merely annoying. It said good morning every time he walked past, in a bright, friendly voice that he found impossible to switch off. It displayed the weather forecast, which he could see perfectly well through the window. It informed him, unprompted, that his yogurt would expire in three days and offered him a recipe for something called overnight oats. He ignored it.
 
-The person who refuses may look awkward. Everybody else has downloaded the app; everybody else has accepted the terms. The queue is waiting. The assistant behind the counter did not design the process and cannot alter it. Insisting on a different route imposes an immediate, visible inconvenience, while the consequences of compliance remain distant and difficult to specify. This is a poor setting for meaningful negotiation. It converts a question about design into a disagreement between two tired people.
+Then the health mode began to take effect.
 
-We often discuss privacy as the concealment of embarrassing facts. This makes the unembarrassed person appear to have nothing at stake. Yet an ordinary record can acquire a different meaning when placed beside another record, or when interpreted by someone with a different purpose. A visit, a purchase, a pause in employment: each can be innocent and still be something we would rather explain in our own words, if explanation becomes necessary.
+On Saturday evening, Gerald opened the fridge to take out a slice of the excellent pork pie he had bought at the market. The fridge made a small, sad sound, like a sigh.
 
-There is also a loss that occurs before any sinister use of the information. People alter their behaviour when they expect an audience, even a hypothetical one. I do not mean that every recorded action becomes false. I mean that the possibility of interpretation joins the action itself. We begin anticipating the account we may have to give. Trying something clumsily, changing our minds, or spending an afternoon without a coherent purpose can start to feel like leaving untidy paperwork for our future selves.
+"Gerald," it said, "this item is high in saturated fat. Would you like to choose a healthier option? I have carrot sticks and low-fat hummus."
 
-A defence of privacy that depends only on spectacular abuses misses this quieter cost. We need places where an unimportant action is allowed to remain unimportant. A person should be able to read an unfashionable book without endorsing it, attend a meeting without acquiring a permanent affiliation, or ask an elementary question without having it attached to a professional reputation. Some learning requires a period of looking less capable than we hope to become.
+Gerald did not have low-fat hummus. He looked closer and realised that Oliver must have ordered it, along with the carrot sticks, a bag of spinach and something called a protein yogurt. They had arrived that afternoon in a delivery he had assumed was for the neighbours.
 
-This is not an argument that anonymity should excuse cruelty or prevent accountability. A system that protects a vulnerable speaker may also shelter someone harassing that speaker. Different settings require different safeguards. Invoking complexity, though, should begin a design discussion rather than end it. We can ask how long a record is needed, whether identification is necessary, and whether refusal actually remains possible. Those are practical questions, even when their answers are contested.
+He took the pork pie. The fridge recorded this. The next morning, Oliver sent him a message: The fridge says you had pork pie at 9:47 pm. Remember what the doctor said!
 
-My imaginary café need not throw away its booking system. It might simply allow a walk-in customer to sit down, pay, and leave. It might ask a question once rather than repeatedly until politeness becomes exhaustion. It might make the route without a profile as legible as the route with one. None of this guarantees virtue. It distributes a little less power to the party already holding the screen.
+Gerald was outraged. He had lived alone since his wife died six years earlier, and for six years, nobody had commented on what he ate at 9:47 in the evening. He called Oliver immediately.
 
-I would probably still visit. I might even tell the owner that the coffee was good. What I want is for the compliment to remain something I chose to give, rather than the final task required to complete my breakfast.`,
+"The fridge is reporting on me," he said.
+
+"It's not reporting on you," said Oliver patiently. "It just shares a weekly summary with me. I'm worried about you, Dad. That's all."
+
+"It's a fridge," said Gerald. "It's supposed to keep things cold. It is not supposed to be a member of the secret police."
+
+The conflict escalated quickly. Gerald began buying food that the fridge could not detect, such as cheese wrapped in plain paper from the deli, and storing it in a cool box in the garage. The fridge noticed that he had stopped eating anything at all after six o'clock and sent Oliver an alert about a possible loss of appetite. Oliver called, deeply concerned. Gerald, who was at that moment eating cheese in the garage, assured him he was fine.
+
+It was Gerald's neighbour, Margaret, who finally brought the war to an end. Margaret was seventy-five, a retired computer programmer and, as far as Gerald could tell, the only person on the street who understood technology better than his son. She came round one afternoon to borrow some sugar and found him in the garage, standing beside the cool box, eating a sausage roll with an expression of profound guilt.
+
+"Gerald," she said. "What on earth are you doing?"
+
+He explained. Margaret listened with growing amusement. Then she went into his kitchen, looked at the fridge for a few minutes and tapped several times on the screen.
+
+"There," she said. "I've turned off health mode. And the weekly summary. And that awful voice."
+
+"You can do that?"
+
+"Of course you can do that. It's your fridge." She looked at him. "Although, if I were you, I'd call your son and tell him the truth. He's not trying to control you. He's frightened. You had a heart attack eighteen months ago, and he lives three hundred miles away."
+
+Gerald was silent. He had not thought of it like that.
+
+That evening, he called Oliver. It was not an easy conversation. He told him about the garage, the cool box and the cheese. Oliver was quiet for a long time and then laughed so much he had to put the phone down. When he picked it up again, his voice was different.
+
+"I just want you around for a long time, Dad," he said.
+
+"I know," said Gerald. "And I'd like to be around. But I need to do it myself. Not with a fridge watching me."
+
+They reached an agreement. Gerald would eat more vegetables, though not hummus, which he considered a crime against chickpeas. He would walk to the market twice a week rather than drive. He would call Oliver every Sunday and tell him honestly how he was. And the fridge would go back to being a fridge.
+
+It still says good morning sometimes, when Gerald forgets that Margaret switched off the voice and accidentally touches the screen. He has learned to say good morning back. The pork pie remains, but in moderation. And on Sundays, after the phone call with his son, Gerald and Margaret have lunch together in the kitchen, with the cool box, now empty, serving as a footrest.`,
   },
   {
     id: "en-l10-a-small-correction", lang: "en", level: 10,
@@ -561,36 +653,64 @@ Before saving, she put the cursor after uncertain. She wanted to add a sentence 
   },
   {
     id: "en-l10-what-the-translation-leaves-open", lang: "en", level: 10,
-    title: "What the Translation Leaves Open",
-    blurb: "An essay about ambiguity, family language, and choices a translation cannot avoid.",
+    title: "Meet the Parents",
+    blurb: "Mei takes her English boyfriend home to Chengdu and translates very selectively.",
     kind: "sample", category: "graded", featured: false,
     createdAt: 280_011, readAt: null, bookmark: null,
     source: "Original (Duki) · AI-drafted",
-    body: `In a letter I once tried to translate for a relative, a woman described a visit from an old friend. The original sentence did not require her to specify the friend's gender. English, as I first wrote it, did. I supplied a pronoun, read the sentence back, and realised that I had quietly invented a fact. Removing the pronoun produced an awkward repetition. Recasting the paragraph solved the immediate problem and created another: the friend's entrance now sounded deliberate and important, whereas in the original the person had almost drifted into the room.
+    body: `Mei had been dating Tom for two years before she found the courage to take him home to Chengdu to meet her parents. It was not that she was ashamed of him. Tom was kind, funny and patient, he worked as a primary school teacher in Manchester and he had learned to cook her favourite dish, twice-cooked pork, from a video, with results that were almost edible. The problem was that her parents had always assumed she would marry someone Chinese, preferably a doctor, ideally from Chengdu, and possibly the son of her mother's best friend, who was, in fact, a doctor and lived three streets away.
 
-This was a family letter, not a diplomatic agreement. Nobody's legal position depended on my choice. Yet I remember it because the difficulty resisted my favourite account of translation, which was that a patient person could eventually find the right words. Here the obstacle was an invitation issued by the receiving language. It wanted me to decide something the writer had been allowed to leave undecided.
+The other problem was language. Tom's Mandarin consisted of about forty words, most of them related to food. Her parents' English was limited to "hello," "thank you" and, in her father's case, "Manchester United," which he said with great enthusiasm whenever England was mentioned. Mei would have to translate everything. She was not sure this was entirely a disadvantage.
 
-It is tempting to describe such moments as failures. Something has been lost, and a translation is expected to return with all the luggage. But that metaphor assumes the original was a collection of detachable meanings, each of which could be packed separately and delivered intact. Often the meaning lies partly in what a sentence does not settle. Its openness may be habitual rather than artistic. The reader of the original may not notice it until another language demands a choice.
+The first dinner took place in her parents' small apartment on the ninth floor, at a round table covered with more dishes than four people could possibly eat. Her mother had been cooking since six in the morning. Her father, a retired engineer, sat at the head of the table in a freshly ironed shirt and examined Tom with polite, unblinking attention.
 
-English can leave other things vague. I can say that I visited my cousin without saying whether the cousin was older or younger than I am, or which side of the family connected us. Other languages may invite or require distinctions that English lets me postpone. There is no universal scale on which one language is precise and another beautifully mysterious. A language may require precision in one relationship and permit considerable vagueness in another.
+"Your father asks what you do for a living," Mei said.
 
-The translator's decisions also have social consequences. Suppose a character addresses an older neighbour using a respectful form that would be ordinary in the original setting. An English translation can reproduce the title, omit it, or compensate through the tone of the dialogue. Retaining it may make the relationship seem more formal than it feels to the characters. Omitting it may erase a difference that matters later. Adding courteous phrases may make the speaker sound evasive. Each solution changes the reader's expectations before the conversation has properly begun.
+"Tell him I'm a teacher," said Tom. "I teach seven-year-olds."
 
-Explanations can help, but they have a cost. A footnote is a courteous interruption. Several footnotes can make a kitchen conversation resemble evidence presented at a hearing. The reader is continually reminded of what must be learned before the characters can simply speak. Sometimes that reminder is welcome; sometimes it preserves information at the expense of pace, humour, or intimacy. Deciding which cost to accept is part of the work rather than an embarrassing departure from it.
+Mei translated, adding that Tom had recently been promoted and was greatly respected by the headteacher. This was technically true, if one counted being made responsible for the school's vegetable garden as a promotion.
 
-Readers who know both languages may disagree about the result for good reasons. One wants the translation to sound as natural as the original sounded to its first readers. Another wants to feel the pressure of a different way of arranging experience. Those aims overlap, but they do not coincide. A wholly familiar voice can conceal the fact that the characters inhabit a different social world. A persistently unfamiliar voice can make ordinary people seem as though they speak in ceremonial riddles.
+Her father nodded slowly and said something. Mei paused.
 
-I am especially suspicious of praise for a translation's beauty when beauty means that every blunt sentence has become graceful. A rude character should sometimes be rude without eloquence. A joke can be feeble in the original. A letter written in haste may repeat a word because its writer was reaching for a train, not for a subtle effect. The translator who repairs all of this may produce better prose while giving us a less accurate acquaintance with the speaker.
+"What did he say?" asked Tom.
 
-The opposite temptation is to preserve awkwardness as a badge of loyalty. This can be just as misleading. A phrase that is entirely routine in one language may sound strange when its parts are carried over separately. The reader then attributes significance to something that originally passed unnoticed. Literalness is a method with uses; it does not absolve the translator of responsibility for the impression the sentence creates.
+"He says teaching is an honourable profession," said Mei. Her father had actually said that teachers in England were probably not paid very much, but she did not see the value in translating this.
 
-My family letter offered a smaller but more personal difficulty. The woman writing it was brisk. She gave news without explaining everybody's feelings, then asked whether a parcel had arrived. My relative, reading the English version, wanted to know if she sounded lonely. I had chosen a slightly melancholy phrase for the quiet house after the visit. The original allowed that reading, but did not insist on it. My translation had leaned on the scale.
+The dinner continued in this way. Her mother asked whether Tom's parents were still married. They were, happily, which Mei translated accurately. Her mother asked whether Tom could cook. Mei said he cooked very well, which was generous. Her mother asked whether he could use chopsticks, which was a question that could be answered by observation: he was managing quite well, although a piece of tofu had recently escaped across the tablecloth.
 
-I revised the phrase and told my relative why. This did not restore some perfectly neutral version. The new sentence had a different rhythm; it sounded cooler. We compared them and talked about the writer, whom my relative knew better than I did. The conversation yielded more than a declaration that one version was correct. It also reminded me that familiarity with a person is not interchangeable with fluency in a language.
+Then Tom, wanting to make a good impression, put down his chopsticks and said, "Please tell your mother that this is the best meal I've ever eaten. And that her daughter is the most wonderful person I've ever met."
 
-A useful translation can acknowledge its decisions without presenting an inventory of every uncertainty. A brief note may be enough. In conversation, the translator can say that a phrase admits more than one reading. In a novel, the surrounding pages may preserve an ambiguity that a single sentence cannot. The choice depends on what the translation is for and what kind of attention its reader can reasonably give.
+Mei translated the first part. She found herself unable, for reasons she could not have explained, to translate the second.
 
-I kept both versions of the letter. The one I sent was plain, with a short explanation of the phrase we had discussed. Months later, my relative asked about the parcel. Neither of us remembered what it had contained. We had spent an afternoon weighing the emotional temperature of the visit and forgotten the question the writer had actually wanted answered.`,
+Her mother smiled with pleasure and put more pork into Tom's bowl. Her father looked at Mei for a moment with an odd expression and said nothing.
+
+Over the next four days, Mei's translations became more and more creative. When Tom said that he hoped to visit China every year, she translated it as a firm commitment. When her mother asked whether they planned to have children, Mei told Tom that her mother had asked whether he liked spicy food. When her father announced, after a long walk in the park, that Tom seemed "a bit soft," she told Tom that her father thought he was "gentle," which was not wrong, exactly, but not quite right either.
+
+She felt guilty about it, but she told herself she was protecting everyone. Her parents did not need to know every detail of Tom's opinions. Tom did not need to know every detail of theirs. Translation, she reasoned, was not just about words. It was about keeping the peace.
+
+On the last evening, her father asked Tom to go with him for a walk. Mei moved to follow them, but her father held up his hand. "Just the two of us," he said in Mandarin.
+
+"But he doesn't speak Chinese," said Mei.
+
+"We will manage," said her father.
+
+They were gone for an hour and a half. Mei sat at the kitchen table with her mother, too anxious to eat the fruit that was put in front of her. When they finally returned, Tom looked slightly dazed, and her father looked unusually cheerful.
+
+"What happened?" she asked Tom as soon as they were alone.
+
+"It was amazing," said Tom. "We went to a tea house. Your dad's English is actually pretty good. He studied engineering with some British people in the eighties."
+
+Mei stared at him. "What?"
+
+"He understood everything," said Tom. "The whole trip. He said you were the worst translator he had ever heard." He paused. "He also said that you translated the important thing I said at dinner on the first night with your face, even though you didn't say it with your mouth."
+
+Mei felt her cheeks go red.
+
+"He asked whether I was serious about you," Tom went on. "I said yes. He said that was good, because you have been stubborn since you were three, and you need someone patient. Then he paid for the tea and asked me about Manchester United for forty minutes."
+
+The next morning, at the airport, her father hugged her for longer than usual. Then he turned to Tom and said, in careful, slightly old-fashioned English, "Next time, you come for Spring Festival. And next time, I translate."
+
+Tom laughed. Mei, for once in her life, could not think of anything to say in either language.`,
   },
   {
     id: "en-l10-the-viewing", lang: "en", level: 10,
@@ -673,36 +793,64 @@ Her mother said there was a hook above the sideboard, provided it wasn't too big
   },
   {
     id: "en-l10-the-price-of-an-empty-chair", lang: "en", level: 10,
-    title: "The Price of an Empty Chair",
-    blurb: "An opinion essay on unpaid participation and who can afford to be consulted.",
+    title: "The Job Offer",
+    blurb: "Rosa gets her dream job in another city, just as her father starts to need her.",
     kind: "sample", category: "graded", featured: false,
     createdAt: 280_013, readAt: null, bookmark: null,
     source: "Original (Duki) · AI-drafted",
-    body: `At a meeting about changing the opening hours of a community centre, I once heard someone complain that the people who would be most affected had failed to attend. The complaint annoyed me mainly because I agreed with it. Invitations had been sent. Notices had been displayed. There were biscuits. The people present had given up their evenings, and the absentees would presumably complain about whatever they decided.
+    body: `The email arrived at eleven minutes past nine on a Monday morning, and Rosa read it standing in the queue at the coffee shop near her office, so that by the time she reached the counter she had forgotten what she wanted to order.
 
-I was there because I worked from home, had no one to collect from school, and could walk to the centre. I had given up an evening too, but mine had been comparatively cheap. The invitation asked everyone for the same thing. It did not follow that everyone was being asked to pay the same price.
+The offer was from Atlas, a design studio in Edinburgh whose work she had admired since university. They had interviewed her twice in the previous month, once by video and once in person, in a bright converted warehouse full of plants and people who seemed to genuinely enjoy their jobs. She had left the second interview certain that she had talked too much and asked the wrong questions. Apparently not. They were offering her the position of senior designer, with a salary nearly forty percent higher than her current one, and they wanted her to start in eight weeks.
 
-We know this when money is involved. A fee of twenty pounds excludes some people more efficiently than others. Time appears more democratic because everyone receives the same daily allowance. Yet an hour at six in the evening cannot be exchanged for an unused hour at eleven, and it cannot be borrowed from next week. People with authority over their schedules possess something more useful than time in the abstract. They can move it to the place where a decision is being made.
+It was the job she had been working towards for twelve years. It was also four hundred miles from Bristol, where she lived, and where, three weeks earlier, her father had fallen in his kitchen and broken his hip.
 
-The missing person may be working a shift. She may be waiting for a bus whose arrival will determine whether she gets home in time to relieve someone else. She may simply have spent the day doing work that leaves her incapable of sitting under fluorescent lights while strangers debate the word reasonable. Calling her disengaged converts a practical obstacle into a defect of character. It also improves the opinion the people in the room have of themselves.
+Her father, Manuel, was seventy-eight. He had been a mechanic all his working life and had retired only reluctantly, at seventy, after his hands became too stiff to hold small tools. Since her mother's death, he had lived alone in the terraced house where Rosa had grown up, half an hour's drive from her own flat. He was independent, proud and stubborn in the specific way of men who had spent their lives fixing things that other people had broken. The fall had shaken him more than he would admit. The doctors said he would recover, but slowly, and that for several months he would need help with shopping, cooking and getting to appointments.
 
-This is a convenient argument for me to make. I enjoy meetings more than I admit. I like an agenda, a disputed adjective, the minor triumph of suggesting wording that other people accept. Somebody has to draft the letter afterwards, and I like doing that too. My preferences are not shameful, but they are preferences. They do not qualify me to represent people who would rather endure a dental appointment than help compose a joint statement.
+Rosa's brother, Daniel, lived in Australia. He called every Sunday and sent money when it was needed, but he could not drive their father to the hospital or check that he had eaten. That was Rosa's job. It had always been, somehow, Rosa's job.
 
-There is a familiar proposed remedy: pay people to participate. Pay for their time, cover travel, arrange childcare. These are sensible measures. A consultation described as essential should have a budget beyond printing and refreshments. If the organiser can pay a facilitator to ask the questions, it ought at least to consider paying the people whose experience is required to answer them.
+She did not tell anyone about the offer for two days. She went to work, came home, drove to her father's house, made his dinner, washed his dishes and drove home again. She lay awake and made lists in her head. On one side were the reasons to accept: the money, the work, the career she had built, the fact that Atlas would not ask twice. On the other side was a single reason, which was heavier than all the others combined.
 
-Payment changes the situation, though, and we should be candid about how. A voucher may be welcome without replacing wages lost from a shift. A payment made six weeks later does not buy tonight's bus fare. Someone may have reasons for not wanting to complete the paperwork or disclose the information required to receive it. Meanwhile, a person paid to attend can feel pressure to supply the kind of contribution that makes the organiser think the money was well spent. Silence begins to look like a failure to deliver.
+On Wednesday evening, her father noticed.
 
-None of these objections justifies expecting free labour. They suggest asking people how participation could fit into their lives before announcing the arrangement that will supposedly include them. It may mean a short conversation near the school gate, with consent and somewhere private to follow up. It may mean accepting a voice message rather than requiring a written submission. It may mean choosing between two imperfect times instead of assuming the organiser's working hours are a natural property of the subject.
+"You're very quiet," he said, watching her chop onions in his kitchen. "And you've cut those onions three times."
 
-Remote attendance solves some problems and introduces others. A person can join without travelling, but may still be unable to speak freely in a shared room. A microphone that works at the kitchen table does not provide the confidence to interrupt six people seated together elsewhere. The chair has to notice whose unfinished sentence keeps disappearing beneath the conversation. A link in an invitation cannot do that work.
+She had not intended to tell him. But he was looking at her with the same expression he had used when she was fifteen and had scratched his car, and she found herself explaining everything. The email. The studio. Edinburgh.
 
-Even excellent arrangements will leave some people absent. We should resist treating attendance as a referendum on how much a service matters. Someone may depend on the centre and never attend a consultation about it. Dependence can make spare time harder to find. Conversely, a person may attend every meeting because the building opposite their house annoys them. The intensity of a contribution is evidence of intensity, not automatically of the contributor's exposure to the consequences.
+Manuel listened without interrupting. When she had finished, he was quiet for a long time.
 
-The obligation therefore falls partly on those of us who do attend. We can distinguish what we know from what we imagine the absentees would say. We can ask for information about current users instead of promoting our impressions into a mandate. Most uncomfortably, we can accept that our willingness to do the administrative work does not entitle us to have our preferred outcome accepted in gratitude.
+"So you've said no," he said finally.
 
-At the centre meeting, we eventually agreed to recommend an earlier closing time. I helped write the recommendation. Before it went forward, a staff member pointed out that the last hour was used by people coming off a late shift, who rarely crossed paths with the committee. We had counted how few people came through the door. We hadn't asked whether those few had another hour available to them.
+"I haven't said anything yet."
 
-The proposal was postponed while staff spoke to those users. I cannot report a glorious resolution; I moved away before the final decision. What I remember is the embarrassment of reopening the document I had made so clear, then deleting the sentence that said the proposed hours reflected the needs of the community. We had consulted the community that could attend. I sent the revised document to the staff member and asked whether we could join her at the centre one evening before discussing it again.`,
+"But you're going to say no. Because of this." He tapped the walking frame beside his chair with some contempt.
+
+"Papa, you can't even get up the stairs on your own."
+
+"Not yet," he said. "In three months, I will. The doctor says so." He leaned forward. "Rosa, when your mother and I came to this country, we had nothing. We had one suitcase and a phone number for my cousin, who it turned out had moved to Leeds. We worked so that you and Daniel could do whatever you wanted. You want this job. I can see it in your face. If you say no because of me, then what did we do all that for?"
+
+"It's not that simple," said Rosa.
+
+"It's exactly that simple," said her father. "You're the one who's making it complicated."
+
+She did not sleep that night either. But in the morning, instead of making another list, she did something she had never done before in her career. She called Atlas and told them the truth.
+
+She explained that she wanted the job very much. She explained about her father, about the fall and about the three months of recovery. She asked whether there was any possibility of starting remotely, working from Bristol for the first few months and travelling to Edinburgh once a week, and moving permanently in the spring.
+
+She expected them to withdraw the offer. Instead, the studio's director, a calm woman called Fiona, listened carefully and said, "Let me talk to the team."
+
+She called back the next afternoon. Atlas would agree to a remote start for four months, with Rosa travelling to the studio every Tuesday. They would review the arrangement in March. "Honestly," Fiona said, "half of us have parents who've needed us at some point. We'd rather have you a bit late than not at all."
+
+Rosa accepted the job that evening. Then she made some other phone calls. She called Daniel and asked him, for the first time, to pay for a carer to visit their father on the days she was in Edinburgh. He agreed immediately and sounded almost relieved to have been asked. She called her father's neighbour, a retired nurse, who promised to check on him every morning. She called her own friends and asked for help, which she found more difficult than any part of the job interview.
+
+The next four months were exhausting. She caught the six o'clock train every Tuesday and came back late at night. She worked from her father's kitchen table on Thursdays so that she could take him to physiotherapy. Some weeks, she felt as though she were doing two jobs badly instead of one job well.
+
+But her father improved. By January, he was walking with a stick instead of a frame. By February, he was going to the shops on his own. In March, he climbed the stairs to his bedroom without help for the first time, and called Rosa to tell her, sounding as proud as if he had climbed a mountain.
+
+Rosa moved to Edinburgh in April. On her last evening in Bristol, her father cooked dinner for her, for the first time in a year: chicken and rice, the dish her mother used to make. He made her promise to visit once a month.
+
+"And you," she said, "promise to call me if you fall again."
+
+"I won't fall again," he said. "But if I do, I'll call Daniel. It's his turn."`,
   },
   {
     id: "en-l10-in-the-interests-of-clarity", lang: "en", level: 10,
@@ -825,5 +973,105 @@ To: All residents
 Subject: Tuesday
 
 The heating is fixed. Ada and I will be downstairs at two tomorrow. Bring whatever you are reading, or don't. I'll make tea. Graham, you left your scarf on the radiator. I've put it over a chair.`,
+  },
+  {
+    id: "en-l10-the-group-chat", lang: "en", level: 10,
+    title: "The Group Chat",
+    blurb: "Mum sends a message about Christmas to the wrong family chat, and the truth comes out.",
+    kind: "sample", category: "graded", featured: false,
+    createdAt: 280_015, readAt: null, bookmark: null,
+    source: "Original (Duki) · AI-drafted",
+    body: `The Hendersons had two family group chats, and for several years this arrangement worked perfectly well. The first, called Henderson Family, contained everyone: Mum, Dad, their three adult children, the children's partners and Grandma Joan, who had joined reluctantly, posted mainly photographs of her garden and signed every message Love, Mum (Grandma), in case anyone was uncertain who had written it. The second chat, called Sisters, contained only Mum and her sister, Aunt Linda. It was where the real conversations happened.
+
+On the evening of the first of December, at half past ten, Mum sent a long message. It was intended for Sisters. It went to Henderson Family.
+
+It said: Linda, I can't face doing Christmas again this year. Every year I do everything and nobody notices. Sarah's husband criticises my roast potatoes. James will arrive late and leave early. Emma will be on her phone the whole time. And Dad will fall asleep before the pudding. I'm seriously thinking of booking a hotel in Spain and telling them all I've got the flu.
+
+The message was followed, eleven seconds later, by a second one: Oh no.
+
+And then, a minute later, by a third: Please ignore the previous message. That was meant for Linda. Everything is fine.
+
+Nobody ignored the previous message.
+
+Sarah, the eldest, saw it first, because she was in bed scrolling through her phone while her husband, Mark, snored beside her. She read it twice and woke him up. "Do you criticise my mother's roast potatoes?"
+
+Mark, still half asleep, said, "Only constructively," which was the wrong answer.
+
+James, the middle child, saw it in a bar in London, where he was celebrating a colleague's birthday. He read it, put his phone face down on the table and ordered a second drink. Then he picked the phone up again and read it a third time. He had, in fact, arrived late and left early for the last four Christmases, and he had always assumed nobody minded.
+
+Emma, the youngest, saw it immediately, because, as her mother had correctly predicted, she was on her phone. She replied within thirty seconds: Mum, are you okay?? Then, because she was twenty-three and still a little defensive: Also I'm not on my phone THE WHOLE TIME.
+
+Dad, who was in the same room as Mum and had not yet looked at his phone, became aware of the situation only when Mum burst into tears beside him on the sofa.
+
+The next forty-eight hours were, by general agreement, the most dramatic in the history of the Henderson family. The chat filled with messages. Some were apologetic. Some were hurt. Mark posted a long message defending his comments about the potatoes on the grounds that he was "just trying to help," and Sarah replied, in a separate message, that he should stop typing immediately. Grandma Joan posted a photograph of a rose bush, which some family members interpreted as a sign that she had not understood what was happening and others interpreted as a profound comment on the nature of family. She signed it, as usual, Love, Mum (Grandma).
+
+Then, on the third day, something unexpected happened. Emma called a meeting.
+
+It was a video call, the first one the family had ever held with everyone present. Emma had organised it with the efficiency of someone who worked in events management, which she did. She opened with an agenda. Item one: Mum is tired. Item two: Christmas. Item three: potatoes.
+
+"Mum," she said, "you're right. You do everything, and we've never noticed. So this year, we're going to do it differently."
+
+The plan, which the children had clearly been working on behind the scenes, was simple. Christmas would be held at Sarah's house, not their parents'. Each person would be responsible for one part of the meal. James would cook the turkey; he had recently taken a cookery course and was secretly very proud of this. Sarah would do the vegetables. Mark would do the roast potatoes, so that he could discover personally how difficult they were. Emma would organise the table, the decorations and the games, and she promised to put her phone in a basket by the door. Dad would do the washing-up, which would keep him awake until the pudding.
+
+Mum would do nothing at all.
+
+"Nothing?" she said.
+
+"Nothing," said Emma. "You're allowed to sit down and drink wine and criticise everyone's cooking. That's your job."
+
+Mum looked at the faces on her screen, her three children, their partners and her husband, who was sitting beside her on the sofa and holding her hand. For a moment, she could not speak.
+
+"And if you still want to go to Spain," said James, "we'll pay for it. In January. You and Dad. A whole week."
+
+Christmas that year was not perfect. The turkey was slightly dry, because James had been too nervous to take it out of the oven. Mark's roast potatoes were burnt on the outside and hard in the middle, and he apologised to his mother-in-law with a sincerity that moved several people nearly to tears. Dad did the washing-up and fell asleep only after the pudding, on the sofa, with a tea towel still over his shoulder.
+
+But Mum sat at the table with a glass of wine and laughed more than she had in years. In the afternoon, Emma, who had kept her promise about the phone, organised a quiz about family history. Grandma Joan won it easily and announced that she had known about the second group chat all along.
+
+In January, Mum and Dad went to Spain for a week. They sent photographs of the sea to the family chat every day. Mum signed every message the same way: Love, Mum (on holiday, not cooking).`,
+  },
+  {
+    id: "en-l9-the-side-hustle", lang: "en", level: 9,
+    title: "The Side Hustle",
+    blurb: "Jordan sells handmade phone cases online. Then a company orders five thousand of them.",
+    kind: "sample", category: "graded", featured: false,
+    createdAt: 280_016, readAt: null, bookmark: null,
+    source: "Original (Duki) · AI-drafted",
+    body: `Jordan Reyes started making phone cases during the long, empty winter after she lost her job at a printing company. She had always been good with her hands, and she had a small collection of tools left over from the job: a cutting machine, some heat presses and a box of fabric samples that nobody else had wanted. One evening, bored and slightly desperate, she made a case for her own phone out of an old pair of jeans. It had a tiny pocket on the back for a bank card and a small leather strap. A friend saw it and asked if she could have one. Then the friend's sister asked.
+
+By the spring, Jordan had opened a small online shop. She called it Second Skin and made each case by hand, from recycled denim, old leather jackets and fabric remnants she bought from a clothing factory on the edge of town. Each case was slightly different. Each one came with a handwritten card. She sold them for twenty-two pounds each, which covered the materials, the postage and, if she did not count her own time, a small profit.
+
+It was not a fortune, but it was something. She sold perhaps forty cases a month. Some customers sent her photographs of their phones in their new cases, and she stuck the photographs on the wall above her workbench. Her mother, who had been worried about her for months, told everyone at church that her daughter was "an entrepreneur."
+
+Then, one Tuesday morning in October, she received an email that made her drop her coffee.
+
+It was from a woman called Harriet Cole, who described herself as the head of corporate gifts at a large technology company. The company was holding its annual conference in December, Harriet explained, and it wanted to give every attendee a unique, sustainable gift. Harriet had seen Second Skin on social media and loved it. Could Jordan supply five thousand cases, each with the company's logo stitched on the back, by the twentieth of November? The company was prepared to pay thirty pounds per case. Harriet attached a formal purchase order.
+
+Jordan read the email five times. Five thousand cases at thirty pounds was a hundred and fifty thousand pounds. It was more money than she had earned in the previous three years combined.
+
+It was also, she realised, slowly and with a sinking feeling, completely impossible. Working alone, she could make perhaps ten cases a day. Five thousand cases would take her more than a year and a half.
+
+Her first thought was that the email might be a scam. She had read about fake orders that tricked small businesses into buying materials or paying "registration fees." She checked carefully. The company was real. Harriet Cole was real, and her profile on a professional networking website matched the email exactly. When Jordan called the number at the bottom of the message, Harriet answered and spent twenty minutes talking enthusiastically about the conference.
+
+"There's just one thing," said Jordan eventually. "I make every case by hand. On my own."
+
+There was a short silence. "Can you scale up?" asked Harriet.
+
+Jordan did not know what this meant in practice, but she said she would find out.
+
+For the next week, she barely slept. She made spreadsheets. She called her old colleagues from the printing company, several of whom were also unemployed. She visited the clothing factory and asked the manager how much fabric they threw away each month. The answer, it turned out, was several tonnes. She talked to the bank about a loan, and the bank, which had shown no interest in her when she was making forty cases a month, became suddenly attentive when she showed them a purchase order from a famous company.
+
+By the end of the week, she had a plan. She would rent a small unit on an industrial estate and hire six people, mostly her former colleagues. The factory would supply its waste fabric at a low price. Instead of handwritten cards, each case would include a printed card with a short description of where its fabric had come from. It would not be quite the same as before. But each case would still be different, and each one would still be made from material that would otherwise have been thrown away.
+
+The next eight weeks were the hardest of her life. A machine broke down in the third week. Two of her staff caught the flu at the same time. The stitching on the company logo turned out to be more difficult than expected, and the first three hundred cases had to be redone because the logo was upside down. At one point, she worked thirty-six hours without going home. Her mother brought food to the unit and watched, half-proud and half-horrified, as her daughter argued on the phone with a delivery company at two in the morning.
+
+The last box left the unit on the evening of the nineteenth of November, one day before the deadline. Jordan sat on the floor of the empty unit and cried, partly from exhaustion and partly from relief.
+
+The payment arrived in December. After she had paid her staff, the rent, the loan, the materials and the repairs, she had about forty thousand pounds left. It was still more money than she had ever had.
+
+More importantly, the conference had been a success. Several attendees posted photographs of their cases online, and Second Skin's website received more orders in one week than in the previous six months. Two other companies sent enquiries about corporate gifts. The bank called to ask whether she would like to discuss a larger loan.
+
+Jordan kept the unit and four of the staff. She still makes some cases by hand, in the evenings, for her original customers. They cost twenty-two pounds and come with a handwritten card. The photographs on the wall above her workbench now cover most of the wall.
+
+On the wall beside them, in a frame, is a printed copy of the email from Harriet Cole. Below it, in Jordan's handwriting, is a short note to herself: Say yes. Then find out how.`,
   },
 ];

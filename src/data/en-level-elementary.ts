@@ -665,6 +665,78 @@ Sophie picked up the bag before Nora could reach for it.`,
     createdAt: 250_019, readAt: null, bookmark: null,
     source: "Original (Duki) · AI-drafted",
   },
+  {
+    id: "en-l3-the-video-interview", lang: "en", level: 3,
+    title: "The Video Interview",
+    blurb: "Carlos has an important job interview on his laptop. His little sister has plans too.",
+    body: `Carlos had a job interview at ten o'clock on Tuesday. It was for a job at a big hotel in the city, and it was on a video call. He was very nervous.
+
+He wore a white shirt, a blue tie and his old pyjama trousers, because the camera only showed the top half of his body. He put his laptop on the kitchen table and checked the internet three times.
+
+At five to ten, his little sister, Lucia, came into the kitchen. She was seven, and she was off school with a cold.
+
+"What are you doing?" she asked.
+
+"I have an interview," said Carlos. "It's very important. Please be quiet for thirty minutes. Can you do that?"
+
+"Yes," said Lucia, and sat down on the floor.
+
+The interview started well. The manager, Mrs Baker, asked about his last job in a restaurant. Carlos answered all her questions clearly. Then she asked, "Why do you want to work with us?"
+
+Before Carlos could answer, Lucia's face appeared next to his on the screen.
+
+"Because he wants to buy a car," she said. "And he likes the girl at the hotel reception."
+
+Carlos wanted to disappear. Mrs Baker started to laugh.
+
+"Is this your assistant?" she asked.
+
+"My sister," Carlos said. "I'm really sorry."
+
+"Don't be sorry," said Mrs Baker. "I have three children. Last week, my son walked into my meeting with the director, wearing only a towel."
+
+She asked a few more questions, and Carlos answered them, with Lucia sitting very quietly under the table.
+
+The next day, the hotel called. Carlos got the job. On his first day, Mrs Baker asked him one question: "How is your assistant?"`,
+    kind: "sample", category: "graded", featured: false,
+    createdAt: 250_020, readAt: null, bookmark: null,
+    source: "Original (Duki) · AI-drafted",
+  },
+  {
+    id: "en-l4-coffee-at-four", lang: "en", level: 4,
+    title: "Coffee at Four",
+    blurb: "Hannah's first date from a dating app looks familiar. Then she remembers why.",
+    body: `Hannah had never used a dating app before. Her friend Zara made her download it on a Friday night, after two glasses of wine, and helped her write her profile. "Likes hiking, bad films and cheese," it said. "Hates people who are late."
+
+By Sunday, she had a match. His name was Adam. He was a nurse, he liked hiking too, and in his photo he was standing on a mountain with a big smile. They sent messages all week. He was funny and kind, and he asked good questions. On Thursday, he suggested coffee on Saturday at four o'clock, at a café by the river.
+
+On Saturday, Hannah was so nervous that she changed her clothes four times. Then she was nearly late. She drove into the small car park next to the café and saw one empty space. At the same moment, a silver car drove towards it from the other direction.
+
+Hannah got there first. She parked quickly and jumped out. The driver of the silver car opened his window. "Excuse me," he said. "I was waiting for that space."
+
+"Sorry," said Hannah. "I'm late for something important." And she ran into the café without looking back.
+
+She sat by the window and ordered a coffee. Ten minutes passed. Fifteen. Adam was late. She remembered her profile and felt annoyed.
+
+At twenty past four, the door opened. A man came in, looking hot and tired. He looked around the café, saw her and smiled. It was Adam.
+
+Then his smile changed. Hannah's face went red. It was the man from the silver car.
+
+For a moment, neither of them spoke. Then Adam sat down. "I had to park two streets away," he said. "Someone stole my space."
+
+"I'm so sorry," said Hannah. "I thought I was late."
+
+"You were late," said Adam. "And now I'm late. Your profile says you hate people who are late."
+
+Hannah started to laugh, and so did he. They talked for three hours. When they left, it was dark, and Adam walked her to her car.
+
+"Next time," he said, "I'll get there first."
+
+There was a next time. And on their wedding day, a year later, the car park by the river had a small sign on one space. It said: Reserved for Adam.`,
+    kind: "sample", category: "graded", featured: false,
+    createdAt: 250_021, readAt: null, bookmark: null,
+    source: "Original (Duki) · AI-drafted",
+  },
 ];
 
 export const EN_ELEMENTARY_TOPICS: Record<string, string[]> = {
@@ -688,4 +760,6 @@ export const EN_ELEMENTARY_TOPICS: Record<string, string[]> = {
   "en-l4-the-night-receptionist": ["work", "daily-life", "adventure"],
   "en-l4-the-bench-at-stop-six": ["daily-life", "family", "travel"],
   "en-l4-captain-on-the-bench": ["sports", "feelings", "health"],
+  "en-l3-the-video-interview": ["work", "family", "humor"],
+  "en-l4-coffee-at-four": ["feelings", "humor", "daily-life"],
 };

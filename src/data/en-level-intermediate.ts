@@ -66,24 +66,46 @@ Maya`,
   {
     ...DEFAULTS,
     id: "en-l5-your-first-repair-cafe", level: 5, createdAt: 260_002,
-    title: "Your First Repair Cafe",
-    blurb: "How to prepare for a visit to a repair cafe run by volunteers.",
-    topics: ["how-to", "daily-life"],
-    body: `A repair cafe is an event where volunteers help people examine broken things. Some events accept clothes and small household objects; others have people who understand bicycles or particular machines. The service may be free, although you might be asked to pay for parts or leave a donation. A repair is never certain.
+    title: "The Toaster That Would Not Die",
+    blurb: "Marco wants a smart new toaster. First he has to prove the old one is dead.",
+    topics: ["shopping", "family", "humor"],
+    body: `Marco had already chosen the new toaster. It was silver, it connected to your phone, and it could toast four slices at once while playing music. It was also on sale until Sunday.
 
-Before carrying your broken object across town, read the event's information. Check what the volunteers accept, whether you need an appointment, and when they stop taking new jobs. A volunteer who can mend a jacket may not be able to examine a printer. Ask first if the information is unclear.
+The only problem was his grandmother. She had owned the same yellow toaster since 1989, and she refused to throw it away.
 
-Write down what went wrong. "It doesn't work" is a start, but a short history is more useful. Did your bag's zip stop closing after something caught in it? Does your radio fail every time, or only sometimes? Say what you noticed without pretending you know the cause. You don't need technical language.
+"It's broken, Nonna," Marco said. "It burns one side and leaves the other side white."
 
-Bring the parts that belong with the object, such as its instructions or a loose button. Ask the organisers what else they need. If it is an electronic device, protect your private information before handing it over. Don't share passwords simply because someone is helping you. For anything involving electricity, heat, or a damaged battery, ask for specific safety advice before transporting or using it.
+"Then I turn the bread over," she said. "Problem solved."
 
-Clean ordinary dirt from the object where it is safe to do so. Empty the pockets of a coat and remove food from a lunch bag. Volunteers are giving their time, and a clean item is easier to handle. However, don't open a case or try a risky repair just to prepare for the visit.
+On Saturday, Marco saw a poster at the library: Repair Cafe, 10 a.m. to 1 p.m. Bring your broken things. Free coffee. He had a plan. He would take the toaster to the experts. The experts would say it was hopeless. Then Nonna would have to accept the new one.
 
-At the event, explain the problem and then listen. The volunteer might ask to see how you usually use the item. If the event allows you to watch, ask questions without touching tools or parts unexpectedly. You may discover how to look after the object, even if it cannot be repaired that day.
+The repair cafe was in a church hall. There were long tables covered with lamps, bicycles, radios and a very sad vacuum cleaner. A volunteer called Bev, who looked about seventy, waved him over.
 
-Agree on costs before anyone orders a part. Also ask what happens if the repair fails. A volunteer may explain that an item needs a professional repair, or that replacing it makes more sense. That answer can be disappointing, especially if the object means a lot to you.
+"What have we got?" she asked.
 
-Before leaving, ask whether the item is ready to use and whether any work remains. Don't assume that being examined means it is safe. Take your belongings and any loose pieces with you. If the repair succeeds, you can thank the volunteer by explaining how you use the object. A mended backpack that goes to school every day has a more interesting future than one that stays in a cupboard.`,
+"A dead toaster," Marco said. "It's really old. I think it's time to say goodbye."
+
+Bev turned it over in her hands like a doctor with a patient. She opened the bottom with a small screwdriver. A cloud of crumbs fell onto the table.
+
+"Oh, this is a good one," she said. "They don't make them like this anymore."
+
+"That's what I was worried about," Marco said quietly.
+
+Bev found the problem in four minutes. One small wire was loose, and the crumbs were blocking a spring. She cleaned it, fixed the wire and closed it up. Then she plugged it in and put in two slices of bread from her own lunch bag. Two minutes later, the toast jumped out. It was golden on both sides.
+
+People at the next table clapped. Marco did not clap.
+
+"That will last another thirty years," Bev said proudly.
+
+When Marco got home, Nonna was waiting at the kitchen door. He put the toaster on the counter and made her a perfect piece of toast. She ate it slowly and smiled.
+
+"So," she said. "What was the name of that silver toaster you wanted?"
+
+Marco looked at her. "Why?"
+
+"Because my friend Rita needs a new one. Hers is broken." She picked up her phone. "You can show me how to order it. And then you can take Rita's old one to your repair lady."
+
+Marco sighed and took out his phone. At least somebody was getting the music toaster.`,
   },
   {
     ...DEFAULTS,
@@ -142,53 +164,90 @@ She clapped softly, then checked the board. They were taking the same train. On 
   {
     ...DEFAULTS,
     id: "en-l5-a-room-above-the-kitchen", level: 5, createdAt: 260_005,
-    title: "A Room Above the Kitchen",
-    blurb: "A hotel guest explains what went wrong and asks for a specific response.",
-    topics: ["letters", "travel"],
-    body: `Dear Hotel Manager,
+    title: "Room Twelve",
+    blurb: "Alice books a quiet hotel weekend. At five a.m., someone downstairs starts singing.",
+    topics: ["travel", "food", "humor"],
+    body: `Alice had chosen the Willow Hotel for one reason. The website promised "a peaceful escape." After a month of long days at the office, peace was all she wanted.
 
-I stayed at the Willow Hotel last weekend, from Friday to Sunday, in room twelve. My booking was under the name Alice Wong. I am writing about the noise from the kitchen below my room and about the way my complaint was handled on Saturday morning.
+Her room was small but pretty, with a soft bed and a view of the garden. She went to sleep at ten o'clock with a smile on her face.
 
-I booked through your website because it described the hotel as a quiet place for a weekend break. I understand that a hotel kitchen cannot be silent. People need to prepare breakfast, and some noise during the day is reasonable. However, on both mornings, loud voices and the sound of heavy equipment woke me before five thirty.
+At five o'clock in the morning, someone began to sing.
 
-On Friday night, I thought it might be a single delivery. After breakfast on Saturday, I asked the person at reception whether I could move. She checked the room list and said the hotel was full. I accepted that answer. I did not expect you to ask another guest to leave so that I could have their room.
+It was a man's voice, loud and happy, and it came straight up through the floor. He was singing an old love song, and he did not know all the words, so he filled the gaps with "la la la." There was also the sound of metal trays and a machine that made a long, low hum.
 
-I then asked whether the kitchen could keep the noise down early the next morning. The receptionist said she would speak to the kitchen manager. Unfortunately, the noise began at the same time on Sunday. When I mentioned it while checking out, a different receptionist said she knew nothing about my earlier complaint.
+Alice put her pillow over her head. The singing continued. At six, she gave up, got dressed and went down to the front desk.
 
-That second conversation was more upsetting than the noise itself. I had explained the problem calmly and thought someone was dealing with it. Being asked to explain it again, while a taxi waited outside, made me feel that the first conversation had been forgotten.
+"Good morning," the receptionist said brightly. "Did you sleep well?"
 
-Several parts of my stay were good. The room was clean, and the evening receptionist helped me find a bus to the coast. Please do not read this letter as a complaint about every member of your staff. I am concerned about this room and about how information passes between shifts.
+"Until five," Alice said. "What is directly under room twelve?"
 
-I would like a partial refund for the two nights. I paid two hundred pounds in total, and I think a refund of sixty pounds would be reasonable. If you disagree, please explain what you can offer. I would also like you to check whether future guests should be warned about early kitchen noise before booking room twelve.
+The receptionist's smile became a little smaller. "The kitchen. That's our baker, Luis. I'm so sorry. We usually don't give that room to guests. We can move you tonight, of course, and take twenty percent off the bill."
 
-I have attached my booking confirmation and receipt. Please reply by email within two weeks. I am at work during most of your reception hours, so a phone call would be difficult to answer. If you need another detail about the booking, you can ask me by email.
+Alice was about to say yes when the smell reached her. It was warm, sweet and buttery. It was coming from the door behind the desk.
 
-I hope you will discuss the complaint with both reception and kitchen staff. The problem might be difficult to remove completely, but guests should know what to expect.
+"Is that bread?" she asked.
 
-Yours sincerely,
-Alice Wong`,
+"Croissants," the receptionist said. "And cinnamon rolls on Saturdays."
+
+A short man in a white apron put his head through the door. He was holding a tray. "Is this the lady from twelve?" he asked. "Maria told me. I'm sorry about the singing. My wife says I sound like a cow with a cold."
+
+Alice laughed for the first time in a month. "You need to learn the words," she said.
+
+"I know the words in Spanish," he said. "In English, they're hard."
+
+He gave her a cinnamon roll, still hot. It was the best thing she had eaten all year.
+
+That night, the hotel offered her a quiet room on the top floor. Alice thought about it and said no, thank you. At five the next morning, when the singing started, she was already awake, with a printed copy of the song's English words in her hand.
+
+By seven, she had learned to fold croissants, and Luis had learned the second verse.`,
   },
   {
     ...DEFAULTS,
     id: "en-l5-recording-a-family-interview", level: 5, createdAt: 260_006,
-    title: "Recording a Family Interview",
-    blurb: "How to collect a relative's memories without turning a visit into an exam.",
-    topics: ["how-to", "family", "history"],
-    body: `A family interview can begin with a very ordinary question: "What was your first job?" The answer may lead to a crowded bus, an unpleasant manager, or a friend whose name you have never heard. Recording that conversation lets you return to the details later. It also needs more care than simply putting a phone on the table.
+    title: "Grandpa the Rock Star",
+    blurb: "A school project, a phone recording, and a story nobody in the family believes.",
+    topics: ["school", "family", "humor"],
+    body: `For her history project, Zoe had to interview someone over the age of seventy. She chose her grandfather because he lived nearby and always had cookies.
 
-Ask the person before you record. Explain why you want the interview and who might hear it. A recording for your own family is different from one for a school website. If your plans change, ask again. Being related does not give you permission to publish someone's voice or private memories.
+She put her phone on the kitchen table and pressed the red button. "Okay, Grandpa. Question one. What was your first job?"
 
-Choose a quiet place where both of you can sit comfortably. Test the recorder with a short conversation, then play it back. You need to hear both voices clearly. Check the battery and storage space too. These small checks are easier to do before somebody tells a story they may not feel like repeating.
+Grandpa leaned back in his chair. "I was in a rock band."
 
-Prepare a few questions, but leave room to follow the answers. "Did you enjoy school?" may get a simple yes or no. "What happened on a normal school morning?" gives the person more to describe. Ask one question at a time, and allow pauses. Someone searching for a memory may need silence rather than another question.
+Zoe laughed. "No, seriously."
 
-Listen for details you don't understand. If your aunt mentions "the old place," ask where that was. If your grandfather uses the name of a tool, ask what it did. Future listeners may know even less than you do. You can ask for explanations without making the conversation feel like a test.
+"Seriously. The summer of 1971. We played in clubs all over the north of England. We even had a song on the radio once. Only once, but still."
 
-Memories are not always certain. Two people can remember the same event differently. Don't force a choice during the interview just because you want a clear answer. You can note the disagreement and compare dates or documents afterwards. A phrase such as "I think it was winter" should not become "It was winter" when you write up the conversation.
+Zoe looked at him. Her grandfather wore brown sweaters, listened to the news every hour and went to bed at nine. "What instrument did you play?"
 
-Agree that the speaker can skip a question or stop. If a subject becomes uncomfortable, offer to take a break or move on. A dramatic story isn't worth making a relative feel trapped at their own kitchen table.
+"Well," he said, and he took a cookie. "That's a more complicated question."
 
-Afterwards, save a clearly named copy and keep another copy somewhere safe. Write down the date, the speakers' names, and any limits on sharing. Let the person listen or read what you plan to use. Correct mistakes, respect anything they ask you to remove, and thank them for their time. You may finish with fewer stories than you expected, but the ones you keep will have been shared willingly.`,
+At dinner, Zoe told the family. Her mother almost dropped the potatoes. "Dad, you worked in a bank for forty years."
+
+"After the band," he said calmly.
+
+"You never told us about any band!"
+
+"You never asked."
+
+Zoe's brother searched online for the band's name, The Wet Tuesdays. At first he found nothing. Then, on a website for old music fans, he found a photo. Four young men with long hair stood in front of a van. The one at the end, holding a box of cables, had Grandpa's nose.
+
+"You're not holding a guitar," Zoe said.
+
+"No," Grandpa admitted. "I drove the van and carried the equipment. I set up the drums every night. I was what they called a roadie."
+
+"So you weren't in the band."
+
+"I was in the band for one night." He smiled. "In Leeds, the guitar player ate some bad fish and couldn't stand up. I knew all the songs because I'd heard them a hundred times. So I played. Badly. But I played."
+
+"Is that the night the song was on the radio?" Zoe asked.
+
+"No," he said. "That's the night they asked me to go back to driving the van."
+
+Everyone laughed, including Grandpa. Then Zoe's mother asked the question everyone was thinking. "Do you still remember the songs?"
+
+Grandpa closed his eyes and began to sing, very quietly, tapping the rhythm on the table with a spoon. It was not a good voice, but he knew every single word.
+
+Zoe got the highest mark in the class. Her teacher wrote, "Excellent interview. Wonderful details." The next week, Grandpa bought a cheap guitar. He still plays badly, but now he plays every Sunday, and the whole family has to listen.`,
   },
   {
     ...DEFAULTS,
@@ -223,24 +282,40 @@ That evening, Nina sent her parents a photograph from the cafe. In the message, 
   {
     ...DEFAULTS,
     id: "en-l5-the-city-under-the-map", level: 5, createdAt: 260_008,
-    title: "The City Under the Map",
-    blurb: "A visitor discovers why two useful maps can describe the same city differently.",
-    topics: ["travel", "daily-life"],
-    body: `On my first visit to a large city, I used the underground railway map to decide where to walk. Two stations looked far apart, so I bought a ticket and changed trains twice. When I came out, I could see the street where I had started. The journey had taken twenty minutes. The walk would have taken five.
+    title: "Two Percent Battery",
+    blurb: "On holiday in Lisbon, Sam's phone dies, and Priya has to ask real people for directions.",
+    topics: ["travel", "science", "humor"],
+    body: `Sam and Priya had planned their trip to Lisbon carefully. Or rather, Sam's phone had planned it. It had the hotel booking, the train tickets, the restaurant reservation and a map with every street they needed.
 
-Nothing was wrong with the railway map. It showed which stations were connected and where I could change lines. That was the information a passenger needed. To make those connections easy to read, the designer had changed distances and straightened routes. I had asked the map a question it wasn't designed to answer.
+On their second evening, at the top of a steep hill, the screen went black.
 
-Every map leaves things out. A map that included every bench, doorstep, and tree would be difficult to carry and almost impossible to read at a useful size. The choices depend on the purpose. A walking map may show paths that a road map ignores. A map of bus services may make an important hospital clear while leaving nearby streets unnamed.
+"It's okay," Sam said. "It said two percent. Two percent is still something."
 
-Colour and symbols also guide our attention. A wide coloured line may look like the most important road, but importance can mean different things. For a driver, it might mean a fast route across town. For someone walking with a child, a smaller road with good crossings may be a much better choice.
+"Two percent was twenty minutes ago," Priya said. "Where's the restaurant?"
 
-Digital maps can make these decisions feel automatic. We enter a destination and receive a route, sometimes with a very exact arrival time. Yet the route still depends on choices. Is it for walking or driving? Does it avoid stairs? Does it assume a speed that feels comfortable to us? A confident instruction can still be unsuitable.
+Sam looked around at the narrow streets, which all seemed to go up or down. "Somewhere near a church," he said. "With a yellow door."
 
-I now compare the route with a wider view before leaving. I check the travel mode and look for rivers, railway lines, and other barriers. If accessibility matters, I seek specific information rather than trusting a general route. I also check current notices, because a bridge or station entrance can close after a map was made.
+"Every church here has a yellow door."
 
-There is pleasure in looking beyond the suggested line. On that first city visit, I eventually walked between the two stations. I found a public garden, a quiet square, and a bakery with a queue outside. None of them had been visible on the railway map.
+Their table was booked for eight o'clock. It was seven forty. Priya's phone was at the hotel, charging, because Sam had said, "We only need one phone."
 
-I still keep that map folded in an old travel notebook. It was excellent for finding trains. The street map I bought later was excellent for getting lost slowly on purpose. I needed both, but I needed to understand what each one could tell me before asking it where to go.`,
+"Okay," Priya said. "We'll do it the old way. We'll ask someone."
+
+Sam looked nervous. He did not like asking strangers for help. He preferred apps, which never sighed or looked at their watches.
+
+Priya walked up to an old man sitting outside a shop with a small dog. "Excuse me, do you speak English?"
+
+"A little," he said. "My dog speaks better."
+
+She explained: a restaurant, a church, a yellow door, something with "sardine" in the name. The man thought about it, then called inside the shop. A woman came out, then a teenager, then a man carrying a box of oranges. Soon five people were arguing in Portuguese and pointing in three different directions.
+
+Finally the teenager said in perfect English, "You mean Casa da Sardinha. It's my uncle's place. I'll walk you there."
+
+The walk took eight minutes and went down two hundred steps. On the way, the teenager, whose name was Tiago, told them which bakery had the best custard tarts and which viewpoint was full of tourists. "Go to this one instead," he said, and drew a map on the back of Priya's receipt.
+
+At the restaurant, Tiago's uncle gave them the table by the window and a free bottle of wine. "Any friend of Tiago," he said, although they had known Tiago for eight minutes.
+
+The next day, Sam charged his phone, but he left it in his pocket. They followed the map on the receipt instead. They found the bakery, which was down a narrow street with washing hanging between the windows, and the custard tarts were still warm. The viewpoint was empty except for a cat and an old couple sharing a newspaper. The map was not to scale, and one street on it did not exist. It was still the best day of the trip.`,
   },
   {
     ...DEFAULTS,
@@ -330,46 +405,92 @@ Helen`,
   {
     ...DEFAULTS,
     id: "en-l6-a-fair-test-for-paper-towels", level: 6, createdAt: 260_012,
-    title: "A Fair Test for Paper Towels",
-    blurb: "A simple household comparison shows why the question matters as much as the result.",
-    topics: ["how-to", "science", "shopping"],
-    body: `Two brands of paper towel are on sale. One roll costs less, but its advertisement claims that each sheet absorbs more water. You could accept the claim, choose the prettier packet, or design a small comparison. Before reaching for a jug, decide what you want to find out. The best towel per sheet may not be the best towel for the money.
+    title: "The Paper Towel War",
+    blurb: "Four flatmates, one shared shopping app, and a fight about who really pays for what.",
+    topics: ["shopping", "humor", "feelings"],
+    body: `It started with paper towels, as these things often do.
 
-Start with a narrow question, such as how much water equal areas of the two towels can hold under the same conditions. Equal areas matter because the brands may sell different sheet sizes. Comparing one large sheet with one small sheet would mix up the effect of the material with the amount of material being tested.
+There were four people in the flat on Granger Road: Kofi, who was studying medicine; Hannah, who worked at a bank; Jess, a nurse who did night shifts; and Theo, who said he was "between projects." To keep things fair, they used an app to split the cost of shared shopping. Whoever bought something added it to the app, and the app calculated who owed what.
 
-Write down a method before starting. For a simple classroom demonstration, you might weigh each dry sample, wet it thoroughly in a shallow tray, let it drip for a fixed time, and weigh it again. The increase in mass gives a way to compare retained water. Use the same water, handling method, and waiting time for both brands. Work on a stable surface away from electrical equipment.
+The system worked well for six months. Then Hannah noticed something.
 
-The method will still have weaknesses. Holding one sample more tightly could squeeze water out. A kitchen scale may be too rough to detect small differences. A towel might tear while wet, making the result difficult to compare. Record these problems instead of quietly removing an inconvenient trial.
+"Theo," she said one evening, holding her phone like evidence in a courtroom, "you've added paper towels to the app eleven times this month."
 
-Repeat the comparison with fresh samples. One result can reflect a mistake or an unusual piece of paper. Several trials let you see whether the differences are reasonably consistent. Alternate which brand you test first, and label the samples clearly. If possible, use simple codes so the person measuring does not know which brand they expected to win.
+Theo looked up from the sofa. "We use a lot of paper towels."
 
-Keep the original measurements, including units, and calculate the results in the same way for each brand. An average can summarise the trials, but also look at how widely the results vary. If the difference between brands is smaller than the uncertainty in your measurements, the sensible conclusion may be that your test cannot distinguish them.
+"Nobody uses eleven packs of paper towels in a month. That's forty-four rolls."
 
-Finally, return to the shopping question. Holding more water per equal area does not tell you how easily a towel tears, how well it removes grease, or how much you need for a real spill. Price per roll is also incomplete if rolls contain different amounts of paper.
+Kofi did the maths quickly. "That's more than a roll a day."
 
-A useful report explains what was tested, how it was measured, and what remains unknown. You do not need to announce a universal winner. You might conclude that one brand held more water in your particular test, while the cheaper brand still met your household's needs. That is a less exciting claim than an advertisement, but a much easier one to defend.`,
+Theo shrugged. "Have you seen how Jess cleans the kitchen?"
+
+Jess, who had just come home after twelve hours on a hospital ward, did not find this funny. "I clean it because nobody else does."
+
+The argument went on for an hour. Hannah made a spreadsheet. Kofi suggested a vote. Jess went to bed. Theo said he felt "attacked by data" and went for a walk.
+
+The next morning, Hannah got up early and checked the cupboard under the sink. There were two rolls of paper towels. Not forty-four. Two.
+
+That evening, she sat Theo down at the kitchen table. "Where are the paper towels?"
+
+Theo was quiet for a long time. Then he took a deep breath. "There aren't any," he said. "I mean, there were never eleven packs. I added them to the app, but I didn't buy them."
+
+Kofi stared at him. "So you've been stealing from us?"
+
+"Not exactly." Theo looked embarrassed. "I lost my job in September. I didn't want to tell you. I couldn't pay my share of the rent, so I used the app to make the numbers work. I was going to pay it all back."
+
+Nobody said anything for a moment.
+
+Then Jess, who had come into the kitchen in her pyjamas, sat down next to him. "You idiot," she said kindly. "Why didn't you just tell us?"
+
+They worked out a plan. Theo would pay back the money slowly, and until he found a job, he would do all the cleaning. All of it.
+
+Two weeks later, Theo got a job at a café. On his first day, he came home with a present for everyone: a single, very large pack of paper towels.
+
+Hannah added it to the app. Then she deleted it, and wrote "on the house."`,
   },
   {
     ...DEFAULTS,
     id: "en-l6-the-joke-that-needed-a-note", level: 6, createdAt: 260_013,
     title: "The Joke That Needed a Note",
-    blurb: "Translating a small joke raises a larger question about what to preserve.",
-    topics: ["culture", "humor", "literature"],
-    body: `Suppose a cartoon shows a fish working alone in an office. Underneath, the artist has written, "Our sole employee." In English, sole can mean only, but it is also the name of a kind of fish. The sentence describes both the lonely worker and the creature sitting at the desk. A reader who knows both meanings can understand the joke almost immediately.
+    blurb: "Kenji's first joke at his new London office falls flat. His second one is better.",
+    topics: ["work", "humor", "feelings"],
+    body: `Kenji had been working at the design agency in London for three weeks when he decided it was time to tell a joke.
 
-Now imagine translating that caption into a language whose word for the fish has no connection with the word for only. A completely accurate translation of the sentence may describe the picture and lose the joke. Nothing has been translated incorrectly at the level of separate facts, yet an important part of the cartoon has disappeared.
+He had noticed that his colleagues joked all the time. They joked in meetings, in the kitchen and in the group chat, where people posted pictures of cats wearing tiny hats. Kenji understood most of the jokes, but he never made any. He was afraid his English would let him down. He worried that people thought he was too serious.
 
-A translator has several choices. One is to explain the double meaning in a note. That works in a book about language, where the explanation may be more interesting than the original joke. It works less well beneath a cartoon on a greeting card. By the time the reader finishes the note, the moment for a quick laugh has passed.
+So, on Monday morning, he prepared. He found a joke he liked, practised it twice in the bathroom mirror and waited for the right moment.
 
-Another choice is to create a different joke that suits the picture. The wording may move further from the original while giving readers a similar experience. This requires judgment. The translator should not quietly introduce an insult or a reference that changes the artist's attitude towards the character. A funny sentence can still be the wrong sentence for that cartoon.
+The moment came during the weekly team meeting. Their manager, Fiona, was talking about a client who kept changing his mind about the colour of his logo.
 
-The difficulty becomes greater when humour depends on shared experience rather than on a single word. A joke about a school examination may be obvious to people who took it and confusing to everyone else. Replacing it with a familiar examination could help the new audience, but it could also make the story seem to happen in a different country.
+"First he wanted blue," she said. "Then green. Now he says he wants 'blue, but happier.'"
 
-Readers sometimes treat any departure from the original wording as a failure. That is understandable when details matter: a contract and a medicine label should not be treated like a comedy script. In literature, however, rhythm, surprise, and the speaker's personality also carry meaning. Preserving every word order may damage those parts.
+Everyone laughed. Kenji saw his chance.
 
-There is no method that protects everything at once. The purpose and setting of the translation affect the choice. A student edition may benefit from notes. A performance needs lines that actors can speak and an audience can follow in real time. A bilingual cartoon might simply keep both captions and let the picture help.
+"Maybe," he said, "he is feeling a little blue."
 
-When a translated joke fails, the reader is not necessarily missing something obvious. The joke may depend on a connection the new language does not provide. Recognising that possibility makes reading less frustrating. It can also send a curious reader back to the original, where an ordinary little word suddenly has two jobs.`,
+There was a silence. It was not a long silence, perhaps two seconds, but it felt like a whole afternoon. Somebody coughed. Fiona smiled politely and went on to the next point.
+
+Kenji's face went hot. He spent the rest of the meeting looking at his notebook.
+
+Afterwards, in the kitchen, his colleague Dev found him making tea. "Hey," Dev said. "That was a good joke."
+
+"Nobody laughed."
+
+"That's because Fiona said 'blue' and nobody was expecting you to speak. We were still laughing at the client. Your timing was off, not your joke." Dev grinned. "Also, it's a very old joke. My dad tells that joke."
+
+"Is that bad?"
+
+"It's terrible," said Dev. "That's what makes it good."
+
+Kenji thought about this all week. On Friday, he made a decision. He printed a small card and stuck it on his computer screen. It said: Kenji's Joke Timetable. Monday: no jokes. Tuesday: one joke, before lunch. Wednesday: emergency jokes only.
+
+Within an hour, three people had stopped by his desk to read it. Someone added a line at the bottom: Thursday: Dev's dad's jokes. By the afternoon, the card had appeared in the group chat, next to the cats in hats.
+
+The next Monday, Fiona started the meeting by looking at Kenji. "Before we begin," she said, "is this an approved joke day?"
+
+"No," said Kenji seriously. "Jokes are on Tuesday."
+
+Everyone laughed. This time, he had got the timing exactly right.`,
   },
   {
     ...DEFAULTS,
@@ -434,45 +555,95 @@ Jean`,
     ...DEFAULTS,
     id: "en-l6-a-meeting-with-an-ending", level: 6, createdAt: 260_016,
     title: "A Meeting with an Ending",
-    blurb: "How a small neighbourhood group can discuss a proposal and reach a clear decision.",
-    topics: ["how-to", "news", "daily-life"],
-    body: `Your neighbourhood group has an hour to decide how to use a small shared garden. One person wants vegetable beds, another wants benches, and several people simply want the discussion to end. A useful meeting begins before anyone takes a seat. People need to know what can be decided, who has the authority to decide it, and which limits already exist.
+    blurb: "The neighbours have argued about the garden for months. A nine-year-old has had enough.",
+    topics: ["news", "humor", "nature"],
+    body: `The residents' meeting at Elm Court had been going on for an hour and forty minutes, and nobody had agreed on anything.
 
-Send a short agenda in advance. State the actual question rather than a broad subject such as "The garden." For example, the group might be choosing between two plans within an agreed budget. Include the plans and explain any voting rules. If the group has formal rules, follow them rather than inventing a new procedure on the night.
+The question was simple. There was a small piece of grass behind the building, and the landlord had given the residents three hundred pounds to improve it. What should they do with it?
 
-Think about access as well as attendance. Can people enter the room, hear the discussion, and read the documents? Provide a way to raise needs beforehand. Where practical, accept written comments from people who cannot attend, and explain how those comments will be considered. Do not imply that a written comment automatically counts as a vote if the rules say otherwise.
+Mr Patel from number four wanted vegetable beds. "We could grow our own tomatoes," he said, for the sixth time.
 
-At the start, confirm the finishing time and the purpose. Choose someone to guide the discussion and someone to record decisions. These jobs are easier when separate people do them. The person taking notes does not need to write every sentence, but should record the proposal accurately before the group decides.
+Mrs Gordon from number one wanted benches. "Some of us are eighty-two and would like to sit down," she said, also for the sixth time.
 
-Allow a short period for questions about facts before debating preferences. The cost of a bench is a factual question; whether a bench is a better use of space is a judgment. If an essential fact is unknown, identify who will check it. Confidence and volume are not evidence that a price or permission has been confirmed.
+The young couple from number seven wanted a barbecue area. The man from number nine, who had arrived late, wanted to know why nobody had fixed the front door. He was told that this was not on the agenda. He said that it should be. Somebody else said that the agenda was the problem.
 
-During discussion, invite people who have not spoken to contribute without forcing them. Give each speaker a reasonable opportunity, and stop repeated interruptions. Summarise disagreements fairly. Saying "Everyone wants benches" because the three loudest people want them can make quieter members feel that the result has already been chosen.
+In the corner, Amara Okafor, aged nine, was sitting on the floor with her colouring book. Her mother had brought her because there was nobody at home to watch her. Amara had finished colouring three dragons and a castle. Now she was listening.
 
-Before any vote, read the exact proposal aloud. Include conditions, costs, and responsibilities that form part of it. Record the outcome using the group's agreed method. If a decision must be postponed, record what information is missing and when the group will return to it. Postponement should have a next step, not an indefinite promise.
+"What if," said Mr Patel, "we had vegetable beds with a bench next to them?"
 
-Finish by confirming who will do what and by when. Share a brief record afterwards and provide a way to correct factual errors. A clear result may still disappoint someone who preferred vegetables to benches. They should nevertheless be able to understand how the decision was reached, what was approved, and whether they volunteered to buy anything.`,
+"Then there's no room for the barbecue," said the young couple.
+
+"Barbecues attract rats," said Mrs Gordon.
+
+"Tomatoes attract rats," said the man from number nine, who was still annoyed about the door.
+
+Amara stood up. "Excuse me," she said loudly.
+
+Everyone turned around. Her mother looked worried.
+
+"At school," Amara said, "when we can't decide, we each get one vote and you can't talk while people are voting. Then you do what most people want. And if you lose, you're not allowed to be sad for more than one day."
+
+The room was silent. Then Mrs Gordon laughed. "Well," she said. "That's more organised than this meeting."
+
+They voted with pieces of paper in a biscuit tin. Amara counted them. Benches won by one vote, but Amara pointed out that three hundred pounds could buy two benches and one vegetable bed, if Mr Patel didn't mind a small one. Mr Patel said he didn't mind at all. The young couple said they could bring a portable barbecue to the benches in summer.
+
+"And the door?" asked the man from number nine.
+
+"Next meeting," said Amara. "I'll be the chair."
+
+The meeting ended after one hour and fifty-two minutes. It was the shortest one in the building's history.`,
   },
   {
     ...DEFAULTS,
     id: "en-l6-why-the-street-stays-warm", level: 6, createdAt: 260_017,
-    title: "Why the Street Stays Warm",
-    blurb: "What buildings, trees, and night-time temperatures reveal about urban heat.",
-    topics: ["science", "weather", "nature"],
-    body: `After a hot afternoon, a walk from a busy street into a shaded park can feel like a change in the weather. The sun is the same, and the places may be only a few minutes apart. Yet the materials under our feet, the shade above us, and the movement of air can make the experience very different.
+    title: "The Hottest Day of the Year",
+    blurb: "In a heat wave, Omar keeps checking on his neighbour. She keeps telling him to go away.",
+    topics: ["weather", "health", "daily-life"],
+    body: `On the hottest day of the year, the news said it was thirty-eight degrees, and Omar's small flat felt even hotter. He had a fan, but it only moved the hot air from one side of the room to the other.
 
-Sunlight warms surfaces. Dark road materials often absorb much of the sunlight reaching them, while a tree's shade reduces the sunlight falling directly on the ground below. Buildings and paved surfaces can also store heat during the day and release it later. This helps explain why a street may remain warm after the sun has gone down.
+At lunchtime, he thought about Mrs Kowalski.
 
-Plants affect heat in another way. Water moves from soil through plants and eventually enters the air as water vapour. Evaporation uses energy and can cool the surrounding environment. The amount of cooling depends on conditions, including available water and the kind of vegetation. A dry patch of grass does not behave like a healthy, well-watered tree.
+She lived alone across the hall, in a flat that faced the sun all afternoon. She was eighty-six and very independent. When Omar had once offered to carry her shopping, she had told him she had carried her own shopping since 1958 and did not plan to stop now.
 
-Cities also produce heat through human activity. Vehicles, machinery, and cooling systems release heat. Air conditioning can make a room comfortable while sending heat outdoors. The effect on a particular street depends on the number and arrangement of buildings and machines, as well as the weather.
+He knocked on her door anyway.
 
-The tendency for an urban area to be warmer than nearby less built-up surroundings is often called the urban heat island effect. It is not a promise that every part of every city is always hotter. Wind, cloud, local geography, and the time of day all matter. A shaded city garden and an exposed field can produce a different comparison from a dense shopping district and nearby woodland.
+"What?" she called.
 
-Measuring the difference requires care. A thermometer left in direct sunlight may become warmer than the air you intended to measure. An instrument aimed at a road measures a surface temperature, which is not the same as air temperature. Comparisons are more useful when the instruments and methods are suitable and consistent.
+"It's Omar. I just wanted to check that you're okay. It's really hot today."
 
-There are ways to reduce urban heat, but each needs planning. Trees can provide shade, yet they need space for roots and suitable care. Reflective roofs may absorb less solar energy, while poorly chosen bright surfaces can create uncomfortable glare. Opening a path for wind can help in some settings, but the arrangement of nearby buildings affects the result.
+The door opened. Mrs Kowalski was wearing a thick cardigan. Behind her, every window was closed.
 
-These details matter because heat is experienced locally. A citywide forecast cannot describe every bus stop or upstairs bedroom. Knowing why one place stays warm helps planners ask better questions about shade, housing, and public space. It also explains why an evening weather report can sound comfortable while the pavement outside your front door is still giving back the afternoon's heat.`,
+"I am fine," she said. "I have lived through hotter summers than this."
+
+"Could you maybe open a window?"
+
+"Then the heat comes in," she said, and closed the door.
+
+Omar went back to his flat and worried. He searched online for advice. Older people, it said, often do not feel thirsty, and they may not notice when they are getting too hot. It said to check on them often.
+
+At three o'clock, he knocked again. This time he brought a bottle of cold water.
+
+"You again," said Mrs Kowalski. Her face was red, and she was holding on to the door frame.
+
+"I brought you some water. It's from the fridge."
+
+She looked at the bottle for a long moment. "Perhaps," she said, "one glass."
+
+He waited while she drank it. Then she drank another one. Then she sat down suddenly in the chair by the door.
+
+"I feel a little strange," she admitted.
+
+Omar did not argue. He helped her take off the cardigan, wet a towel with cold water and put it on her neck. He closed her curtains against the sun and moved his fan into her living room. Then he called the doctor's number on her fridge. The nurse said to keep her cool, keep her drinking and call an ambulance if she became confused.
+
+She did not become confused. She became annoyed, which Omar decided was a good sign.
+
+"You are very bossy for a young man," she said at six o'clock, after her fourth glass of water.
+
+"You are very stubborn for an old lady," he replied.
+
+She laughed for the first time. "My husband used to say that."
+
+The heat wave lasted five more days. Every afternoon, Omar knocked on her door, and every afternoon she said, "You again." But by the third day, the windows were open, the curtains were closed, and there were two glasses waiting on the table.`,
   },
   {
     ...DEFAULTS,
@@ -525,6 +696,92 @@ There is a practical way to think about the next free offer before accepting it.
 I still like the chair. It fits beside the window, and I sit there most evenings. My brother has stopped correcting me when I describe it as free, partly because I now tell the rest of the story without being asked.
 
 Last week, he sent me a photograph of a free dining table advertised nearby. I asked whether he wanted to borrow anything. "Just your opinion," he replied. We discussed the staircase before discussing the table.`,
+  },
+  {
+    ...DEFAULTS,
+    id: "en-l5-the-turkey-plan", level: 5, createdAt: 260_020,
+    title: "The Turkey Plan",
+    blurb: "Rachel is hosting Thanksgiving for the first time. The turkey is still frozen solid.",
+    topics: ["culture", "food", "family"],
+    body: `Rachel had never cooked a turkey before, but she had made a plan. The plan was on her fridge, written in three colours, and it began on Monday.
+
+Monday: buy turkey. Tuesday: buy everything else. Wednesday: make the pies. Thursday: Thanksgiving dinner for eleven people, including her mother-in-law, who had cooked the family turkey for thirty-five years and was not sure about this new arrangement.
+
+The plan had one small mistake. Rachel had forgotten that a frozen turkey needs several days to defrost in the fridge. She remembered this on Thursday morning at seven o'clock, when she took the bird out and knocked on it. It sounded like a door.
+
+"Okay," she said to herself. "Don't panic."
+
+She panicked. Then she called her sister.
+
+"Put it in cold water," her sister said. "Change the water every thirty minutes. That's what I did one year."
+
+"How long does that take?"
+
+"For a bird that size? About ten hours."
+
+Dinner was at four. Rachel looked at the clock and did the maths. It did not work.
+
+At eight o'clock, there was a knock on the door. It was her neighbour, Mr Delgado, holding a newspaper. He looked at her face and then at the turkey in the sink. "Ah," he said. "A frozen bird."
+
+"Is it that obvious?"
+
+"I have seen this face before. On my own wife, in 1994." He thought for a moment. "How about this? You cut it into pieces. Pieces defrost faster and cook faster. My brother has a very good knife."
+
+By nine o'clock, Mr Delgado's brother had arrived with the knife. By ten, the turkey was in eight pieces in eight bowls of cold water. By one o'clock, the pieces were in the oven. The kitchen smelled wonderful.
+
+At four, the family arrived. Her mother-in-law walked straight into the kitchen and looked at the trays. "Where's the turkey?" she asked.
+
+"This is the turkey," Rachel said. "It's a modern turkey."
+
+Her mother-in-law tasted a piece. She was quiet for a long time. Then she said, "It's juicier than mine."
+
+It was the best thing Rachel had ever heard.
+
+There were thirteen people at the table that evening, not eleven, because Rachel invited Mr Delgado and his brother. When everyone said what they were thankful for, Rachel said, "Neighbours with knives." Everyone laughed except her mother-in-law, who asked Mr Delgado for his phone number, in case of emergencies next year.`,
+  },
+  {
+    ...DEFAULTS,
+    id: "en-l6-the-brave-patient", level: 6, createdAt: 260_021,
+    title: "The Brave Patient",
+    blurb: "Ben hasn't been to the dentist in nine years. His seven-year-old daughter decides to help.",
+    topics: ["health", "family", "humor"],
+    body: `Ben Carter was thirty-nine years old, two metres tall and a firefighter. He had carried people out of burning buildings. He had once rescued a horse from a frozen lake. He had not been to the dentist in nine years.
+
+"It's not that I'm scared," he told his wife, Lauren. "I'm just busy."
+
+"You've been busy for nine years?"
+
+"It's a very busy job."
+
+Then, one evening, he bit into an apple and a sharp pain went through his whole face. He made a noise that frightened the dog.
+
+Lauren made the appointment that night. "Thursday at four," she said. "I'll be at work, so you're taking Poppy with you. She has to go to the dentist anyway. It's just a check-up."
+
+Poppy was seven. She loved the dentist. She liked the chair that went up and down, the stickers at the end and the fish tank in the waiting room. When she heard that her father was coming too, she was delighted.
+
+"I'll show you everything," she said. "You'll love it."
+
+On Thursday, Ben sat in the waiting room with his knee going up and down. Poppy held his hand. "First," she explained, "they call your name. Then you sit in the chair. It's very comfortable. Then they look in your mouth with a little mirror. It doesn't hurt. You just have to keep your mouth open, even if you want to talk."
+
+"What if I want to leave?"
+
+"You raise your hand," said Poppy. "But nobody does that, because it's not scary."
+
+Poppy went first. She came out four minutes later with a perfect report and a sticker of a smiling tooth. Then it was Ben's turn.
+
+"I'm coming too," Poppy announced, and nobody stopped her.
+
+The dentist, a calm woman called Dr Shah, looked at Ben's teeth for a long time. "Well," she said, "there's a small problem with one tooth. We can fix it today if you like. It'll take about twenty minutes."
+
+Ben's face went white. Poppy squeezed his hand. "You can do it, Daddy," she said. "You rescue horses."
+
+He did it. Poppy stood next to the chair the whole time and gave him a running report. "She's using the little machine now. It's noisy but it's fine. You're doing so well. Keep your mouth open. Don't talk."
+
+When it was over, Dr Shah gave Ben a sticker. It said I Was Brave Today. He tried to say no, but Poppy put it on his shirt herself.
+
+That evening, Lauren came home and found her husband asleep on the sofa with the sticker still on his chest. "How did it go?" she asked Poppy.
+
+"He was very brave," said Poppy seriously. "But next time, I think he should come every six months, like a normal person."`,
   },
 ];
 
