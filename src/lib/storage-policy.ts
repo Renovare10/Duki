@@ -50,9 +50,9 @@ export function assertPlainText(value: string): void {
 }
 
 const TEXT_KEYS = new Set("id lang level title blurb body kind category featured createdAt readAt bookmark source sourceUrl wikiTitle wsTitle gutenbergId author coverUrl seriesId seriesTitle chapter preview openedAt".split(" "));
-const WORD_KEYS = new Set("hanzi status updatedAt dontKnowCount barelyCount okayCount ease intervalDays repetitions dueAt phase step lapses introducedAt".split(" "));
+const WORD_KEYS = new Set("hanzi status updatedAt dontKnowCount barelyCount okayCount ease intervalDays repetitions dueAt phase step lapses introducedAt stability difficulty lastReviewAt".split(" "));
 const SESSION_KEYS = new Set("id textId finishedAt uniqueUnknown uniqueShaky durationMs".split(" "));
-const SETTINGS_KEYS = new Set("fontFamily fontSize theme themeSetAt highlightStyle textWidth readerSetAt".split(" "));
+const SETTINGS_KEYS = new Set("fontFamily fontSize theme themeSetAt highlightStyle textWidth readerSetAt language languageSetAt".split(" "));
 
 function plainRow(raw: unknown, keys: Set<string>, bookmark = false): void {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error(TEXT_ONLY_MESSAGE);

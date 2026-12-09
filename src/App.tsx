@@ -82,6 +82,7 @@ import {
   putSettings,
   putText,
   putWord,
+  deleteEvent,
 } from "./lib/db";
 import { makeWordEvent } from "./lib/history";
 import { mergeSnapshots, packSnapshot, pullSnapshotWithTag, pushSnapshot, retryOnConflict, SignInExpiredError, type SyncSnapshot } from "./lib/sync";
@@ -96,7 +97,10 @@ import { buildLangToggle } from "./lib/lang-toggle";
 import { remainingUniques, scoreCounts, scoreTokens } from "./lib/score";
 import { segment } from "./lib/segment";
 import { createScoreCache } from "./lib/score-cache";
-import { applyReadingTap, applyReviewGrade } from "./lib/word";
+import { applyReadingTap } from "./lib/word";
+import { fsrsEnabled, readingTap, reviewGrade } from "./lib/scheduler";
+import { bootFsrs, rerunFsrsMigration, restoreFsrsBackup } from "./lib/fsrs-boot";
+import type { FsrsMigrationState } from "./lib/fsrs-migrate";
 import { keepNewerWords, tapTime } from "./lib/word-merge";
 import { afterPaint } from "./lib/after-paint";
 import { canFavorite, isFavorite, keepShelfState, withContinueHidden, withFavorite } from "./lib/shelf-state";
@@ -195,6 +199,8 @@ export default function App() {
   const [words, setWords] = useState<Map<string, WordRecord>>(new Map());
   const [sessions, setSessions] = useState<ReadingSession[]>([]);
   const [wordEvents, setWordEvents] = useState<WordEvent[]>([]);
+  const [fsrsState, setFsrsState] = useState<FsrsMigrationState | null>(null);
+  const gradeUndoRef = useRef<{ hanzi: string; prev: WordRecord | undefined; eventId: string }[]>([]);
   const [settings, setSettings] = useState<ReaderSettings>(DEFAULT_SETTINGS);
   const [paste, setPaste] = useState("");
   const [title, setTitle] = useState("");
@@ -786,9 +792,23 @@ export default function App() {
         const seeded = [...byId.values()].sort((a, b) => a.createdAt - b.createdAt || a.title.localeCompare(b.title));
         textsRef.current = seeded;
         setTexts(seeded);
-        setWords(new Map(loaded.words.map((w) => [w.hanzi, w])));
+        let bootWords = loaded.words;
+        let bootEvents = loaded.events;
+        if (fsrsEnabled()) {
+          // FSRS: back up, then migrate once per device (preview: seeded sample cards only).
+          try {
+            const boot = await bootFsrs({ words: bootWords, events: bootEvents }, { seedSample: previewBuild() });
+            bootWords = boot.words;
+            bootEvents = boot.events;
+            setFsrsState(boot.state);
+          } catch {
+            /* a failed migration leaves the stored cards exactly as they were */
+          }
+        }
+        wordsRef.current = new Map(bootWords.map((w) => [w.hanzi, w]));
+        setWords(new Map(bootWords.map((w) => [w.hanzi, w])));
         setSessions(loaded.sessions);
-        setWordEvents(loaded.events);
+        setWordEvents(bootEvents);
         setSettings(loaded.settings);
         settingsLoadedRef.current = true;
         setSettingsLoaded(true);
@@ -1130,8 +1150,8 @@ export default function App() {
 
   function setStatus(hanzi: string, status: WordStatus) {
     const prev = wordsRef.current.get(hanzi);
-    const next = applyReadingTap(prev, hanzi, status, tapTime(prev));
-    logWordEvent(makeWordEvent(prev, next, "read"));
+    const { word: next, applied } = readingTap(prev, hanzi, status, tapTime(prev));
+    logWordEvent(makeWordEvent(prev, next, "read", applied ?? undefined));
     commitWord(next);
   }
 
@@ -1142,9 +1162,49 @@ export default function App() {
   async function onGrade(hanzi: string, grade: ReviewGrade) {
     const existing = wordsRef.current.get(hanzi);
     const prev = existing ?? applyReadingTap(undefined, hanzi, "unknown");
-    const next = applyReviewGrade(prev, grade, tapTime(existing));
-    logWordEvent(makeWordEvent(existing, next, "review", grade));
+    const next = reviewGrade(prev, grade, tapTime(existing));
+    const event = makeWordEvent(existing, next, "review", grade);
+    gradeUndoRef.current = [...gradeUndoRef.current.slice(-49), { hanzi, prev: existing, eventId: event.id }];
+    logWordEvent(event);
     commitWord(next);
+  }
+
+  /** Review "Undo": put the card back as it was before its last grade and drop that grade's history row. */
+  function onUndoGrade(hanzi: string): boolean {
+    const stack = gradeUndoRef.current;
+    let at = -1;
+    for (let i = stack.length - 1; i >= 0; i -= 1) {
+      if (stack[i].hanzi === hanzi) {
+        at = i;
+        break;
+      }
+    }
+    if (at < 0) return false;
+    const entry = stack[at];
+    gradeUndoRef.current = stack.filter((_, i) => i !== at);
+    const current = wordsRef.current.get(hanzi);
+    if (entry.prev) commitWord({ ...entry.prev, updatedAt: tapTime(current) });
+    setWordEvents((prev) => prev.filter((e) => e.id !== entry.eventId));
+    void deleteEvent(entry.eventId).catch(() => {
+      /* history is optional */
+    });
+    return true;
+  }
+
+  /** TEST preview: undo the FSRS migration from its backup, or run it again. */
+  async function onFsrsRestore() {
+    const restored = await restoreFsrsBackup([...wordsRef.current.values()]);
+    if (!restored) return;
+    wordsRef.current = new Map(restored.map((w) => [w.hanzi, w]));
+    setWords(new Map(wordsRef.current));
+    setFsrsState(null);
+  }
+
+  async function onFsrsRerun() {
+    const boot = await rerunFsrsMigration([...wordsRef.current.values()], wordEvents);
+    wordsRef.current = new Map(boot.words.map((w) => [w.hanzi, w]));
+    setWords(new Map(wordsRef.current));
+    setFsrsState(boot.state);
   }
 
   async function openClassic(text: LibraryText) {
@@ -1883,6 +1943,9 @@ export default function App() {
           words={languageWords}
           focus={view.focus}
           onGrade={(hanzi, grade) => void onGrade(wordStorageKey(lang, hanzi), grade)}
+          onUndo={(hanzi) => onUndoGrade(wordStorageKey(lang, hanzi))}
+          fsrs={fsrsEnabled()}
+          migration={previewBuild() ? { state: fsrsState, onRestore: () => void onFsrsRestore(), onRerun: () => void onFsrsRerun() } : undefined}
         />
       ) : null}
 

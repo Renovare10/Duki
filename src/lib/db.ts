@@ -186,6 +186,44 @@ export async function putWord(record: WordRecord): Promise<void> {
   db.close();
 }
 
+/** Put many words in one transaction (used by the FSRS migration and its restore). */
+export async function putWords(records: WordRecord[]): Promise<void> {
+  if (!records.length) return;
+  const db = await openDb();
+  const tx = db.transaction("words", "readwrite");
+  const store = tx.objectStore("words");
+  for (const record of records) store.put(normalizeWord(record));
+  await txDone(tx);
+  db.close();
+}
+
+/** Device-local bookkeeping rows (backups, migration flags). Kept in the settings store under "meta:" keys; never synced or exported. */
+export async function loadMeta<T>(key: string): Promise<T | null> {
+  const db = await openDb();
+  const tx = db.transaction("settings", "readonly");
+  const row = await reqToPromise(tx.objectStore("settings").get("meta:" + key) as IDBRequest<{ key: string; value: T } | undefined>);
+  await txDone(tx);
+  db.close();
+  return row ? row.value : null;
+}
+
+export async function saveMeta<T>(key: string, value: T): Promise<void> {
+  const db = await openDb();
+  const tx = db.transaction("settings", "readwrite");
+  tx.objectStore("settings").put({ key: "meta:" + key, value });
+  await txDone(tx);
+  db.close();
+}
+
+/** Remove one Stats history row (used only when undoing the review grade that wrote it). */
+export async function deleteEvent(id: string): Promise<void> {
+  const db = await openDb();
+  const tx = db.transaction(EVENTS, "readwrite");
+  tx.objectStore(EVENTS).delete(id);
+  await txDone(tx);
+  db.close();
+}
+
 /** Append one Stats history row. Never synced; safe to lose. */
 export async function putEvent(event: WordEvent): Promise<void> {
   const db = await openDb();

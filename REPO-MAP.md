@@ -32,3 +32,7 @@
 
 ## Hot files (bots: coordinate first)
 `src/App.tsx`, `src/lib/auth.ts`, `src/lib/sync.ts`, `src/lib/word-merge.ts`, `src/lib/language.ts`, `src/lib/handoff.ts`, `src/vendor/chadm-*.js`.
+
+## Review scheduler (FSRS, TEST preview) - see docs/FSRS.md
+- src/lib/fsrs.ts (ts-fsrs wrapper, reading tap -> review), scheduler.ts (SM-2/FSRS switch), fsrs-migrate.ts (pure migration + counts), fsrs-boot.ts (backup, seed, restore), preview-cards.ts (sample cards), review-keys.ts (Anki keys).
+- Review.tsx: New/Learning/Due counts, key hints, undo, TEST migration panel (preview only). App.tsx: boot migration, onUndoGrade.

@@ -3167,3 +3167,86 @@ button.badge {
   .status-btn.pop.p0,
   .status-btn.pop.p1 { animation: none; }
 }
+
+/* Review: keyboard hints, undo, FSRS TEST panel */
+.grade-key {
+  display: inline-block;
+  margin-left: 0.4rem;
+  min-width: 1.15rem;
+  padding: 0 0.3rem;
+  border: 1px solid currentColor;
+  border-radius: 0.3rem;
+  font: inherit;
+  font-size: 0.72rem;
+  line-height: 1.25rem;
+  opacity: 0.8;
+}
+.review-keys-hint {
+  margin: 0.8rem 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+.review-keys-hint kbd {
+  border: 1px solid var(--rule);
+  border-radius: 0.3rem;
+  padding: 0 0.3rem;
+  font: inherit;
+  font-size: 0.75rem;
+  background: var(--paper-card);
+  color: var(--ink);
+}
+@media (hover: none) {
+  .review-keys-hint,
+  .grade-key {
+    display: none;
+  }
+}
+.review-undo-row {
+  margin: 0.7rem 0 0;
+}
+.review-undo {
+  border: 1px solid var(--rule);
+  background: var(--paper-card);
+  color: var(--ink);
+  border-radius: 0.6rem;
+  padding: 0.45rem 0.8rem;
+  font-weight: 600;
+  min-height: 2.5rem;
+}
+.review-migration {
+  margin-top: 1.4rem;
+  padding: 0.9rem 1rem;
+  border: 2px dashed var(--seal);
+  border-radius: 1rem;
+  background: var(--paper-card);
+}
+.review-migration h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+.review-migration p {
+  margin: 0.25rem 0;
+}
+.review-migration .muted {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+.review-migration-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.6rem !important;
+}
+.review-migration-actions button {
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 0.6rem;
+  padding: 0.45rem 0.8rem;
+  min-height: 2.5rem;
+  font-weight: 600;
+}
+.review-migration-actions button:disabled {
+  opacity: 0.45;
+}
+

@@ -28,6 +28,15 @@ export type WordRecord = {
   lapses: number;
   /** First time the card was graded in Review (for the new-cards-per-day limit). */
   introducedAt: number | null;
+  /**
+   * FSRS memory state (additive; absent on cards the SM-2 scheduler last touched). When present
+   * the legacy fields above are kept in step with it (phase, dueAt, intervalDays, step, lapses,
+   * repetitions, and ease as a difficulty look-alike) so an older client or a rollback still works.
+   */
+  stability?: number;
+  difficulty?: number;
+  /** Last time the card was reviewed or marked in reading (ms), for FSRS elapsed time. */
+  lastReviewAt?: number | null;
 };
 
 /**

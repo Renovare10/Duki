@@ -37,6 +37,13 @@ describe("Reader word card: swipe down at the end of a story dismisses it", () =
     const context = await browser.newContext({ ...devices["iPhone 13"] });
     await context.route("**/*", (route) =>
       new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort());
+    // Headless Chrome has no voices, and whether its "voiceschanged" event lands before or after the
+    // player mounts is a race that adds a tall "no voice" help note to the sticky reader chrome (hiding the
+    // words this test taps). Give it a Mandarin voice so the chrome height is the same every run.
+    await context.addInitScript(() => {
+      const synth = window.speechSynthesis;
+      if (synth) synth.getVoices = () => [{ lang: "zh-CN", name: "Tingting", default: true, localService: true, voiceURI: "t" } as SpeechSynthesisVoice];
+    });
     const page = await context.newPage();
     page.setDefaultTimeout(10_000);
     const errors: string[] = [];
