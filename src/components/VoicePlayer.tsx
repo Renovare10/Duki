@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { chunkAt } from "../lib/tracker";
 import { platformOf, speechVoice, speakSupport, speechChunks, voiceHelp, type SpeakSupport, type VoiceProblem } from "../lib/speech";
 import type { Language } from "../types";
 
@@ -7,14 +8,18 @@ type Range = { start: number; end: number };
 type Props = {
   body: string;
   lang?: Language;
-  onSpeaking: (range: Range | null) => void;
+  onSpeaking: (range: Range | null, opts?: { quiet?: boolean }) => void;
+  /** Move the place (and the tracker) to this character offset; keeps playing if it was playing. */
+  startRequest?: { offset: number; n: number } | null;
+  /** TEST preview: show the tracker on the current sentence (and re-show it when this changes). */
+  previewKey?: string | null;
 };
 
 const RATE = 0.85;
 /** If a phone never starts speaking within this long, say so instead of failing silently. */
 const START_WAIT_MS = 6000;
 
-export function VoicePlayer({ body, lang = "zh", onSpeaking }: Props) {
+export function VoicePlayer({ body, lang = "zh", onSpeaking, startRequest = null, previewKey = null }: Props) {
   const chunks = speechChunks(body, lang);
   const [support, setSupport] = useState<SpeakSupport>(() =>
     speakSupport(
@@ -59,6 +64,27 @@ export function VoicePlayer({ body, lang = "zh", onSpeaking }: Props) {
     startTimerRef.current = null;
   }
 
+  // Double-tap: jump to the sentence holding that spot.
+  useEffect(() => {
+    if (!startRequest) return;
+    const at = chunkAt(speechChunks(body, lang), startRequest.offset);
+    if (at < 0) return;
+    const wasPlaying = playingRef.current;
+    stop(false);
+    indexRef.current = at;
+    setIndex(at);
+    show(at, true);
+    if (wasPlaying) play();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [startRequest]);
+
+  // TEST preview: the tracker is visible without having to play (a phone may have no voice).
+  useEffect(() => {
+    if (previewKey === null || playingRef.current) return;
+    show(indexRef.current, true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [previewKey, body]);
+
   function stop(reset: boolean) {
     clearStartTimer();
     runRef.current += 1;
@@ -72,9 +98,10 @@ export function VoicePlayer({ body, lang = "zh", onSpeaking }: Props) {
     onSpeakingRef.current(null);
   }
 
-  function show(at: number) {
+  /** quiet: mark the sentence without scrolling to it (it is already where the reader is looking). */
+  function show(at: number, quiet = false) {
     const chunk = speechChunks(body, lang)[at];
-    onSpeakingRef.current(chunk ? { start: chunk.start, end: chunk.end } : null);
+    onSpeakingRef.current(chunk ? { start: chunk.start, end: chunk.end } : null, quiet ? { quiet: true } : undefined);
   }
 
   function play() {

@@ -16,10 +16,14 @@ import { markKey, type ScriptChoice } from "../lib/script";
 import { shareClipboard, shareUrl } from "../lib/share";
 import { segment } from "../lib/segment";
 import { tokensInRange } from "../lib/speech";
+import { attachDoubleTap, nearestBox } from "../lib/double-tap";
+import { allowsDoubleTap, readTrackerStyle, TRACKER_STYLES, tokenOffset, usesOverlay, writeTrackerStyle, type TrackerStyle } from "../lib/tracker";
+import { previewBuild } from "../lib/preview-seed";
+import { TrackerOverlay } from "./TrackerOverlay";
 import { throttle } from "../lib/throttle";
 import { wordTint, type WordTint } from "../lib/tint";
 import { VoicePlayer } from "./VoicePlayer";
-import { FavoriteButton } from "./Home";
+import { FavoriteButton } from "./FavoriteButton";
 import { useScrollHide } from "./useScrollHide";
 import { SCROLL_HIDE_MEDIA } from "../lib/scroll-hide";
 
@@ -143,9 +147,25 @@ export function Reader({
   const markRef = useRef(mark);
   markRef.current = mark;
 
+  // TEST experiment: how the reading tracker looks (picker shown on the preview build only).
+  const isPreview = previewBuild();
+  const [trackerStyle, setTrackerStyle] = useState<TrackerStyle>(() => readTrackerStyle(window.localStorage, isPreview));
+  const articleRef = useRef<HTMLElement>(null);
+  const [startRequest, setStartRequest] = useState<{ offset: number; n: number } | null>(null);
+  const [pointFlag, setPointFlag] = useState(false);
+  function pickTracker(next: TrackerStyle) {
+    setTrackerStyle(next);
+    writeTrackerStyle(window.localStorage, next);
+  }
+
   const [resumeIndex, setResumeIndex] = useState<number | null>(null);
   const [toast, setToast] = useState<string | null>(null);
-  const [speaking, setSpeaking] = useState<{ start: number; end: number } | null>(null);
+  const [speaking, setSpeakingRaw] = useState<{ start: number; end: number } | null>(null);
+  const quietRef = useRef(false);
+  const setSpeaking = useCallback((range: { start: number; end: number } | null, opts?: { quiet?: boolean }) => {
+    quietRef.current = Boolean(opts?.quiet);
+    setSpeakingRaw(range);
+  }, []);
   const speakingTokens = useMemo(() => {
     if (!speaking) return null;
     const range = tokensInRange(bodyTokens, speaking.start, speaking.end);
@@ -196,9 +216,28 @@ export function Reader({
   }, [words, hover]);
 
   useEffect(() => {
-    if (!speakingTokens) return;
+    if (!speakingTokens || quietRef.current) return;
     document.querySelector(".article .speaking")?.scrollIntoView({ block: "nearest" });
   }, [speakingTokens]);
+
+  // Variant C: a double-tap (touch) or double-click sets the read-aloud start at the nearest word.
+  useEffect(() => {
+    const article = articleRef.current;
+    if (!article || !allowsDoubleTap(trackerStyle) || lang !== "zh") return;
+    return attachDoubleTap(article, ({ clientX, clientY }) => {
+      const nodes = Array.from(article.querySelectorAll<HTMLElement>(".word"));
+      const at = nearestBox(nodes.map((n) => n.getBoundingClientRect()), clientX, clientY);
+      if (at < 0) return;
+      const index = Number(nodes[at].dataset.index || 0);
+      setStartRequest((prev) => ({ offset: tokenOffset(bodyTokens, index), n: (prev?.n ?? 0) + 1 }));
+      setPointFlag(true);
+      try {
+        if (typeof navigator.vibrate === "function") navigator.vibrate(10);
+      } catch {
+        /* no haptics */
+      }
+    });
+  }, [trackerStyle, lang, bodyTokens]);
 
   useEffect(() => {
     const last: Bookmark = text.bookmark
@@ -297,7 +336,7 @@ export function Reader({
   ), [bodyView, words, selected, resumeIndex, selectWord, speakingTokens, lang]);
 
   return (
-    <div className={`reader-page highlights-${settings.highlightStyle ?? "color-coded"} width-${settings.textWidth ?? "medium"}`}>
+    <div className={`reader-page highlights-${settings.highlightStyle ?? "color-coded"} width-${settings.textWidth ?? "medium"}${usesOverlay(trackerStyle) ? " tracker-on" : ""}`}>
       <div className="reader-chrome">
         <header className="reader-head">
           <div>
@@ -354,6 +393,24 @@ export function Reader({
                 <option value="color-coded">Color-coded</option>
               </select>
             </label>
+            {isPreview && lang === "zh" ? (
+              <label className="tracker-picker">
+                <span>
+                  Tracker style<b className="tracker-test-badge">TEST</b>
+                </span>
+                <select
+                  aria-label="Tracker style (TEST)"
+                  value={trackerStyle}
+                  onChange={(e) => pickTracker(e.target.value as TrackerStyle)}
+                >
+                  {TRACKER_STYLES.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ) : null}
             <label className="reader-option">
               <span>Text width</span>
               <select aria-label="Text width" value={settings.textWidth ?? "medium"}
@@ -431,10 +488,22 @@ export function Reader({
           </span>
           <span>Okay is plain text</span></>}
         </div>
-        {lang === "zh" ? <VoicePlayer body={spoken} lang={lang} onSpeaking={setSpeaking} /> : null}
+        {lang === "zh" ? (
+          <VoicePlayer
+            body={spoken}
+            lang={lang}
+            onSpeaking={setSpeaking}
+            startRequest={startRequest}
+            previewKey={isPreview ? trackerStyle : null}
+          />
+        ) : null}
+        {isPreview && lang === "zh" && allowsDoubleTap(trackerStyle) ? (
+          <p className="voice-note">Double-tap (or double-click) any word to set the reading point. Play, Back and Ahead continue from there.</p>
+        ) : null}
       </div>
 
       <article
+        ref={articleRef}
         className={`article${footer ? " has-footer" : ""}`}
         lang={lang === "en" ? "en-US" : "zh-CN"}
         onMouseLeave={() => setHover(null)}
@@ -444,6 +513,13 @@ export function Reader({
         }}
       >
         {bodyContent}
+        <TrackerOverlay
+          container={articleRef}
+          style={trackerStyle}
+          range={speakingTokens}
+          layoutKey={`${settings.fontSize}|${settings.textWidth}|${settings.fontFamily}|${settings.theme}|${script}`}
+          pointFlag={pointFlag}
+        />
       </article>
       {footer ? <div className="reader-footer">{footer(() => Date.now() - openedAt.current)}</div> : null}
 

@@ -1040,6 +1040,8 @@ button.badge {
   white-space: pre-wrap;
   word-break: break-word;
   padding-bottom: calc(var(--dock-space) + 24px);
+  position: relative;
+  isolation: isolate;
 }
 
 .word {
@@ -2954,10 +2956,47 @@ button.badge {
 .card-x:hover > span,
 .card-heart:hover > span { border-color: var(--ink-soft); }
 
-.card-heart.on > span {
-  background: var(--seal);
-  border-color: var(--seal);
-  color: #fff;
+/* X-style heart: outline in ink, fills pink-red with a pop when turned on. Same 2rem circle and 2px stroke as the X. */
+.card-heart .heart-icon,
+.reader-fav .heart-icon { display: block; color: var(--ink); transition: color 120ms ease; }
+
+.card-heart:hover .heart-icon { color: #f91880; }
+
+.card-heart.on > span { border-color: #f91880; }
+.card-heart.on .heart-icon,
+.reader-fav.on .heart-icon { color: #f91880; }
+
+.card-heart.pop .heart-icon,
+.reader-fav.pop .heart-icon { animation: heart-pop 420ms cubic-bezier(0.2, 0.9, 0.3, 1.4); }
+
+.card-heart.pop > span::after {
+  content: "";
+  position: absolute;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 2px solid #f91880;
+  animation: heart-ring 420ms ease-out forwards;
+  pointer-events: none;
+}
+
+.card-heart > span { position: relative; }
+
+@keyframes heart-pop {
+  0% { transform: scale(0.6); }
+  45% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+@keyframes heart-ring {
+  0% { transform: scale(0.7); opacity: 0.9; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-heart.pop .heart-icon,
+  .reader-fav.pop .heart-icon,
+  .card-heart.pop > span::after { animation: none; }
 }
 
 .card-x:focus-visible,
@@ -2977,11 +3016,7 @@ button.badge {
   cursor: pointer;
 }
 
-.reader-fav.on {
-  background: var(--seal);
-  border-color: var(--seal);
-  color: #fff;
-}
+.reader-fav.on { border-color: #f91880; }
 
 .undo-toast {
   position: fixed;
@@ -3031,6 +3066,84 @@ button.badge {
 }
 
 .voice-help strong { display: block; margin-bottom: 0.15rem; }
+
+/* ---- Reading tracker variants (TEST picker in the reader; colours mirrored in src/lib/tracker.ts) ---- */
+:root {
+  --trk-fill: rgba(255, 167, 38, 0.75);
+  --trk-soft: rgba(255, 167, 38, 0.3);
+  --trk-bar: #b3361c;
+  --trk-flag-ink: #ffffff;
+}
+
+[data-theme="night"] {
+  --trk-fill: rgba(224, 165, 38, 0.32);
+  --trk-soft: rgba(224, 165, 38, 0.14);
+  --trk-bar: #ffb454;
+  --trk-flag-ink: #1c1612;
+}
+
+.tracker-layer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.tracker-fill {
+  position: absolute;
+  box-sizing: border-box;
+  border-radius: 0.3em;
+  background: var(--trk-fill);
+  border-bottom: 3px solid var(--trk-bar);
+}
+
+.tracker-v-bar .tracker-fill {
+  background: var(--trk-soft);
+  border-bottom: 0;
+}
+
+.tracker-bar {
+  position: absolute;
+  left: -0.8rem;
+  width: 5px;
+  border-radius: 3px;
+  background: var(--trk-bar);
+}
+
+.tracker-flag {
+  position: absolute;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--trk-bar);
+  color: var(--trk-flag-ink);
+  font: 700 0.62rem/1.3 var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* The overlay variants replace the green underline. */
+.tracker-on .speaking { box-shadow: none; }
+
+.tracker-picker {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.tracker-picker select { max-width: 100%; }
+
+.tracker-test-badge {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: #1d4f91;
+  color: #fff;
+  font: 700 0.62rem/1.5 var(--sans);
+  letter-spacing: 0.05em;
+}
 
 /* ---- Status tap juice (instant feedback) ---------------------------------------------- */
 .status-btn {

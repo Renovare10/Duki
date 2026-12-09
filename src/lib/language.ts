@@ -1,6 +1,6 @@
 import type { Language, LibraryText, ReadingSession, WordRecord } from "../types";
 
-/** Device-local reading-language preference (never synced). */
+/** Reading-language preference on this device; the choice is also kept in the synced reader settings. */
 export const LANGUAGE_STORAGE_KEY = "duki.language";
 
 export function readLanguage(storage: Pick<Storage, "getItem"> | null | undefined): Language {
@@ -9,6 +9,15 @@ export function readLanguage(storage: Pick<Storage, "getItem"> | null | undefine
   } catch {
     return "zh";
   }
+}
+
+/**
+ * After a sync: the language the account says to use, or null when this device already shows it
+ * (or the account has no choice recorded).
+ */
+export function adoptLanguage(settings: { language?: Language } | null | undefined, current: Language): Language | null {
+  const choice = settings?.language;
+  return choice && choice !== current ? choice : null;
 }
 
 export function writeLanguage(storage: Pick<Storage, "setItem"> | null | undefined, lang: Language): void {

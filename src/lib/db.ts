@@ -171,6 +171,10 @@ export function normalizeSettings(raw: Partial<ReaderSettings> | undefined): Rea
   if (typeof raw?.themeSetAt === "number" && Number.isFinite(raw.themeSetAt) && raw.themeSetAt > 0) {
     out.themeSetAt = raw.themeSetAt;
   }
+  if ((raw?.language === "en" || raw?.language === "zh") && typeof raw.languageSetAt === "number" && Number.isFinite(raw.languageSetAt) && raw.languageSetAt > 0) {
+    out.language = raw.language;
+    out.languageSetAt = raw.languageSetAt;
+  }
   return out;
 }
 

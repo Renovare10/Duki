@@ -2,7 +2,7 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState, type FormEvent 
 import { AddText } from "./components/AddText";
 import { Home } from "./components/Home";
 import { EN_SAMPLES } from "./data/en-samples";
-import { displayWordKey, isEnglishWordKey, languageWordsView, mandarinOnly, localOnlyBuild, readLanguage, wordStorageKey, writeLanguage } from "./lib/language";
+import { adoptLanguage, displayWordKey, isEnglishWordKey, languageWordsView, mandarinOnly, localOnlyBuild, readLanguage, wordStorageKey, writeLanguage } from "./lib/language";
 import { Reader } from "./components/Reader";
 import { Review } from "./components/Review";
 import { Stats } from "./components/Stats";
@@ -238,6 +238,8 @@ export default function App() {
   sessionsRef.current = sessions;
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
+  const langRef = useRef(lang);
+  langRef.current = lang;
   const authRef = useRef(auth);
   authRef.current = auth;
   const syncingRef = useRef(false);
@@ -642,6 +644,12 @@ export default function App() {
       setWords((prev) => keepNewerWords(loadedWords, prev.values()));
       setSessions(loaded.sessions);
       setSettings(loaded.settings);
+      // The account's language choice (made on another device) comes back here too.
+      const accountLang = adoptLanguage(loaded.settings, langRef.current);
+      if (accountLang) {
+        setLang(accountLang);
+        writeLanguage(window.localStorage, accountLang);
+      }
       next = packSnapshot(mandarinOnly({
         words: [...kept.values()],
         texts: sorted,
@@ -1627,6 +1635,8 @@ export default function App() {
                   render: () => buildLangToggle(lang, (choice) => {
                     setLang(choice);
                     writeLanguage(window.localStorage, choice);
+                    // Also saved in the synced settings, so a signed-in reader gets it on every device.
+                    void onSettings({ ...settingsRef.current, language: choice, languageSetAt: Date.now() });
                     // Go home without a hashchange event, so the account menu stays open while the page switches.
                     setMenuOpen(false);
                     const home = viewToHash({ name: "home" });

@@ -155,6 +155,13 @@ export type ReaderSettings = {
    * just makes the choice look older during a merge.
    */
   themeSetAt?: number | null;
+  /**
+   * Reading language (zh = Mandarin, en = English) and when it was last chosen. Rides in the same
+   * synced settings as the font and theme, so a signed-in reader comes back to the language they chose
+   * on any device. Absent on settings written before this existed (older clients drop it).
+   */
+  language?: Language;
+  languageSetAt?: number;
 };
 
 export type BackupFile = {

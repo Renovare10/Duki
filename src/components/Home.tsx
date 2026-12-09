@@ -38,6 +38,7 @@ import {
 } from "../lib/library";
 import { countNoun, coverTitle, isWorkRowId, workProgress, workRowId, workRows, workRowSummary, type WorkMeta } from "../lib/works";
 import { useWorkProfiles, useWorkTocs } from "./useWorks";
+import { FavoriteButton } from "./FavoriteButton";
 
 type Props = {
   lang?: Language;
@@ -846,38 +847,6 @@ function RemoveFromShelf({ title, onRemove }: { title: string; onRemove?: () => 
       }}
     >
       <span aria-hidden="true">×</span>
-    </button>
-  );
-}
-
-/** Heart toggle for stories (cards and reader). Selected = filled heart, accent color, aria-pressed. */
-export function FavoriteButton({
-  title,
-  favorite,
-  onToggle,
-  className = "card-heart",
-  label = false,
-}: {
-  title: string;
-  favorite: boolean;
-  onToggle: () => void;
-  className?: string;
-  label?: boolean;
-}) {
-  return (
-    <button
-      type="button"
-      className={`${className}${favorite ? " on" : ""}`}
-      aria-pressed={favorite}
-      aria-label={favorite ? `Remove ${title} from Favorites` : `Add ${title} to Favorites`}
-      title={favorite ? "In Favorites. Tap to remove." : "Add to Favorites"}
-      onClick={(e) => {
-        e.stopPropagation();
-        onToggle();
-      }}
-    >
-      <span aria-hidden="true">{favorite ? "♥" : "♡"}</span>
-      {label ? <span className="fav-label">{favorite ? "Favorited" : "Favorite"}</span> : null}
     </button>
   );
 }

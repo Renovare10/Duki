@@ -124,6 +124,11 @@ export function mergeSettings(
     if (other.themeSetAt) merged.themeSetAt = other.themeSetAt;
     else delete merged.themeSetAt;
   }
+  // The language follows whichever side chose it most recently.
+  if ((other.languageSetAt ?? 0) > (preferred.languageSetAt ?? 0) && other.language) {
+    merged.language = other.language;
+    merged.languageSetAt = other.languageSetAt;
+  }
   return merged;
 }
 
