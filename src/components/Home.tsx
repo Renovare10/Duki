@@ -10,6 +10,7 @@ import { bookProgress, collapseTexts, itemId, type Book, type ShelfItem } from "
 import { cardHitAction } from "../lib/card-hit";
 import { stillTeaches } from "../lib/score";
 import { bookmarkProgress, isContinue } from "../lib/text";
+import { canFavorite, favoriteTexts, hiddenFromContinue, isFavorite } from "../lib/shelf-state";
 import {
   bookEntry,
   describeText,
@@ -52,6 +53,10 @@ type Props = {
   onScore?: (id: string) => void;
   onDelete: (id: string) => void;
   onMarkRead: (id: string, read: boolean) => void;
+  /** Heart on a story card. */
+  onFavorite?: (id: string, favorite: boolean) => void;
+  /** X on a Continue reading card (hidden=true) and its Undo (hidden=false). Never marks read or deletes. */
+  onHideContinue?: (ids: string[], hidden: boolean) => void;
   onAddText: () => void;
   onRemoteSearch?: (query: string) => void;
   wikiErrors?: Record<string, string>;
@@ -104,6 +109,8 @@ function saveLevel(level: LevelFilter) {
 
 type Row = { id: string; title: string; hint?: string; entries: Entry[]; tags?: Record<string, string>; grid?: boolean };
 
+const UNDO_MS = 6000;
+
 type ContinueTarget = { title: string; open: () => void; progress?: string };
 
 export function Home({
@@ -120,11 +127,19 @@ export function Home({
   onScore,
   onDelete,
   onMarkRead,
+  onFavorite,
+  onHideContinue,
   onAddText,
   onRemoteSearch,
   wikiErrors,
   wikiLoading,
 }: Props) {
+  const [undo, setUndo] = useState<{ title: string; ids: string[] } | null>(null);
+  useEffect(() => {
+    if (!undo) return;
+    const t = window.setTimeout(() => setUndo(null), UNDO_MS);
+    return () => window.clearTimeout(t);
+  }, [undo]);
   const [filters, setFilters] = useState<BrowseFilters>(() => ({ ...NO_FILTERS, fit: loadLevel() }));
   const set = (patch: Partial<BrowseFilters>) => setFilters((f) => ({ ...f, ...patch }));
 
@@ -215,22 +230,34 @@ export function Home({
     }
 
     // Continue reading: half-read texts and books, plus started works.
+    // The X hides a card here only (see lib/shelf-state); opening it again brings it back.
     const cont: { entry: Entry; at: number }[] = [];
     for (const e of entries) {
       if (e.type === "text" && isContinue(e.text)) {
         const score = scores.get(e.text.id);
         if (score ? stillTeaches(score) || score.total === 0 : Boolean(e.text.body.trim())) {
-          cont.push({ entry: e, at: e.text.openedAt ?? 0 });
+          if (!hiddenFromContinue([e.text])) cont.push({ entry: e, at: e.text.openedAt ?? 0 });
         }
       } else if (e.type === "book" && e.book.chapters.some((c) => isContinue(c))) {
-        cont.push({ entry: e, at: Math.max(0, ...e.book.chapters.map((c) => c.openedAt ?? 0)) });
+        if (!hiddenFromContinue(e.book.chapters)) {
+          cont.push({ entry: e, at: Math.max(0, ...e.book.chapters.map((c) => c.openedAt ?? 0)) });
+        }
       } else if (e.type === "work") {
         const w = workInfo.get(e.work.id);
-        if (w?.cont) cont.push({ entry: e, at: w.lastTouched });
+        if (w?.cont && !hiddenFromContinue([...workRows(texts, e.work.id).values()])) {
+          cont.push({ entry: e, at: w.lastTouched });
+        }
       }
     }
     cont.sort((a, b) => b.at - a.at);
     if (cont.length) out.push({ id: "continue", title: "Continue reading", entries: cont.map((c) => c.entry) });
+
+    // Favorites: hearted stories, newest heart first. Hidden when empty (empty rows are not drawn).
+    const byEntryId = new Map(entries.map((e) => [e.id, e]));
+    const favs = favoriteTexts(texts)
+      .map((t) => byEntryId.get(t.id))
+      .filter((e): e is Entry => Boolean(e) && e!.type === "text");
+    if (favs.length) out.push({ id: "favorites", title: "Favorites", entries: favs });
 
     const books = entries.filter((e) => (e.type === "work" || e.type === "book") && !isClassicEntry(e));
     out.push({ id: "books", title: "Books", hint: "Long reads with chapters", entries: books });
@@ -247,7 +274,7 @@ export function Home({
     const yours = entries.filter((e) => e.type === "text" && e.text.kind === "paste");
     if (yours.length) out.push({ id: "yours", title: "Yours", entries: yours });
     return out;
-  }, [entries, collapsed, scores, sessions, workInfo, lang]);
+  }, [entries, collapsed, scores, sessions, workInfo, lang, texts]);
 
   const shelfRow = openShelf ? rows.find((r) => r.id === openShelf) ?? legacyRow(openShelf) : null;
 
@@ -265,11 +292,31 @@ export function Home({
     };
   }
 
-  const card = (entry: Entry, tag?: string) => (
+  function continueIds(entry: Entry): { ids: string[]; title: string } {
+    if (entry.type === "text") return { ids: [entry.text.id], title: entry.text.title };
+    if (entry.type === "book") {
+      const live = entry.book.chapters.filter((c) => isContinue(c)).map((c) => c.id);
+      return { ids: live.length ? live : entry.book.chapters.map((c) => c.id), title: entry.book.title };
+    }
+    return { ids: [...workRows(texts, entry.work.id).values()].map((r) => r.id), title: entry.work.title };
+  }
+
+  const card = (entry: Entry, tag?: string, rowId?: string) => (
     <EntryCard
       key={entry.id}
       entry={entry}
       tag={tag}
+      onFavorite={onFavorite}
+      onRemoveFromShelf={
+        rowId === "continue" && onHideContinue
+          ? () => {
+              const { ids, title } = continueIds(entry);
+              if (!ids.length) return;
+              onHideContinue(ids, true);
+              setUndo({ title, ids });
+            }
+          : undefined
+      }
       score={entry.type === "text" ? scores.get(entry.text.id) : undefined}
       personal={personal}
       cont={entry.type === "work" ? workInfo.get(entry.work.id)?.cont ?? null : null}
@@ -408,7 +455,7 @@ export function Home({
             ← Back
           </button>
           <h2 className="shelf-title">{shelfRow.title}</h2>
-          <div className="shelf-grid">{shelfRow.entries.map((e) => card(e, shelfRow.tags?.[e.id]))}</div>
+          <div className="shelf-grid">{shelfRow.entries.map((e) => card(e, shelfRow.tags?.[e.id], shelfRow.id))}</div>
         </section>
       ) : active ? (
         <section>
@@ -441,7 +488,7 @@ export function Home({
                   </button>
                 ) : null}
               </div>
-              <div className="shelf-track">{row.entries.slice(0, 24).map((e) => card(e, row.tags?.[e.id]))}</div>
+              <div className="shelf-track">{row.entries.slice(0, 24).map((e) => card(e, row.tags?.[e.id], row.id))}</div>
             </section>
           ) : row.id.startsWith("level-") ? (
             <section className="shelf shelf-empty" key={row.id} data-row={row.id}>
@@ -451,6 +498,22 @@ export function Home({
           ) : null,
         )
       )}
+
+      {undo ? (
+        <div className="undo-toast" role="status" aria-live="polite">
+          <span className="undo-text">Removed “{undo.title}” from Continue reading</span>
+          <button
+            type="button"
+            className="undo-btn"
+            onClick={() => {
+              onHideContinue?.(undo.ids, false);
+              setUndo(null);
+            }}
+          >
+            Undo
+          </button>
+        </div>
+      ) : null}
 
       <p className="home-foot">
         <button type="button" className="ghost" onClick={onAddText}>
@@ -510,9 +573,13 @@ function EntryCard({
   onScore,
   onDelete,
   onMarkRead,
+  onFavorite,
+  onRemoveFromShelf,
 }: {
   entry: Entry;
   tag?: string;
+  onFavorite?: (id: string, favorite: boolean) => void;
+  onRemoveFromShelf?: () => void;
   score?: TextScore;
   personal: boolean;
   cont: ContinueTarget | null;
@@ -536,11 +603,12 @@ function EntryCard({
         cont={cont}
         tag={tag}
         onOpen={() => onOpenWork(entry.work.id)}
+        onRemoveFromShelf={onRemoveFromShelf}
       />
     );
   }
   if (entry.type === "book") {
-    return <BookCard book={entry.book} info={entry.info} tag={tag} onOpen={() => onOpenBook(entry.book.id)} />;
+    return <BookCard book={entry.book} info={entry.info} tag={tag} onOpen={() => onOpenBook(entry.book.id)} onRemoveFromShelf={onRemoveFromShelf} />;
   }
   return (
     <TitleCard
@@ -554,6 +622,8 @@ function EntryCard({
       onScore={onScore}
       onDelete={onDelete}
       onMarkRead={onMarkRead}
+      onFavorite={onFavorite}
+      onRemoveFromShelf={onRemoveFromShelf}
     />
   );
 }
@@ -596,6 +666,7 @@ function WorkCard({
   cont,
   tag,
   onOpen,
+  onRemoveFromShelf,
 }: {
   work: WorkMeta;
   info: EntryInfo;
@@ -605,10 +676,12 @@ function WorkCard({
   cont: ContinueTarget | null;
   tag?: string;
   onOpen: () => void;
+  onRemoveFromShelf?: () => void;
 }) {
   const stats = workStats(work.id);
   return (
     <article className="title-card work-card">
+      <RemoveFromShelf title={work.title} onRemove={onRemoveFromShelf} />
       <button type="button" className="title-hit" onClick={cont ? cont.open : onOpen}>
         <Cover category={work.category} tag={tag} title={work.title} lang={work.lang} />
         <div className="title-copy">
@@ -643,11 +716,12 @@ function WorkCard({
   );
 }
 
-function BookCard({ book, info, tag, onOpen }: { book: Book; info: EntryInfo; tag?: string; onOpen: () => void }) {
+function BookCard({ book, info, tag, onOpen, onRemoveFromShelf }: { book: Book; info: EntryInfo; tag?: string; onOpen: () => void; onRemoveFromShelf?: () => void }) {
   const progress = bookProgress(book.chapters);
   const label = progress === "read" ? "Read" : progress === "in-progress" ? "In progress" : "Unread";
   return (
     <article className="title-card">
+      <RemoveFromShelf title={book.title} onRemove={onRemoveFromShelf} />
       <button type="button" className="title-hit" onClick={onOpen}>
         <Cover category={book.category} coverUrl={book.coverUrl} tag={tag} />
         <div className="title-copy">
@@ -679,6 +753,8 @@ export function TitleCard({
   onScore,
   onDelete,
   onMarkRead,
+  onFavorite,
+  onRemoveFromShelf,
 }: {
   text: LibraryText;
   score: TextScore | undefined;
@@ -690,6 +766,8 @@ export function TitleCard({
   onScore?: (id: string) => void;
   onDelete?: (id: string) => void;
   onMarkRead?: (id: string, read: boolean) => void;
+  onFavorite?: (id: string, favorite: boolean) => void;
+  onRemoveFromShelf?: () => void;
 }) {
   // Work chapters keep no body in storage; precomputed wiki/classics scores are not stubs.
   const scored = Boolean(score && score.total > 0) || hasRemoteMeta(text.id);
@@ -707,6 +785,14 @@ export function TitleCard({
   }
   return (
     <article className="title-card">
+      <RemoveFromShelf title={text.title} onRemove={onRemoveFromShelf} />
+      {onFavorite && canFavorite(text) ? (
+        <FavoriteButton
+          title={text.title}
+          favorite={isFavorite(text)}
+          onToggle={() => onFavorite(text.id, !isFavorite(text))}
+        />
+      ) : null}
       <button type="button" className="title-hit" onClick={() => run("cover")}>
         <Cover category={text.category} coverUrl={text.coverUrl} tag={tag} />
         <div className="title-copy">
@@ -742,6 +828,57 @@ export function TitleCard({
         ) : null}
       </div>
     </article>
+  );
+}
+
+/** X on a Continue reading card: hides it from that shelf only. Not "mark read", not delete. */
+function RemoveFromShelf({ title, onRemove }: { title: string; onRemove?: () => void }) {
+  if (!onRemove) return null;
+  return (
+    <button
+      type="button"
+      className="card-x"
+      aria-label={`Remove ${title} from Continue reading`}
+      title="Remove from Continue reading (keeps your place)"
+      onClick={(e) => {
+        e.stopPropagation();
+        onRemove();
+      }}
+    >
+      <span aria-hidden="true">×</span>
+    </button>
+  );
+}
+
+/** Heart toggle for stories (cards and reader). Selected = filled heart, accent color, aria-pressed. */
+export function FavoriteButton({
+  title,
+  favorite,
+  onToggle,
+  className = "card-heart",
+  label = false,
+}: {
+  title: string;
+  favorite: boolean;
+  onToggle: () => void;
+  className?: string;
+  label?: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      className={`${className}${favorite ? " on" : ""}`}
+      aria-pressed={favorite}
+      aria-label={favorite ? `Remove ${title} from Favorites` : `Add ${title} to Favorites`}
+      title={favorite ? "In Favorites. Tap to remove." : "Add to Favorites"}
+      onClick={(e) => {
+        e.stopPropagation();
+        onToggle();
+      }}
+    >
+      <span aria-hidden="true">{favorite ? "♥" : "♡"}</span>
+      {label ? <span className="fav-label">{favorite ? "Favorited" : "Favorite"}</span> : null}
+    </button>
   );
 }
 

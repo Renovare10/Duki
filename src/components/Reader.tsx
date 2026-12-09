@@ -19,6 +19,7 @@ import { tokensInRange } from "../lib/speech";
 import { throttle } from "../lib/throttle";
 import { wordTint, type WordTint } from "../lib/tint";
 import { VoicePlayer } from "./VoicePlayer";
+import { FavoriteButton } from "./Home";
 import { useScrollHide } from "./useScrollHide";
 import { SCROLL_HIDE_MEDIA } from "../lib/scroll-hide";
 
@@ -38,6 +39,9 @@ type Props = {
   onScript?: (script: ScriptChoice) => void;
   /** A status change couldn't be saved (on this device or to the account); shown in the dock. */
   saveError?: string | null;
+  /** Heart for this story (standalone stories only; omit `onFavorite` to hide it). */
+  favorite?: boolean;
+  onFavorite?: (favorite: boolean) => void;
 };
 
 type HoverState = {
@@ -63,6 +67,8 @@ export function Reader({
   onDone,
   onSettings,
   footer,
+  favorite = false,
+  onFavorite,
   classic = null,
   script = "simplified",
   onScript,
@@ -389,6 +395,15 @@ export function Reader({
               theme={settings.theme}
               onChange={(theme) => onSettings({ ...settings, theme })}
             />
+            {onFavorite ? (
+              <FavoriteButton
+                className="reader-fav"
+                label
+                title={text.title}
+                favorite={favorite}
+                onToggle={() => onFavorite(!favorite)}
+              />
+            ) : null}
             <button type="button" className="ghost" onClick={() => void onShare()}>
               Share
             </button>

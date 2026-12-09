@@ -1,5 +1,36 @@
 import { describe, expect, it } from "vitest";
-import { mandarinVoice, speakSupport, speechChunks, tokensInRange } from "./speech";
+import { mandarinVoice, platformOf, speakSupport, speechChunks, tokensInRange, voiceHelp } from "./speech";
+
+describe("phone voices and messages", () => {
+  it("finds a Mandarin voice an Android engine names cmn-CN or cmn-Hans-CN", () => {
+    expect(mandarinVoice([{ lang: "en-US" }, { lang: "cmn-CN" }])?.lang).toBe("cmn-CN");
+    expect(mandarinVoice([{ lang: "cmn-Hans-CN" }])?.lang).toBe("cmn-Hans-CN");
+    expect(mandarinVoice([{ lang: "zh_CN" }])?.lang).toBe("zh_CN");
+  });
+
+  it("still never uses Cantonese as Mandarin", () => {
+    expect(mandarinVoice([{ lang: "zh-HK" }, { lang: "yue-HK" }])).toBeNull();
+  });
+
+  it("detects the platform from the user agent", () => {
+    expect(platformOf("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Safari/604.1")).toBe("ios");
+    expect(platformOf("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15", 5)).toBe("ios");
+    expect(platformOf("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15", 0)).toBe("desktop");
+    expect(platformOf("Mozilla/5.0 (Linux; Android 14; Pixel 8) Chrome/126.0 Mobile Safari/537.36")).toBe("android");
+  });
+
+  it("says what to install on each platform instead of hiding the control", () => {
+    expect(voiceHelp("no-voice", "android").steps).toMatch(/Text-to-speech output/);
+    expect(voiceHelp("no-voice", "ios").steps).toMatch(/Spoken Content/);
+    expect(voiceHelp("failed", "android").title).toMatch(/didn’t speak/);
+    expect(voiceHelp("no-engine", "ios").steps).toMatch(/Safari/);
+    expect(voiceHelp("no-voice", "android", "en").steps).toMatch(/English/);
+  });
+
+  it("no speech engine is its own state, not silence", () => {
+    expect(speakSupport(false, [], true)).toBe("hidden");
+  });
+});
 
 describe("English speech", () => {
   it("splits English at full stops and keeps offsets into the original text", () => {

@@ -99,6 +99,8 @@ import { createScoreCache } from "./lib/score-cache";
 import { applyReadingTap, applyReviewGrade } from "./lib/word";
 import { keepNewerWords, tapTime } from "./lib/word-merge";
 import { afterPaint } from "./lib/after-paint";
+import { canFavorite, isFavorite, keepShelfState, withContinueHidden, withFavorite } from "./lib/shelf-state";
+import { previewBuild, previewSeeds } from "./lib/preview-seed";
 import { demoCloudBuild, demoPull, demoPush } from "./lib/demo-cloud";
 import type {
   BackupFile,
@@ -757,6 +759,7 @@ export default function App() {
               ...item,
               readAt: existing.readAt,
               bookmark: existing.bookmark,
+              ...keepShelfState(existing),
               body:
                 item.wikiTitle && existing.body.trim() ? existing.body : item.body,
               source: existing.sourceUrl ? existing.source : item.source,
@@ -764,6 +767,12 @@ export default function App() {
             };
             await putText(merged);
             byId.set(item.id, merged);
+          }
+        }
+        if (previewBuild()) {
+          for (const sample of previewSeeds([...byId.values()], Date.now())) {
+            await putText(sample);
+            byId.set(sample.id, sample);
           }
         }
         const seeded = [...byId.values()].sort((a, b) => a.createdAt - b.createdAt || a.title.localeCompare(b.title));
@@ -1247,6 +1256,22 @@ export default function App() {
     await saveText({ ...text, readAt: read ? text.readAt ?? Date.now() : null });
   }
 
+  /** Heart on a story. Saved on the text row, so it persists and syncs like reading progress. */
+  async function onFavorite(id: string, favorite: boolean) {
+    const text = textsRef.current.find((t) => t.id === id);
+    if (!text || !canFavorite(text)) return;
+    await saveText(withFavorite(text, favorite, Date.now()));
+  }
+
+  /** X on a Continue reading card (and its Undo). Only the hide flag changes: not read, not deleted. */
+  async function onHideContinue(ids: string[], hidden: boolean) {
+    const now = Date.now();
+    for (const id of ids) {
+      const text = textsRef.current.find((t) => t.id === id);
+      if (text) await saveText(withContinueHidden(text, hidden, now));
+    }
+  }
+
   async function onSettings(next: ReaderSettings) {
     setSettings(next);
     await putSettings(next);
@@ -1673,6 +1698,11 @@ export default function App() {
           TEST preview · sample data · fake account sync {syncBusy ? "in flight…" : "idle"}
         </p>
       ) : null}
+      {previewBuild() && !DEMO_CLOUD ? (
+        <p className="demo-cloud-pill" role="status">
+          TEST preview · sample data · no sign-in
+        </p>
+      ) : null}
       {importError ? (
         <p className="paste-error" style={{ textAlign: "center", margin: "0.6rem 0 0" }}>
           {importError}
@@ -1709,6 +1739,8 @@ export default function App() {
           onScore={(id) => void onScoreCard(id)}
           onDelete={(id) => void onDelete(id)}
           onMarkRead={(id, readFlag) => void onMarkRead(id, readFlag)}
+          onFavorite={(id, favorite) => void onFavorite(id, favorite)}
+          onHideContinue={(ids, hidden) => void onHideContinue(ids, hidden)}
           onAddText={() => navigate({ name: "add" })}
           onRemoteSearch={lang === "zh" ? (q) => void onRemoteSearch(q) : undefined}
         />
@@ -1792,6 +1824,8 @@ export default function App() {
             saveScriptChoice(next);
           }}
           footer={readingWork ? (elapsed) => chapterFooter(readingWork.workId, readingWork.key, elapsed) : undefined}
+          favorite={isFavorite(current)}
+          onFavorite={canFavorite(current) ? (fav) => void onFavorite(current.id, fav) : undefined}
         />
       ) : null}
 

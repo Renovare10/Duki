@@ -1,4 +1,5 @@
 import type { Bookmark, LibraryText, TextCategory, TextKind } from "../types";
+import { normalizeShelfFlags } from "./shelf-state";
 
 const CATEGORIES: TextCategory[] = [
   "children",
@@ -65,6 +66,7 @@ export function normalizeText(
     chapter: typeof raw.chapter === "number" ? raw.chapter : undefined,
     preview: Boolean(raw.preview),
     ...(typeof raw.openedAt === "number" && raw.openedAt > 0 ? { openedAt: raw.openedAt } : {}),
+    ...normalizeShelfFlags(raw),
   };
 }
 

@@ -21,6 +21,7 @@
 ## Data stores
 - Browser IndexedDB database `duki`, version 6: `words`, `texts`, `sessions`, `settings`, plus `events` (stats history; not synced).
 - Cognito tokens in `localStorage` (`duki.auth.tokens`). Reading-language preference is device-local (`duki.language`) and is not synced. English rows never sync.
+- Per-story shelf state lives on the text row (`src/lib/shelf-state.ts`): `shelfHidden/shelfHiddenAt` (Continue reading X; reappears when the story is opened after the hide) and `favorite/favoriteAt` (heart). Newer `*At` wins a sync merge. They persist and sync exactly like reading progress (IndexedDB; the account snapshot when signed in; English rows never sync).
 - Guest data stays in this origin's IndexedDB (hostname must stay `duki.chadmurchison.com`).
 
 ## External services

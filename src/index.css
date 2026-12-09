@@ -2805,6 +2805,12 @@ button.badge {
     min-width: 0;
     width: 100%;
   }
+  /* The Unknown % pair no longer pushes the page wider than the phone (it overflowed by ~20px). */
+  .unk-range input {
+    width: 100%;
+    min-width: 0;
+    flex: 1 1 0;
+  }
   .pick-clear {
     grid-column: 1 / -1;
     justify-self: start;
@@ -2906,6 +2912,125 @@ button.badge {
   white-space: nowrap;
   pointer-events: none;
 }
+
+/* ---- Continue reading X, Favorites heart, Undo toast ---------------------------------- */
+.title-card { position: relative; }
+
+.card-x,
+.card-heart {
+  position: absolute;
+  top: 0.4rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -0.2rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card-x { left: 0.4rem; }
+.card-heart { right: 0.4rem; }
+
+.card-x > span,
+.card-heart > span {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid var(--rule-hover);
+  background: var(--paper-raised);
+  color: var(--ink);
+  font: 600 1.15rem/1 var(--sans);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.card-x:hover > span,
+.card-heart:hover > span { border-color: var(--ink-soft); }
+
+.card-heart.on > span {
+  background: var(--seal);
+  border-color: var(--seal);
+  color: #fff;
+}
+
+.card-x:focus-visible,
+.card-heart:focus-visible { outline: 2px solid var(--new-line); outline-offset: -2px; border-radius: 50%; }
+
+.reader-fav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--rule-hover);
+  background: transparent;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.reader-fav.on {
+  background: var(--seal);
+  border-color: var(--seal);
+  color: #fff;
+}
+
+.undo-toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: max-content;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  max-width: min(32rem, calc(100vw - 1.5rem));
+  padding: 0.6rem 0.75rem 0.6rem 1rem;
+  border-radius: 0.8rem;
+  background: var(--ink);
+  color: var(--paper);
+  font: 500 0.9rem/1.3 var(--sans);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+.undo-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.undo-btn {
+  flex: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.45rem 0.95rem;
+  min-height: 2.5rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 0.9rem var(--sans);
+  cursor: pointer;
+}
+
+.voice-help {
+  margin: 0.45rem 0 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--rule-hover);
+  border-radius: 0.7rem;
+  background: var(--paper-raised);
+  color: var(--ink);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.voice-help strong { display: block; margin-bottom: 0.15rem; }
 
 /* ---- Status tap juice (instant feedback) ---------------------------------------------- */
 .status-btn {

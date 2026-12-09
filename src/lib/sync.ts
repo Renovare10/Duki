@@ -1,6 +1,7 @@
 import type { LibraryText, ReaderSettings, ReadingSession, WordRecord } from "../types";
 import { dukiApiBase } from "./gutenberg";
 import { normalizeText } from "./text";
+import { mergeShelfFlags } from "./shelf-state";
 import { themeChoiceRank } from "./theme";
 import { normalizeWord } from "./word";
 import { emailVerifiedFromIdToken } from "./auth";
@@ -145,6 +146,7 @@ function mergeText(a: LibraryText | undefined, b: LibraryText): LibraryText {
     gutenbergId: na.gutenbergId ?? nb.gutenbergId,
     sourceUrl: na.sourceUrl || nb.sourceUrl,
     ...pickOpenedAt(na.openedAt, nb.openedAt),
+    ...mergeShelfFlags(na, nb),
   };
 }
 

@@ -99,6 +99,15 @@ export type LibraryText = {
    * rows written by older versions simply don't have it.
    */
   openedAt?: number;
+  /**
+   * Continue-reading X: hidden from that shelf only (progress, readAt and the story are kept).
+   * `shelfHiddenAt` is when the flag last changed; opening the story again after it shows it again.
+   */
+  shelfHidden?: boolean;
+  shelfHiddenAt?: number;
+  /** Heart on a story; `favoriteAt` is when it last changed (newer change wins a sync merge). */
+  favorite?: boolean;
+  favoriteAt?: number;
 };
 
 export type Token = {
