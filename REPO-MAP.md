@@ -21,6 +21,7 @@
 ## Data stores
 - Browser IndexedDB database `duki`, version 6: `words`, `texts`, `sessions`, `settings`, plus `events` (stats history; not synced).
 - Cognito tokens in `localStorage` (`duki.auth.tokens`). Reading-language preference is device-local (`duki.language`) and is not synced. English rows never sync.
+- Continue reading X: the hide flag lives on the text row (shelfHidden/shelfHiddenAt, src/lib/shelf-state.ts); it only removes the card from that shelf (not read, not deleted, progress kept). Reopening the story after the hide puts it back. Newer shelfHiddenAt wins a sync merge. It persists and syncs like reading progress (IndexedDB; the account snapshot when signed in; English rows never sync). Built-in rows keep openedAt and the flag across the catalog refresh at every start.
 - Guest data stays in this origin's IndexedDB (hostname must stay `duki.chadmurchison.com`).
 
 ## External services

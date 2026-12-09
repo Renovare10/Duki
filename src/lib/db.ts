@@ -8,6 +8,7 @@ import type {
 } from "../types";
 import { normalizeEvent } from "./history";
 import { normalizeText } from "./text";
+import { keepShelfState } from "./shelf-state";
 import { isWorkRowId } from "./works";
 import { normalizeWord } from "./word";
 import { incomingWins } from "./word-merge";
@@ -289,7 +290,7 @@ export async function importBackup(
   for (const sample of catalog) {
     const imported = backup.texts.find((text) => text.id === sample.id);
     plannedTexts.set(sample.id, imported
-      ? { ...sample, readAt: imported.readAt, bookmark: imported.bookmark }
+      ? { ...sample, readAt: imported.readAt, bookmark: imported.bookmark, ...keepShelfState(imported) }
       : sample);
   }
   const plannedWords = new Map(current.words.map((word) => [word.hanzi, word]));
@@ -333,6 +334,7 @@ export async function importBackup(
         ...sample,
         readAt: existing.readAt,
         bookmark: existing.bookmark,
+        ...keepShelfState(existing),
       });
     }
   }

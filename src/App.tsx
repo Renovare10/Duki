@@ -99,6 +99,7 @@ import { createScoreCache } from "./lib/score-cache";
 import { applyReadingTap, applyReviewGrade } from "./lib/word";
 import { keepNewerWords, tapTime } from "./lib/word-merge";
 import { afterPaint } from "./lib/after-paint";
+import { keepShelfState, withContinueHidden } from "./lib/shelf-state";
 import { demoCloudBuild, demoPull, demoPush } from "./lib/demo-cloud";
 import type {
   BackupFile,
@@ -757,6 +758,7 @@ export default function App() {
               ...item,
               readAt: existing.readAt,
               bookmark: existing.bookmark,
+              ...keepShelfState(existing),
               body:
                 item.wikiTitle && existing.body.trim() ? existing.body : item.body,
               source: existing.sourceUrl ? existing.source : item.source,
@@ -1247,6 +1249,15 @@ export default function App() {
     await saveText({ ...text, readAt: read ? text.readAt ?? Date.now() : null });
   }
 
+  /** X on a Continue reading card (and its Undo). Only the hide flag changes: not read, not deleted. */
+  async function onHideContinue(ids: string[], hidden: boolean) {
+    const now = Date.now();
+    for (const id of ids) {
+      const text = textsRef.current.find((t) => t.id === id);
+      if (text) await saveText(withContinueHidden(text, hidden, now));
+    }
+  }
+
   async function onSettings(next: ReaderSettings) {
     setSettings(next);
     await putSettings(next);
@@ -1709,6 +1720,7 @@ export default function App() {
           onScore={(id) => void onScoreCard(id)}
           onDelete={(id) => void onDelete(id)}
           onMarkRead={(id, readFlag) => void onMarkRead(id, readFlag)}
+          onHideContinue={(ids, hidden) => void onHideContinue(ids, hidden)}
           onAddText={() => navigate({ name: "add" })}
           onRemoteSearch={lang === "zh" ? (q) => void onRemoteSearch(q) : undefined}
         />

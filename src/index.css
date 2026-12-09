@@ -2907,6 +2907,80 @@ button.badge {
   pointer-events: none;
 }
 
+/* ---- Continue reading X and Undo toast ------------------------------------------------ */
+.title-card { position: relative; }
+
+.card-x {
+  position: absolute;
+  top: 0.4rem;
+  left: 0.4rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -0.2rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card-x > span {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid var(--rule-hover);
+  background: var(--paper-raised);
+  color: var(--ink);
+  font: 600 1.15rem/1 var(--sans);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.card-x:hover > span { border-color: var(--ink-soft); }
+
+.card-x:focus-visible { outline: 2px solid var(--new-line); outline-offset: -2px; border-radius: 50%; }
+
+.undo-toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: max-content;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  max-width: min(32rem, calc(100vw - 1.5rem));
+  padding: 0.6rem 0.75rem 0.6rem 1rem;
+  border-radius: 0.8rem;
+  background: var(--ink);
+  color: var(--paper);
+  font: 500 0.9rem/1.3 var(--sans);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+.undo-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.undo-btn {
+  flex: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.45rem 0.95rem;
+  min-height: 2.5rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 0.9rem var(--sans);
+  cursor: pointer;
+}
+
 /* ---- Status tap juice (instant feedback) ---------------------------------------------- */
 .status-btn {
   touch-action: manipulation;
