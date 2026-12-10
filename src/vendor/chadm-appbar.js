@@ -17,6 +17,8 @@ export const APPS = [
     icon: '<path d="M4 7c2.6-1 5.3-1 8 .6V19c-2.7-1.6-5.4-1.6-8-.6z" fill="#3daee9"/><path d="M20 7c-2.6-1-5.3-1-8 .6V19c2.7-1.6 5.4-1.6 8-.6z" fill="#7cc8f0"/>' },
   { id: 'duki', name: 'Duki', url: 'https://duki.chadmurchison.com/', color: '#c4452b',
     icon: '<path fill="#f4eadc" transform="translate(1.6 1.6) scale(.65)" d="M9 7.5h11.2c2.7 0 4.6 1.5 4.6 3.9 0 1.7-1 3-2.7 3.6 2 .5 3.3 2 3.3 3.9 0 2.7-2.1 4.4-5.2 4.4H9V7.5zm3.6 6.5h6.4c1.3 0 2.1-.7 2.1-1.7s-.8-1.6-2.1-1.6h-6.4V13zm0 7.4h6.9c1.4 0 2.3-.8 2.3-1.9s-.9-1.8-2.3-1.8h-6.9v3.7z"/>' },
+  { id: 'lifewheel', name: 'Life Wheel', url: 'https://lifewheel.chadmurchison.com/', color: '#1d6fa5',
+    icon: '<g fill="none" stroke="#fff"><circle cx="12" cy="12" r="7.5" stroke-width="1.6"/><path d="M12 4.5v15M4.5 12h15" stroke-width="1" opacity=".6"/></g><circle cx="12" cy="12" r="2.4" fill="#fff"/>' },
 ];
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
