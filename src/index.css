@@ -2078,6 +2078,27 @@ button.badge {
   background: var(--ink);
 }
 
+.grade-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+}
+
+.grade-key {
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1;
+  opacity: 0.62;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Key hints are for a keyboard. Phones and touch-only devices keep the buttons as they were. */
+@media (max-width: 720px), ((hover: none) and (pointer: coarse)) {
+  .grade-key {
+    display: none;
+  }
+}
+
 .empty-card {
   background: var(--paper-card);
   border: 1px solid var(--rule);

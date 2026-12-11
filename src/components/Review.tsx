@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Language, ReviewGrade, WordRecord } from "../types";
 import { getGloss } from "../lib/glossary";
 import {
@@ -12,6 +12,7 @@ import {
   pickNext,
   sessionCounts,
 } from "../lib/review";
+import { attachReviewKeys, KEY_OF_GRADE } from "../lib/review-keys";
 import { formatDelay } from "../lib/sm2";
 import { applyReviewGrade } from "../lib/word";
 
@@ -48,6 +49,9 @@ export function Review({ lang = "zh", words, focus, onGrade }: Props) {
   const [forced, setForced] = useState<string | null>(focus ?? null);
   const [flipped, setFlipped] = useState(false);
   const [now, setNow] = useState(() => Date.now());
+  const keyState = useRef({ hasCard: false, flipped: false });
+  const gradeRef = useRef<(grade: ReviewGrade) => void>(() => {});
+  const revealRef = useRef<() => void>(() => {});
 
   useEffect(() => {
     const queue = buildReviewQueue(words.values(), Date.now(), focus);
@@ -61,6 +65,7 @@ export function Review({ lang = "zh", words, focus, onGrade }: Props) {
   const current = currentId ? words.get(currentId) : undefined;
   const gloss = current ? getGloss(current.hanzi, lang) : null;
   const counts = sessionCounts(order, words, now);
+  keyState.current = { hasCard: !!current, flipped };
 
   // Learning steps are minutes long: re-check while a step is pending.
   const pendingLearning = useMemo(
@@ -95,14 +100,35 @@ export function Review({ lang = "zh", words, focus, onGrade }: Props) {
     return `Review · every ${formatDelay(now, current.dueAt, current.intervalDays, "review")}`;
   }, [current, now]);
 
+  function revealCard() {
+    if (!current || keyState.current.flipped) return;
+    keyState.current.flipped = true;
+    setFlipped(true);
+  }
+
   function grade(next: ReviewGrade) {
-    if (!current) return;
+    // The same function the rating buttons call. The flipped flag drops
+    // immediately so a keydown and the button's own click cannot both grade.
+    if (!current || !keyState.current.flipped) return;
+    keyState.current.flipped = false;
     onGrade(current.hanzi, next);
     setOrder((prev) => [...prev.filter((h) => h !== current.hanzi), current.hanzi]);
     if (forced === current.hanzi) setForced(null);
     setFlipped(false);
     setNow(Date.now());
   }
+
+  gradeRef.current = grade;
+  revealRef.current = revealCard;
+
+  useEffect(() => {
+    return attachReviewKeys(window, () => keyState.current, (action) => {
+      if (action.type === "reveal") revealRef.current();
+      else gradeRef.current(action.grade);
+    });
+    // Attached for the life of this page. Refs hold the latest card and handlers.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const doneInfo = useMemo(() => {
     if (current) return null;
@@ -160,7 +186,7 @@ export function Review({ lang = "zh", words, focus, onGrade }: Props) {
           <button
             type="button"
             className={`review-card${flipped ? " flipped" : ""}`}
-            onClick={() => setFlipped(true)}
+            onClick={revealCard}
           >
             <div className="review-hanzi">{current.hanzi}</div>
             {flipped && gloss ? (
@@ -175,8 +201,17 @@ export function Review({ lang = "zh", words, focus, onGrade }: Props) {
           {flipped ? (
             <div className="grade-row">
               {GRADES.map(({ grade: g, label }) => (
-                <button key={g} type="button" className={`grade ${g}`} onClick={() => grade(g)}>
-                  <span className="grade-label">{label}</span>
+                <button
+                  key={g}
+                  type="button"
+                  className={`grade ${g}`}
+                  aria-keyshortcuts={KEY_OF_GRADE[g]}
+                  onClick={() => grade(g)}
+                >
+                  <span className="grade-label">
+                    {label}
+                    <span className="grade-key" aria-hidden="true">{KEY_OF_GRADE[g]}</span>
+                  </span>
                   {previews?.[g] ? <span className="grade-when">{previews[g]}</span> : null}
                 </button>
               ))}
