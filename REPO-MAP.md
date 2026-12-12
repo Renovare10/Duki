@@ -10,8 +10,8 @@
 - `scripts/` — glossary/works builders, `validate-library.mjs`, `build-pages.sh`, Playwright e2e.
 - `deploy/pages/` — `_headers` (CSP + cache), `_redirects`, `assets-404.html`.
 - `docs/` — historical briefs and import/storage notes. Not the source of truth for commands (see `AGENTS.md`).
-- `.github/workflows/ci.yml` — full test suite (`npm test`) on every push and pull request; no deploy.
-- `.github/workflows/deploy.yml` — push to `main` runs the Test job, then deploys Cloudflare Pages. A red suite blocks deploy. Wait for green CI first.
+- `.github/workflows/ci.yml` — full test suite (`npm test`). **Disabled since 2026-12-12**; run `npm ci && npm test` on the box instead.
+- `.github/workflows/deploy.yml` — **disabled since 2026-12-12**. A push to `main` no longer deploys live. Deploy by hand from the box with wrangler; see the Deploy section of `AGENTS.md` for the exact command.
 
 ## Entry points
 - Dev: `npm run dev` (Vite, port 5173).
@@ -27,7 +27,7 @@
 ## External services
 - Cloudflare Pages project `chadmurchison-duki` (live hostname above).
 - AWS Cognito hosted UI `https://accounts.chadmurchison.com` (public PKCE client in `src/lib/auth.ts`; shared pool, Duki client id `34crk50b2obng6cdgh2mhp029s`).
-- Duki sync API (`VITE_DUKI_API` in the deploy workflow): `GET`/`PUT /me`. Gutenberg text may also use `${VITE_DUKI_API}/gutenberg/:id`.
+- Duki sync API (`VITE_DUKI_API`, set in the manual deploy command in `AGENTS.md`): `GET`/`PUT /me`. Gutenberg text may also use `${VITE_DUKI_API}/gutenberg/:id`.
 - Public fetches: gutendex.com, gutenberg.org, zh.wikipedia.org, zh.wikisource.org.
 
 ## Hot files (bots: coordinate first)
