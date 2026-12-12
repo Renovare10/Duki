@@ -34,6 +34,10 @@ Run only focused tests locally. CI (`.github/workflows/ci.yml`) runs the full su
 3. CI sets `VITE_DUKI_API` and `VITE_COGNITO_*` (see the workflow). A preview may set `VITE_DUKI_CLOUD_SYNC=off` to stay local-only.
 4. Manual preview: assemble `dist-pages` the same way and deploy to a Pages branch other than `main`. Never `--branch=main` unless Chad approved going live.
 5. Rollback: redeploy the recorded prior Pages deployment. AWS login and sync are unchanged by a Pages rollback.
+6. If main auto-deploys through CI, never run wrangler pages deploy by hand. Merge, wait for the run, and report the deploy ID from that run's log ('Deployment complete') and the newest production entry in wrangler pages deployment list.
+
+## Sync
+- Any new field on a synced IndexedDB row must be added to src/lib/storage-policy.ts AND the duki-sync Lambda allowlist (confirm LOG_ONLY), with a test, and pass one signed-in sync push on preview before any prod deploy. If you can't check the Lambda, say so in the release request before deploying.
 
 ## Keep current
 Changed layout, commands, or deploy? Update this file and `REPO-MAP.md` in the same commit.
