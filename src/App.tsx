@@ -84,6 +84,7 @@ import {
   putWord,
 } from "./lib/db";
 import { makeWordEvent } from "./lib/history";
+import { seedDeviceFontSize, withDeviceFontSize, writeDeviceFontSize } from "./lib/device-font-size";
 import { mergeSnapshots, packSnapshot, pullSnapshotWithTag, pushSnapshot, retryOnConflict, SignInExpiredError, type SyncSnapshot } from "./lib/sync";
 import { ACCOUNT_STORAGE_BYTES, LOCAL_STORAGE_BYTES, assertNewStories, assertPlainText, assertStorageLimit, readTextImport, uploadedStoryBytes } from "./lib/storage-policy";
 import { dukiApiBase } from "./lib/gutenberg";
@@ -327,7 +328,9 @@ export default function App() {
     let cancelled = false;
     loadSettings()
       .then((loaded) => {
-        if (!cancelled && !settingsLoadedRef.current) setSettings(loaded);
+        // Font size is per device: adopt the size already on this device before any sync.
+        seedDeviceFontSize(loaded.fontSize);
+        if (!cancelled && !settingsLoadedRef.current) setSettings(withDeviceFontSize(loaded));
       })
       .catch(() => {
         /* fall back to defaults */
@@ -640,7 +643,7 @@ export default function App() {
       wordsRef.current = kept;
       setWords((prev) => keepNewerWords(loadedWords, prev.values()));
       setSessions(loaded.sessions);
-      setSettings(loaded.settings);
+      setSettings(withDeviceFontSize(loaded.settings));
       next = packSnapshot(mandarinOnly({
         words: [...kept.values()],
         texts: sorted,
@@ -774,7 +777,8 @@ export default function App() {
         setWords(new Map(loaded.words.map((w) => [w.hanzi, w])));
         setSessions(loaded.sessions);
         setWordEvents(loaded.events);
-        setSettings(loaded.settings);
+        seedDeviceFontSize(loaded.settings.fontSize);
+        setSettings(withDeviceFontSize(loaded.settings));
         settingsLoadedRef.current = true;
         setSettingsLoaded(true);
         setReady(true);
@@ -1259,6 +1263,7 @@ export default function App() {
   }
 
   async function onSettings(next: ReaderSettings) {
+    if (next.fontSize !== settingsRef.current.fontSize) writeDeviceFontSize(next.fontSize);
     setSettings(next);
     await putSettings(next);
     scheduleCloudPush();
@@ -1419,7 +1424,9 @@ export default function App() {
       setTexts(next.texts.sort((a, b) => a.createdAt - b.createdAt || a.title.localeCompare(b.title)));
       setWords(new Map(next.words.map((w) => [w.hanzi, w])));
       setSessions(next.sessions);
-      setSettings(next.settings);
+      // A backup restored on this device sets this device's font size.
+      if (backup.settings) writeDeviceFontSize(next.settings.fontSize);
+      setSettings(withDeviceFontSize(next.settings));
       scheduleCloudPush();
     } catch (err) {
       setImportError(err instanceof Error ? err.message : "Could not import that file.");
