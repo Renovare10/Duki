@@ -18,8 +18,17 @@ function loadFonts() {
     link.href = FONTS_CSS;
     document.head.appendChild(link);
   };
-  if (document.readyState === "complete") window.setTimeout(add, 0);
-  else window.addEventListener("load", () => window.setTimeout(add, 0), { once: true });
+  // After the shelves are on screen and the browser is idle (App fires "duki:ready"); 4 s at the latest.
+  let done = false;
+  const go = () => {
+    if (done) return;
+    done = true;
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+    if (w.requestIdleCallback) w.requestIdleCallback(add, { timeout: 1500 });
+    else window.setTimeout(add, 200);
+  };
+  window.addEventListener("duki:ready", go, { once: true });
+  window.setTimeout(go, 4000);
 }
 
 /** Previews and local builds say TEST, so one is never mistaken for the live app. */

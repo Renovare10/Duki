@@ -823,6 +823,7 @@ export default function App() {
         setSettingsLoaded(true);
         setReady(true);
         performance.mark("duki:ready");
+        afterPaint(() => window.dispatchEvent(new Event("duki:ready")));
         afterPaint(() => startGlossary());
         if (returning) {
           await new Promise<void>((resolve) => afterPaint(() => whenIdle(resolve, 1500)));
