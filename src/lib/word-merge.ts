@@ -30,3 +30,21 @@ export function tapTime(prev: WordRecord | undefined, now = Date.now()): number 
 export function incomingWins(existing: WordRecord | undefined, incoming: WordRecord): boolean {
   return !existing || (incoming.updatedAt || 0) > (existing.updatedAt || 0);
 }
+
+const SCHEDULE_KEYS = ["phase", "dueAt", "intervalDays", "step", "repetitions", "lapses"] as const;
+
+/**
+ * Two copies of the same word with the same updatedAt. A device that predates FSRS keeps only the
+ * SM-2 fields, so its echo of an FSRS card is the same card minus stability / difficulty /
+ * lastReviewAt. When the schedule fields match, keep the FSRS memory state instead of dropping it.
+ * Anything else (a real change on either side) is left exactly as the merge picked it.
+ */
+export function keepFsrsOnTie(kept: WordRecord, other: WordRecord): WordRecord {
+  if (typeof kept.stability === "number" || typeof other.stability !== "number") return kept;
+  if ((kept.updatedAt || 0) !== (other.updatedAt || 0)) return kept;
+  for (const key of SCHEDULE_KEYS) if (kept[key] !== other[key]) return kept;
+  const out: WordRecord = { ...kept, stability: other.stability };
+  if (typeof other.difficulty === "number") out.difficulty = other.difficulty;
+  if (other.lastReviewAt !== undefined) out.lastReviewAt = other.lastReviewAt;
+  return out;
+}

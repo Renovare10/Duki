@@ -1,15 +1,16 @@
 import type { LibraryText } from "../types";
 
 /**
- * One small per-story state that rides on the text row, so it persists and syncs exactly like
+ * Two small per-story states that ride on the text row, so they persist and sync exactly like
  * reading progress (IndexedDB, and the account snapshot when signed in; English rows stay on-device):
  *   - Continue-reading hide: the X on that shelf. Not "read", not a delete, progress is kept.
  *     A later open (openedAt newer than the hide) puts the item back.
- * It has a flag plus the time it last changed; the newer change wins a merge, so an
- * Undo on one device is not undone by an older copy from another.
+ *   - Favorite: the heart.
+ * Each has a flag plus the time it last changed; the newer change wins a merge, so an
+ * Undo or an unfavorite on one device is not undone by an older copy from another.
  */
 
-export type ShelfFlags = Pick<LibraryText, "shelfHidden" | "shelfHiddenAt">;
+export type ShelfFlags = Pick<LibraryText, "shelfHidden" | "shelfHiddenAt" | "favorite" | "favoriteAt">;
 
 type Row = Pick<LibraryText, "openedAt"> & ShelfFlags;
 
@@ -20,12 +21,16 @@ export function normalizeShelfFlags(raw: Partial<ShelfFlags>): ShelfFlags {
     out.shelfHidden = raw.shelfHidden === true;
     out.shelfHiddenAt = raw.shelfHiddenAt;
   }
+  if (typeof raw.favoriteAt === "number" && raw.favoriteAt > 0) {
+    out.favorite = raw.favorite === true;
+    out.favoriteAt = raw.favoriteAt;
+  }
   return out;
 }
 
 /**
  * Built-in stories are re-applied from the catalog on every start; this is the per-reader state
- * that must survive that (opened time and the hide flag). Readers' progress fields are kept by the caller.
+ * that must survive that (opened time and the two flags). Readers' progress fields are kept by the caller.
  */
 export function keepShelfState(existing: Pick<LibraryText, "openedAt"> & Partial<ShelfFlags>): Pick<LibraryText, "openedAt"> & ShelfFlags {
   return {
@@ -39,6 +44,8 @@ export function mergeShelfFlags(a: Partial<ShelfFlags>, b: Partial<ShelfFlags>):
   const out: ShelfFlags = {};
   const hide = (a.shelfHiddenAt ?? 0) >= (b.shelfHiddenAt ?? 0) ? a : b;
   if ((hide.shelfHiddenAt ?? 0) > 0) Object.assign(out, normalizeShelfFlags({ shelfHidden: hide.shelfHidden, shelfHiddenAt: hide.shelfHiddenAt }));
+  const fav = (a.favoriteAt ?? 0) >= (b.favoriteAt ?? 0) ? a : b;
+  if ((fav.favoriteAt ?? 0) > 0) Object.assign(out, normalizeShelfFlags({ favorite: fav.favorite, favoriteAt: fav.favoriteAt }));
   return out;
 }
 
@@ -56,4 +63,24 @@ export function hiddenFromContinue(rows: Row[]): boolean {
 /** Same row with the hide flag set (X) or cleared (Undo). Never touches readAt, bookmark or body. */
 export function withContinueHidden<T extends LibraryText>(text: T, hidden: boolean, now: number): T {
   return { ...text, shelfHidden: hidden, shelfHiddenAt: Math.max(now, (text.shelfHiddenAt ?? 0) + 1) };
+}
+
+export function withFavorite<T extends LibraryText>(text: T, favorite: boolean, now: number): T {
+  return { ...text, favorite, favoriteAt: Math.max(now, (text.favoriteAt ?? 0) + 1) };
+}
+
+export function isFavorite(text: Pick<LibraryText, "favorite">): boolean {
+  return text.favorite === true;
+}
+
+/** Standalone stories can be favorited. Chapters of a book or long work follow their book. */
+export function canFavorite(text: Pick<LibraryText, "id" | "seriesId">): boolean {
+  return !text.seriesId && !text.id.startsWith("w:");
+}
+
+/** Favorites shelf order: most recently favorited first. */
+export function favoriteTexts<T extends LibraryText>(texts: T[]): T[] {
+  return texts
+    .filter((t) => isFavorite(t) && canFavorite(t))
+    .sort((a, b) => (b.favoriteAt ?? 0) - (a.favoriteAt ?? 0));
 }

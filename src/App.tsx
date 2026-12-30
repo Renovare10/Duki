@@ -97,10 +97,13 @@ import { buildLangToggle } from "./lib/lang-toggle";
 import { remainingUniques, scoreCounts, scoreTokens } from "./lib/score";
 import { segment } from "./lib/segment";
 import { createScoreCache } from "./lib/score-cache";
-import { applyReadingTap, applyReviewGrade } from "./lib/word";
+import { applyReadingTap } from "./lib/word";
+import { fsrsEnabled, readingTap, reviewGrade } from "./lib/scheduler";
+import { bootFsrs } from "./lib/fsrs-boot";
+import { isTestHost } from "./lib/test-host";
 import { keepNewerWords, tapTime } from "./lib/word-merge";
 import { afterPaint } from "./lib/after-paint";
-import { keepShelfState, withContinueHidden } from "./lib/shelf-state";
+import { canFavorite, isFavorite, keepShelfState, withContinueHidden, withFavorite } from "./lib/shelf-state";
 import { demoCloudBuild, demoPull, demoPush } from "./lib/demo-cloud";
 import type {
   BackupFile,
@@ -774,7 +777,17 @@ export default function App() {
         const seeded = [...byId.values()].sort((a, b) => a.createdAt - b.createdAt || a.title.localeCompare(b.title));
         textsRef.current = seeded;
         setTexts(seeded);
-        setWords(new Map(loaded.words.map((w) => [w.hanzi, w])));
+        let bootWords = loaded.words;
+        if (fsrsEnabled()) {
+          // FSRS: back up every word row, then migrate SM-2 cards once per device (nothing is reset).
+          try {
+            bootWords = (await bootFsrs({ words: bootWords, events: loaded.events }, {})).words;
+          } catch {
+            /* a failed migration leaves the stored cards exactly as they were */
+          }
+        }
+        wordsRef.current = new Map(bootWords.map((w) => [w.hanzi, w]));
+        setWords(new Map(bootWords.map((w) => [w.hanzi, w])));
         setSessions(loaded.sessions);
         setWordEvents(loaded.events);
         seedDeviceFontSize(loaded.settings.fontSize);
@@ -1119,8 +1132,8 @@ export default function App() {
 
   function setStatus(hanzi: string, status: WordStatus) {
     const prev = wordsRef.current.get(hanzi);
-    const next = applyReadingTap(prev, hanzi, status, tapTime(prev));
-    logWordEvent(makeWordEvent(prev, next, "read"));
+    const { word: next, applied } = readingTap(prev, hanzi, status, tapTime(prev));
+    logWordEvent(makeWordEvent(prev, next, "read", applied ?? undefined));
     commitWord(next);
   }
 
@@ -1131,7 +1144,7 @@ export default function App() {
   async function onGrade(hanzi: string, grade: ReviewGrade) {
     const existing = wordsRef.current.get(hanzi);
     const prev = existing ?? applyReadingTap(undefined, hanzi, "unknown");
-    const next = applyReviewGrade(prev, grade, tapTime(existing));
+    const next = reviewGrade(prev, grade, tapTime(existing));
     logWordEvent(makeWordEvent(existing, next, "review", grade));
     commitWord(next);
   }
@@ -1254,6 +1267,13 @@ export default function App() {
   }
 
   /** X on a Continue reading card (and its Undo). Only the hide flag changes: not read, not deleted. */
+  /** Heart on a story. Saved on the text row, so it persists and syncs like reading progress. */
+  async function onFavorite(id: string, favorite: boolean) {
+    const text = textsRef.current.find((t) => t.id === id);
+    if (!text || !canFavorite(text)) return;
+    await saveText(withFavorite(text, favorite, Date.now()));
+  }
+
   async function onHideContinue(ids: string[], hidden: boolean) {
     const now = Date.now();
     for (const id of ids) {
@@ -1686,6 +1706,11 @@ export default function App() {
         </aside>
       ) : null}
       {syncError ? <p className="storage-usage" role="status">{syncError}</p> : null}
+      {isTestHost() ? (
+        <p className="test-host-badge" role="status" aria-label="TEST preview, not the live app">
+          TEST
+        </p>
+      ) : null}
       {DEMO_CLOUD ? (
         <p className="demo-cloud-pill" role="status" aria-live="polite">
           TEST preview · sample data · fake account sync {syncBusy ? "in flight…" : "idle"}
@@ -1727,6 +1752,7 @@ export default function App() {
           onScore={(id) => void onScoreCard(id)}
           onDelete={(id) => void onDelete(id)}
           onMarkRead={(id, readFlag) => void onMarkRead(id, readFlag)}
+          onFavorite={(id, favorite) => void onFavorite(id, favorite)}
           onHideContinue={(ids, hidden) => void onHideContinue(ids, hidden)}
           onAddText={() => navigate({ name: "add" })}
           onRemoteSearch={lang === "zh" ? (q) => void onRemoteSearch(q) : undefined}
@@ -1811,6 +1837,8 @@ export default function App() {
             saveScriptChoice(next);
           }}
           footer={readingWork ? (elapsed) => chapterFooter(readingWork.workId, readingWork.key, elapsed) : undefined}
+          favorite={isFavorite(current)}
+          onFavorite={canFavorite(current) ? (fav) => void onFavorite(current.id, fav) : undefined}
         />
       ) : null}
 
@@ -1858,6 +1886,7 @@ export default function App() {
           words={languageWords}
           focus={view.focus}
           onGrade={(hanzi, grade) => void onGrade(wordStorageKey(lang, hanzi), grade)}
+          fsrs={fsrsEnabled()}
         />
       ) : null}
 

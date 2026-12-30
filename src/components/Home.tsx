@@ -10,7 +10,7 @@ import { bookProgress, collapseTexts, itemId, type Book, type ShelfItem } from "
 import { cardHitAction } from "../lib/card-hit";
 import { stillTeaches } from "../lib/score";
 import { bookmarkProgress, isContinue } from "../lib/text";
-import { hiddenFromContinue } from "../lib/shelf-state";
+import { canFavorite, favoriteTexts, hiddenFromContinue, isFavorite } from "../lib/shelf-state";
 import {
   bookEntry,
   describeText,
@@ -38,6 +38,7 @@ import {
 } from "../lib/library";
 import { countNoun, coverTitle, isWorkRowId, workProgress, workRowId, workRows, workRowSummary, type WorkMeta } from "../lib/works";
 import { useWorkProfiles, useWorkTocs } from "./useWorks";
+import { FavoriteButton } from "./FavoriteButton";
 
 type Props = {
   lang?: Language;
@@ -53,6 +54,8 @@ type Props = {
   onScore?: (id: string) => void;
   onDelete: (id: string) => void;
   onMarkRead: (id: string, read: boolean) => void;
+  /** Heart on a story card. */
+  onFavorite?: (id: string, favorite: boolean) => void;
   /** X on a Continue reading card (hidden=true) and its Undo (hidden=false). Never marks read or deletes. */
   onHideContinue?: (ids: string[], hidden: boolean) => void;
   onAddText: () => void;
@@ -125,6 +128,7 @@ export function Home({
   onScore,
   onDelete,
   onMarkRead,
+  onFavorite,
   onHideContinue,
   onAddText,
   onRemoteSearch,
@@ -249,6 +253,13 @@ export function Home({
     cont.sort((a, b) => b.at - a.at);
     if (cont.length) out.push({ id: "continue", title: "Continue reading", entries: cont.map((c) => c.entry) });
 
+    // Favorites: hearted stories, newest heart first. Hidden when empty (empty rows are not drawn).
+    const byEntryId = new Map(entries.map((e) => [e.id, e]));
+    const favs = favoriteTexts(texts)
+      .map((t) => byEntryId.get(t.id))
+      .filter((e): e is Entry => Boolean(e) && e!.type === "text");
+    if (favs.length) out.push({ id: "favorites", title: "Favorites", entries: favs });
+
     const books = entries.filter((e) => (e.type === "work" || e.type === "book") && !isClassicEntry(e));
     out.push({ id: "books", title: "Books", hint: "Long reads with chapters", entries: books });
 
@@ -296,6 +307,7 @@ export function Home({
       key={entry.id}
       entry={entry}
       tag={tag}
+      onFavorite={onFavorite}
       onRemoveFromShelf={
         rowId === "continue" && onHideContinue
           ? () => {
@@ -562,10 +574,12 @@ function EntryCard({
   onScore,
   onDelete,
   onMarkRead,
+  onFavorite,
   onRemoveFromShelf,
 }: {
   entry: Entry;
   tag?: string;
+  onFavorite?: (id: string, favorite: boolean) => void;
   onRemoveFromShelf?: () => void;
   score?: TextScore;
   personal: boolean;
@@ -609,6 +623,7 @@ function EntryCard({
       onScore={onScore}
       onDelete={onDelete}
       onMarkRead={onMarkRead}
+      onFavorite={onFavorite}
       onRemoveFromShelf={onRemoveFromShelf}
     />
   );
@@ -739,6 +754,7 @@ export function TitleCard({
   onScore,
   onDelete,
   onMarkRead,
+  onFavorite,
   onRemoveFromShelf,
 }: {
   text: LibraryText;
@@ -751,6 +767,7 @@ export function TitleCard({
   onScore?: (id: string) => void;
   onDelete?: (id: string) => void;
   onMarkRead?: (id: string, read: boolean) => void;
+  onFavorite?: (id: string, favorite: boolean) => void;
   onRemoveFromShelf?: () => void;
 }) {
   // Work chapters keep no body in storage; precomputed wiki/classics scores are not stubs.
@@ -770,6 +787,13 @@ export function TitleCard({
   return (
     <article className="title-card">
       <RemoveFromShelf title={text.title} onRemove={onRemoveFromShelf} />
+      {onFavorite && canFavorite(text) ? (
+        <FavoriteButton
+          title={text.title}
+          favorite={isFavorite(text)}
+          onToggle={() => onFavorite(text.id, !isFavorite(text))}
+        />
+      ) : null}
       <button type="button" className="title-hit" onClick={() => run("cover")}>
         <Cover category={text.category} coverUrl={text.coverUrl} tag={tag} />
         <div className="title-copy">

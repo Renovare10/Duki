@@ -25,7 +25,8 @@ export function makeWordEvent(
     prevIntervalDays: prev?.intervalDays ?? 0,
     intervalDays: next.intervalDays,
   };
-  if (source === "review" && grade) event.grade = grade;
+  // A reader tap that FSRS turned into an Again / Hard / Good review carries that grade too.
+  if (grade) event.grade = grade;
   return event;
 }
 
@@ -51,6 +52,6 @@ export function normalizeEvent(raw: unknown): WordEvent | null {
     prevIntervalDays: typeof r.prevIntervalDays === "number" ? r.prevIntervalDays : 0,
     intervalDays: typeof r.intervalDays === "number" ? r.intervalDays : 0,
   };
-  if (r.source === "review" && r.grade && GRADES.includes(r.grade)) event.grade = r.grade;
+  if (r.grade && GRADES.includes(r.grade)) event.grade = r.grade;
   return event;
 }

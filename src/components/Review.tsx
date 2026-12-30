@@ -14,13 +14,15 @@ import {
 } from "../lib/review";
 import { attachReviewKeys, KEY_OF_GRADE } from "../lib/review-keys";
 import { formatDelay } from "../lib/sm2";
-import { applyReviewGrade } from "../lib/word";
+import { gradeLabels } from "../lib/scheduler";
 
 type Props = {
   lang?: Language;
   words: Map<string, WordRecord>;
   focus?: string;
   onGrade: (hanzi: string, grade: ReviewGrade) => void;
+  /** True when the FSRS scheduler is live (wording and grade-button labels). */
+  fsrs?: boolean;
 };
 
 const GRADES: { grade: ReviewGrade; label: string }[] = [
@@ -44,7 +46,7 @@ function whenLabel(dueAt: number, now: number): string {
   return due.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
 }
 
-export function Review({ lang = "zh", words, focus, onGrade }: Props) {
+export function Review({ lang = "zh", words, focus, onGrade, fsrs = false }: Props) {
   const [order, setOrder] = useState<string[]>([]);
   const [forced, setForced] = useState<string | null>(focus ?? null);
   const [flipped, setFlipped] = useState(false);
@@ -81,15 +83,7 @@ export function Review({ lang = "zh", words, focus, onGrade }: Props) {
     return () => window.clearInterval(id);
   }, [pendingLearning, current]);
 
-  const previews = useMemo(() => {
-    if (!current) return null;
-    const out: Partial<Record<ReviewGrade, string>> = {};
-    for (const { grade } of GRADES) {
-      const next = applyReviewGrade(current, grade, now);
-      out[grade] = formatDelay(now, next.dueAt, next.intervalDays, next.phase);
-    }
-    return out;
-  }, [current, now]);
+  const previews = useMemo(() => (current ? gradeLabels(current, now, fsrs) : null), [current, now, fsrs]);
 
   const cardNote = useMemo(() => {
     if (!current) return "";
@@ -146,11 +140,19 @@ export function Review({ lang = "zh", words, focus, onGrade }: Props) {
     <div className="shell review-shell">
       <section className="hero">
         <h1>Review</h1>
-        <p>
-          Spaced repetition for words you marked Don’t know or Barely. Cards come back only when
-          they’re due: new and missed cards repeat within minutes, then the gaps grow to days,
-          weeks, and months as you keep remembering them.
-        </p>
+        {fsrs ? (
+          <p>
+            Words you mark Don’t know or Barely while reading are Learning cards here, not New. Each
+            card comes back right before you’d forget it (FSRS, 90% target), so gaps grow from
+            minutes to days to months as you keep remembering.
+          </p>
+        ) : (
+          <p>
+            Spaced repetition for words you marked Don’t know or Barely. Cards come back only when
+            they’re due: new and missed cards repeat within minutes, then the gaps grow to days,
+            weeks, and months as you keep remembering them.
+          </p>
+        )}
       </section>
 
       {!current ? (
@@ -178,9 +180,9 @@ export function Review({ lang = "zh", words, focus, onGrade }: Props) {
       ) : (
         <>
           <p className="review-meta">
-            <span className="review-count new">{counts.fresh} new</span>
-            <span className="review-count learning">{counts.learning} learning</span>
-            <span className="review-count due">{counts.review} to review</span>
+            <span className="review-count new">{counts.fresh} New</span>
+            <span className="review-count learning">{counts.learning} Learning</span>
+            <span className="review-count due">{counts.review} Due</span>
             <span className="review-note">{cardNote}</span>
           </p>
           <button

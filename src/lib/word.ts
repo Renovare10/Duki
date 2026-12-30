@@ -47,7 +47,17 @@ export function normalizeWord(raw: Partial<WordRecord> & { hanzi: string }): Wor
     step: num(raw.step),
     lapses: num(raw.lapses),
     introducedAt: typeof raw.introducedAt === "number" ? raw.introducedAt : null,
+    ...fsrsFields(raw),
   };
+}
+
+/** FSRS memory state, carried through untouched when present (never invented here). */
+function fsrsFields(raw: Partial<WordRecord>): Partial<WordRecord> {
+  const out: Partial<WordRecord> = {};
+  if (typeof raw.stability === "number" && Number.isFinite(raw.stability) && raw.stability > 0) out.stability = raw.stability;
+  if (typeof raw.difficulty === "number" && Number.isFinite(raw.difficulty) && raw.difficulty > 0) out.difficulty = raw.difficulty;
+  if (typeof raw.lastReviewAt === "number" && Number.isFinite(raw.lastReviewAt)) out.lastReviewAt = raw.lastReviewAt;
+  return out;
 }
 
 function num(value: unknown): number {

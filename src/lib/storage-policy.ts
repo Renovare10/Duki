@@ -49,10 +49,10 @@ export function assertPlainText(value: string): void {
   }
 }
 
-const TEXT_KEYS = new Set("id lang level title blurb body kind category featured createdAt readAt bookmark source sourceUrl wikiTitle wsTitle gutenbergId author coverUrl seriesId seriesTitle chapter preview openedAt shelfHidden shelfHiddenAt".split(" "));
-const WORD_KEYS = new Set("hanzi status updatedAt dontKnowCount barelyCount okayCount ease intervalDays repetitions dueAt phase step lapses introducedAt".split(" "));
+const TEXT_KEYS = new Set("id lang level title blurb body kind category featured createdAt readAt bookmark source sourceUrl wikiTitle wsTitle gutenbergId author coverUrl seriesId seriesTitle chapter preview openedAt shelfHidden shelfHiddenAt favorite favoriteAt".split(" "));
+const WORD_KEYS = new Set("hanzi status updatedAt dontKnowCount barelyCount okayCount ease intervalDays repetitions dueAt phase step lapses introducedAt stability difficulty lastReviewAt".split(" "));
 const SESSION_KEYS = new Set("id textId finishedAt uniqueUnknown uniqueShaky durationMs".split(" "));
-const SETTINGS_KEYS = new Set("fontFamily fontSize theme themeSetAt highlightStyle textWidth readerSetAt".split(" "));
+const SETTINGS_KEYS = new Set("fontFamily fontSize theme themeSetAt highlightStyle textWidth readerSetAt language languageSetAt".split(" "));
 
 function plainRow(raw: unknown, keys: Set<string>, bookmark = false): void {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error(TEXT_ONLY_MESSAGE);
@@ -170,3 +170,6 @@ export async function readTextImport(file: File): Promise<{ kind: "txt" | "json"
   else if (!content.trimStart().startsWith("{")) throw new Error(TEXT_ONLY_MESSAGE);
   return { kind, content };
 }
+
+/** The row key lists above, for the test that keeps them in step with the duki-sync Lambda allowlist. */
+export const ROW_KEYS = { texts: TEXT_KEYS, words: WORD_KEYS, sessions: SESSION_KEYS, settings: SETTINGS_KEYS } as const;

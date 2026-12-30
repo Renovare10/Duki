@@ -22,7 +22,12 @@
 - Browser IndexedDB database `duki`, version 6: `words`, `texts`, `sessions`, `settings`, plus `events` (stats history; not synced).
 - Cognito tokens in `localStorage` (`duki.auth.tokens`). Reading-language preference is device-local (`duki.language`) and is not synced. English rows never sync.
 - Continue reading X: the hide flag lives on the text row (shelfHidden/shelfHiddenAt, src/lib/shelf-state.ts); it only removes the card from that shelf (not read, not deleted, progress kept). Reopening the story after the hide puts it back. Newer shelfHiddenAt wins a sync merge. It persists and syncs like reading progress (IndexedDB; the account snapshot when signed in; English rows never sync). Built-in rows keep openedAt and the flag across the catalog refresh at every start.
+- Favorites (heart on standalone stories, Favorites shelf on Home): favorite/favoriteAt on the text row (src/lib/shelf-state.ts, src/components/FavoriteButton.tsx). Newer favoriteAt wins a sync merge; syncs like the hide flag.
+- FSRS card state: optional stability/difficulty/lastReviewAt on word rows (legacy SM-2 fields kept in step). Device-local migration bookkeeping in the settings store under "meta:" keys (meta:fsrs-backup-v1, meta:fsrs-migration-v1), never synced or exported.
 - Guest data stays in this origin's IndexedDB (hostname must stay `duki.chadmurchison.com`).
+
+## Review scheduler (FSRS by default; VITE_DUKI_FSRS=off = SM-2) - see docs/FSRS.md
+- src/lib/fsrs.ts (ts-fsrs wrapper, reading tap -> review), scheduler.ts (SM-2/FSRS switch), fsrs-migrate.ts (pure migration + counts), fsrs-boot.ts (backup, one-time migration, restore), fsrs-sample-cards.ts (test fixture). Sync key lists in src/lib/storage-policy.ts must match the duki-sync Lambda allowlist (checked by fsrs-favs-release.test.ts).
 
 ## External services
 - Cloudflare Pages project `chadmurchison-duki` (live hostname above).

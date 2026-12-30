@@ -4,6 +4,7 @@ import { normalizeText } from "./text";
 import { mergeShelfFlags } from "./shelf-state";
 import { themeChoiceRank } from "./theme";
 import { normalizeWord } from "./word";
+import { keepFsrsOnTie } from "./word-merge";
 import { emailVerifiedFromIdToken } from "./auth";
 import { ACCOUNT_STORAGE_BYTES, SYNC_HARD_MAX_BYTES, assertNewStories, assertStorageLimit, assertTextOnlyPayload, changedStories, withoutUnchangedStories } from "./storage-policy";
 
@@ -72,6 +73,8 @@ export function mergeSnapshots(local: SyncSnapshot, remote: SyncSnapshot): SyncS
     if (!word?.hanzi) continue;
     const have = words.get(word.hanzi);
     if (!have || word.updatedAt > have.updatedAt) words.set(word.hanzi, normalizeWord(word));
+    // Same change seen twice (e.g. echoed back by a device that predates FSRS and dropped its fields).
+    else if (word.updatedAt === have.updatedAt) words.set(word.hanzi, keepFsrsOnTie(have, normalizeWord(word)));
   }
 
   const texts = new Map<string, LibraryText>();
