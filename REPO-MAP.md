@@ -32,3 +32,11 @@
 
 ## Hot files (bots: coordinate first)
 `src/App.tsx`, `src/lib/auth.ts`, `src/lib/sync.ts`, `src/lib/word-merge.ts`, `src/lib/language.ts`, `src/lib/handoff.ts`, `src/vendor/chadm-*.js`.
+
+## Launch path and offline (Dec 2026 speed work)
+- Boot renders from IndexedDB (`loadAll`) at once. Built-in story bodies live in a lazy chunk (`src/data/content.ts` → CATALOG, EN_SAMPLES, EN_GLOSSES), loaded after first paint on a returning device and reconciled by `src/lib/builtins.ts` (only changed rows are written). A first launch (empty IndexedDB) waits for it behind a skeleton.
+- `/glossary.json` loads after first paint (`lib/glossary.ts` loadGlossary/onGlossaryLoaded). Until then Mandarin cards show last session's scores (`lib/launch-cache.ts`, localStorage `duki.scoreSnap.zh`) and the reader shows a skeleton.
+- Shelf topic tags come from `src/data/topic-index.generated.ts` (not the story modules). After changing a pack's or English shelf's topics: `UPDATE_TOPIC_INDEX=1 npx vitest run src/data/topic-index.test.ts`.
+- Service worker: `src/sw/sw-template.js`, emitted as `/sw.js` by the `dukiServiceWorker` plugin in `vite.config.ts` (precaches "/" + hashed assets; stale-while-revalidate for glossary/meta/works/classics; never touches cross-origin). Registered in production builds only (`lib/sw-register.ts`); a new version shows "Update" instead of reloading on its own. `_headers` serves `/sw.js` with no-cache.
+- Google Fonts load after the shelves render (`main.tsx`), not in `index.html`. Non-production hosts show a TEST badge (`main.tsx` PROD_HOSTS).
+- Reader word help is a card next to the tapped word (`lib/popover.ts` placement); the phone toolbar folds behind "Aa".
