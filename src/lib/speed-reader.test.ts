@@ -3,6 +3,7 @@ import { mergeSettings, mergeSnapshots, type SyncSnapshot } from "./sync";
 import { reconcileBuiltIns, sameRow } from "./builtins";
 import { readRandomWiki, readScoreSnapshot, writeRandomWiki, writeScoreSnapshot, RANDOM_WIKI_TTL_MS } from "./launch-cache";
 import { maxFontSizeFor, sameExceptFontSize } from "./device-font-size";
+import { normalizeText } from "./text";
 import type { LibraryText, ReaderSettings, TextScore } from "../types";
 
 function text(partial: Partial<LibraryText> & { id: string }): LibraryText {
@@ -49,11 +50,12 @@ describe("reading position across devices: latest wins", () => {
 
 describe("built-in rows at launch", () => {
   it("writes only new or changed rows and keeps progress", () => {
+    // Rows come back from IndexedDB normalized (lib/db.ts loadAll).
     const stored = [
       text({ id: "same", body: "一" }),
       text({ id: "changed", body: "旧", readAt: 7, bookmark: { tokenIndex: 3, scrollY: 9 } }),
       text({ id: "mine", kind: "paste", body: "我的" }),
-    ];
+    ].map(normalizeText);
     const builtIns = [text({ id: "same", body: "一" }), text({ id: "changed", body: "新" }), text({ id: "added", body: "加" })];
     const out = reconcileBuiltIns(stored, builtIns)!;
     expect(out.writes.map((t) => t.id).sort()).toEqual(["added", "changed"]);
