@@ -1,5 +1,6 @@
 import type { LibraryText } from "../types";
 import { keepShelfState } from "./shelf-state";
+import { normalizeText } from "./text";
 
 export function sortTexts(rows: LibraryText[]): LibraryText[] {
   return rows.sort((a, b) => a.createdAt - b.createdAt || a.title.localeCompare(b.title));
@@ -31,10 +32,12 @@ export function reconcileBuiltIns(rows: LibraryText[], builtIns: LibraryText[]):
   for (const item of builtIns) {
     const existing = byId.get(item.id);
     if (!existing) {
-      writes.push(item);
-      byId.set(item.id, item);
+      const row = normalizeText(item);
+      writes.push(row);
+      byId.set(item.id, row);
     } else if (existing.kind !== "paste") {
-      const merged: LibraryText = {
+      // Normalized like the stored row (lib/text.ts), so an unchanged story compares equal.
+      const merged: LibraryText = normalizeText({
         ...item,
         readAt: existing.readAt,
         bookmark: existing.bookmark,
@@ -42,7 +45,7 @@ export function reconcileBuiltIns(rows: LibraryText[], builtIns: LibraryText[]):
         body: item.wikiTitle && existing.body.trim() ? existing.body : item.body,
         source: existing.sourceUrl ? existing.source : item.source,
         sourceUrl: existing.sourceUrl || item.sourceUrl,
-      };
+      });
       if (!sameRow(existing, merged)) {
         writes.push(merged);
         byId.set(item.id, merged);

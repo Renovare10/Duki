@@ -126,6 +126,11 @@ const LOCAL_DRAFT = localOnlyBuild();
 /** TEST preview: a fake slow account in this browser (see lib/demo-cloud.ts). Off in production. */
 const DEMO_CLOUD = LOCAL_DRAFT && demoCloudBuild();
 
+/** fetch(), started once the current frame is painted and the browser is idle. */
+function fetchAfterPaint(url: string): Promise<Response> {
+  return new Promise<void>((resolve) => afterPaint(() => whenIdle(resolve, 1500))).then(() => fetch(url));
+}
+
 let contentPromise: Promise<typeof import("./data/content")> | null = null;
 /** The built-in library chunk (data/content.ts), loaded once, off the launch path. */
 function loadContent() {
@@ -780,7 +785,16 @@ export default function App() {
   // library, behind a skeleton.
   useEffect(() => {
     let cancelled = false;
-    const content = loadContent();
+    // A returning device already has every built-in row: fetch and parse the 1.8 MB library chunk
+    // after the first paint instead of during it. A first launch needs it now.
+    const seededBefore = (() => {
+      try {
+        return window.localStorage.getItem("duki.seeded") === "1";
+      } catch {
+        return false;
+      }
+    })();
+    if (!seededBefore) void loadContent().catch(() => {});
     (async () => {
       try {
         const loaded = await loadAll();
@@ -788,11 +802,12 @@ export default function App() {
         const returning = loaded.texts.some((t) => t.kind !== "paste");
         let rows = loaded.texts;
         if (!returning) {
-          const c = await content;
+          const c = await loadContent();
           if (cancelled) return;
           const fresh = reconcileBuiltIns(rows, [...c.CATALOG, ...c.EN_SAMPLES]);
           if (fresh) {
-            await Promise.all(fresh.writes.map((t) => putText(t)));
+            // Saved in the background: the shelves don't wait on ~1,000 IndexedDB writes.
+            void Promise.all(fresh.writes.map((t) => putText(t))).catch(() => {});
             rows = fresh.texts;
           }
         }
@@ -807,9 +822,11 @@ export default function App() {
         settingsLoadedRef.current = true;
         setSettingsLoaded(true);
         setReady(true);
+        performance.mark("duki:ready");
         afterPaint(() => startGlossary());
         if (returning) {
-          const c = await content;
+          await new Promise<void>((resolve) => afterPaint(() => whenIdle(resolve, 1500)));
+          const c = await loadContent();
           if (cancelled) return;
           // Against the live rows: a sync or an open may have changed them since boot.
           const next = reconcileBuiltIns(textsRef.current, [...c.CATALOG, ...c.EN_SAMPLES]);
@@ -820,6 +837,12 @@ export default function App() {
           }
         }
         if (cancelled) return;
+        performance.mark("duki:content");
+        try {
+          window.localStorage.setItem("duki.seeded", "1");
+        } catch {
+          /* fine: next launch just loads the library chunk early again */
+        }
         setContentReady(true);
         hydrateRemote();
         whenIdle(() => void requestPersistentStorage(), 5000);
@@ -837,7 +860,10 @@ export default function App() {
     loadGlossary().catch(() => setGlossaryError(true));
   }
 
-  useEffect(() => onGlossaryLoaded(() => setGlossaryReady(true)), []);
+  useEffect(() => onGlossaryLoaded(() => {
+    performance.mark("duki:glossary");
+    setGlossaryReady(true);
+  }), []);
 
   // No dictionary yet (offline first launch): try again when the connection is back.
   useEffect(() => {
@@ -853,8 +879,10 @@ export default function App() {
   }, [ready, contentReady, auth]);
 
   useEffect(() => {
+    if (!ready) return;
     let cancel = false;
-    fetch("/meta/word-sets.json")
+    // 1.5 MB of word profiles for the Wikipedia/Wikisource rows: after the first paint, not during it.
+    fetchAfterPaint("/meta/word-sets.json")
       .then((res) => (res.ok ? res.json() : null))
       .then((data: WordSetFile | null) => {
         if (cancel || !data?.vocab || !data.texts) return;
@@ -867,7 +895,7 @@ export default function App() {
     return () => {
       cancel = true;
     };
-  }, []);
+  }, [ready]);
 
   // English records are stored under an "en:" prefix; every other key is Mandarin, as before.
   const languageWords = useMemo(() => languageWordsView(words, lang), [words, lang]);
@@ -900,8 +928,11 @@ export default function App() {
     const profiles = profilesRef.current;
     for (const text of texts) {
       const profile = profiles?.get(text.id);
-      if (!glossaryReady && (text.lang ?? "zh") === "zh" && text.body.trim()) {
-        // Segmenting Mandarin needs the dictionary; never cache a dictionary-less score.
+      const waitingOn =
+        (text.lang ?? "zh") === "zh" && (text.body.trim() ? !glossaryReady : !profiles);
+      if (waitingOn) {
+        // Segmenting Mandarin needs the dictionary (and a remote row its word profile, loaded
+        // after first paint); until then, last session's score. Never cache a placeholder.
         const snap = scoreSnapshot.zh.get(text.id);
         if (snap) map.set(text.id, snap);
         continue;
@@ -925,7 +956,7 @@ export default function App() {
       const zh = new Map<string, TextScore>();
       for (const text of textsRef.current) {
         const s = scores.get(text.id);
-        if (s && s.total > 0 && (text.lang ?? "zh") === "zh" && text.body.trim()) zh.set(text.id, s);
+        if (s && s.total > 0 && (text.lang ?? "zh") === "zh") zh.set(text.id, s);
       }
       writeScoreSnapshot("zh", zh);
     }), 4000);
