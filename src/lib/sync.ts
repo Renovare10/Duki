@@ -132,7 +132,7 @@ function mergeText(a: LibraryText | undefined, b: LibraryText): LibraryText {
   if (!a) return nb;
   const na = normalizeText({ ...a, body: a.body ?? "" });
   const readAt = pickReadAt(na.readAt, nb.readAt);
-  const bookmark = pickBookmark(na.bookmark, nb.bookmark);
+  const bookmark = pickBookmark(na, nb);
   const body = na.body.trim().length >= nb.body.trim().length ? na.body : nb.body;
   return {
     ...nb,
@@ -161,13 +161,18 @@ function pickReadAt(a: number | null, b: number | null): number | null {
   return a ?? b;
 }
 
-function pickBookmark(
-  a: LibraryText["bookmark"],
-  b: LibraryText["bookmark"],
-): LibraryText["bookmark"] {
-  if (!a) return b;
-  if (!b) return a;
-  return a.tokenIndex >= b.tokenIndex ? a : b;
+/**
+ * Latest reading position wins (Chad, Dec 29 2026): the side that read this text most recently
+ * (openedAt, which a scroll also refreshes) keeps its spot, so starting over on one device isn't
+ * undone by an older, further spot from another. Same time or no times (older clients): furthest.
+ */
+function pickBookmark(a: LibraryText, b: LibraryText): LibraryText["bookmark"] {
+  if (!a.bookmark) return b.bookmark;
+  if (!b.bookmark) return a.bookmark;
+  const at = a.openedAt ?? 0;
+  const bt = b.openedAt ?? 0;
+  if (at !== bt) return at > bt ? a.bookmark : b.bookmark;
+  return a.bookmark.tokenIndex >= b.bookmark.tokenIndex ? a.bookmark : b.bookmark;
 }
 
 export function snapshotBytes(snapshot: SyncSnapshot): number {

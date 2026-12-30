@@ -3024,3 +3024,122 @@ button.badge {
   .status-btn.pop.p0,
   .status-btn.pop.p1 { animation: none; }
 }
+
+/* ---------------------------------------------------------------- speed + reader (Dec 2026) */
+
+/* Word help next to the tapped word (was a bottom sheet). Keeps the sheet's colors and buttons. */
+.dock.word-pop {
+  position: absolute;
+  bottom: auto;
+  transform: none;
+  width: min(21rem, calc(100vw - 16px));
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.7rem 0.8rem 0.75rem;
+  border-radius: 0.9rem;
+  z-index: 25;
+  will-change: auto;
+}
+.word-pop::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--arrow-x, 20px) - 7px);
+  top: -6px;
+  width: 14px;
+  height: 14px;
+  background: var(--dock-bg);
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+.word-pop.above::before {
+  top: auto;
+  bottom: -6px;
+}
+.word-pop .pop-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.word-pop .dock-word { font-size: 1.3rem; line-height: 1.2; }
+.word-pop .status-btns {
+  grid-column: auto;
+  grid-row: auto;
+  align-self: stretch;
+  margin-top: 0.15rem;
+}
+.word-pop .status-btn { flex: 1; padding: 0.42rem 0.4rem; }
+.word-pop .dock-save-error { margin: 0; }
+.reader-page .article { padding-bottom: 4rem; }
+
+/* Phone: the reading settings fold behind "Aa"; "I'm done" also waits at the end of the text. */
+.aa-btn,
+.reader-end { display: none; }
+@media (max-width: 720px) {
+  .aa-btn { display: inline-flex; font-weight: 600; font-size: 1rem; min-width: 2.75rem; min-height: 2.4rem; align-items: center; justify-content: center; }
+  .aa-btn[aria-expanded="true"] { background: var(--hover-wash); }
+  .reader-page.tools-collapsed .reader-tools > :not(.aa-btn):not(.done-btn) { display: none; }
+  .reader-page.tools-collapsed .legend,
+  .reader-page.tools-collapsed .reader-voice { display: none; }
+  .reader-page.tools-collapsed .reader-chrome { padding-bottom: 0.4rem; margin-bottom: 0.6rem; }
+  .reader-page.tools-collapsed .reader-head { flex-wrap: nowrap; align-items: center; gap: 0.6rem; }
+  .reader-page.tools-collapsed .reader-head .reader-title { font-size: 1.35rem; line-height: 1.35; }
+  .reader-page.tools-collapsed .reader-tools { flex-wrap: nowrap; flex-shrink: 0; gap: 0.4rem; }
+  .reader-page.tools-collapsed .source-line { display: none; }
+  .reader-end { display: flex; justify-content: center; margin: 0.5rem 0 2.5rem; }
+}
+
+/* Loading placeholders (appear only after 90 ms; see components/Skeleton.tsx). */
+.skeleton { opacity: 0; transition: opacity 0.2s ease; }
+.skeleton.on { opacity: 1; }
+.home-skeleton { width: min(1100px, calc(100% - 2rem)); margin: 1rem auto; }
+.home-skeleton .shelf-track { display: flex; gap: 0.8rem; overflow: hidden; }
+.reader-skeleton { width: min(860px, calc(100% - 2rem)); margin: 1rem auto; }
+.sk-card { flex: 0 0 10.5rem; display: grid; gap: 0.45rem; }
+.sk-cover { height: 7rem; border-radius: 0.8rem; }
+.sk-line { height: 0.9rem; border-radius: 0.4rem; margin: 0.35rem 0; }
+.sk-line.short { width: 60%; }
+.sk-title { width: 12rem; height: 1.2rem; margin-bottom: 0.8rem; }
+.sk-h1 { width: 40%; height: 1.8rem; margin-bottom: 1.4rem; }
+.sk-para { margin-bottom: 1.4rem; }
+.sk-para .sk-line { height: 1.4rem; }
+.sk-cover,
+.sk-line {
+  background: linear-gradient(90deg, var(--hover-wash) 25%, color-mix(in srgb, var(--ink) 12%, transparent) 50%, var(--hover-wash) 75%);
+  background-size: 200% 100%;
+  animation: sk-shimmer 1.4s ease-in-out infinite;
+}
+@keyframes sk-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-cover, .sk-line { animation: none; }
+}
+
+/* Non-production hosts (Pages previews, localhost): a TEST badge so a preview is never mistaken for live. */
+.test-badge {
+  position: fixed;
+  top: max(0.35rem, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  background: #d61f1f;
+  color: #fff;
+  font: 700 0.72rem/1 var(--sans);
+  letter-spacing: 0.08em;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Phone home (Dec 2026): Review due + Filters first; the hero, topics and pickers fold away. */
+.home-today { display: none; }
+@media (max-width: 720px) {
+  .home-today { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.2rem 0 0.6rem; }
+  .home .home-hero-copy { display: none; }
+  .home:not(.filters-open) .topic-strip,
+  .home:not(.filters-open) .pick-row { display: none; }
+}

@@ -8,6 +8,14 @@ import type { ReaderSettings } from "../types";
 export const DEVICE_FONT_SIZE_KEY = "duki.fontSize";
 export const MIN_FONT_SIZE = 18;
 export const MAX_FONT_SIZE = 96;
+/** A phone-width screen tops out here: 96 px on a 412 px phone is about 4 characters a line. */
+export const PHONE_MAX_FONT_SIZE = 48;
+export const PHONE_MEDIA = "(max-width: 600px)";
+
+/** Slider maximum for this screen. */
+export function maxFontSizeFor(isPhone: boolean): number {
+  return isPhone ? PHONE_MAX_FONT_SIZE : MAX_FONT_SIZE;
+}
 
 type Store = Pick<Storage, "getItem" | "setItem">;
 
@@ -58,6 +66,16 @@ export function seedDeviceFontSize(current: number, storage: Store | null | unde
   const n = validSize(current);
   if (n != null) writeDeviceFontSize(n, storage);
   return n;
+}
+
+/** Two settings rows that differ only in font size (a per-device value that never syncs). */
+export function sameExceptFontSize(a: ReaderSettings, b: ReaderSettings): boolean {
+  const ra = a as unknown as Record<string, unknown>;
+  const rb = b as unknown as Record<string, unknown>;
+  for (const k of new Set([...Object.keys(ra), ...Object.keys(rb)])) {
+    if (k !== "fontSize" && JSON.stringify(ra[k]) !== JSON.stringify(rb[k])) return false;
+  }
+  return true;
 }
 
 /** Overlay this device's font size on settings read from IndexedDB (boot, cloud sync, import). */

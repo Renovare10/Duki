@@ -13,7 +13,8 @@ import { topicLabel } from "../data/topics";
 import { collapseTexts } from "./books";
 import { isTopic } from "../data/topics";
 import type { LibraryText } from "../types";
-import { getGloss } from "./glossary";
+import { getGloss, setEnglishGlosses } from "./glossary";
+setEnglishGlosses(EN_GLOSSES);
 import { describeText, isClassicText, isClassicEntry, lengthBucket, lengthLabel, matchesFilters, textEntry, NO_FILTERS } from "./library";
 import { segment } from "./segment";
 

@@ -200,8 +200,8 @@ describe("formatting", () => {
 
 describe("browse filters", () => {
   const meta = TEXT_META;
-  const easy = textEntry(t({ id: "sample-home", body: "x", category: "graded", readAt: 5 }), score(0.97));
-  const mid = textEntry(t({ id: "hist-silk", body: "x", category: "history" }), score(0.92));
+  const easy = textEntry(t({ id: "sample-home", body: "x", category: "graded", readAt: 5 }), score(0.99));
+  const mid = textEntry(t({ id: "hist-silk", body: "x", category: "history" }), score(0.95));
   const wiki = textEntry(t({ id: "wiki:猫", kind: "wiki", category: "wiki" }), undefined);
   const started = textEntry(t({ id: "novel-lamp-1", body: "x", bookmark: { tokenIndex: 50, scrollY: 400 } }), score(0.7));
   const bible = workEntry(WORKS[0], WORK_STATS[WORKS[0].id], 0.8, { read: 2, started: true, total: 1189 });

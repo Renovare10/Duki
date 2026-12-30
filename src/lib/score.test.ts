@@ -83,7 +83,7 @@ describe("pickSuggestion", () => {
   it("prefers slightly hard over fully known or tiny leftover", () => {
     const scores = new Map([
       ["known", score({ unknownLoad: 0, uniqueUnknown: 0, uniqueShaky: 0, unique: 8, total: 20 })],
-      ["easy", score({ unknownLoad: 0.02, uniqueUnknown: 1, unique: 10, total: 40 })],
+      ["easy", score({ unknownLoad: 0.01, uniqueUnknown: 1, unique: 10, total: 40 })],
       ["harder", score({ unknownLoad: 0.16, uniqueUnknown: 5, unique: 18, total: 50 })],
     ]);
     expect(
@@ -108,7 +108,7 @@ describe("isFullyKnown / matchesLevel", () => {
     unique: 10,
     total: 40,
   });
-  const easyish = score({ unknownLoad: 0.03, uniqueUnknown: 1, unique: 10, total: 40 });
+  const easyish = score({ unknownLoad: 0.015, uniqueUnknown: 1, unique: 10, total: 40 });
 
   it("treats 0% unknown as fully known", () => {
     expect(isFullyKnown(known)).toBe(true);
@@ -174,9 +174,9 @@ describe("coveragePercents", () => {
 
 describe("adaptTarget / scoreCounts", () => {
   it("leaves the center alone until there are a few recent reads", () => {
-    expect(adaptTarget([0.2, 0.2])).toBeCloseTo(0.11);
-    expect(adaptTarget([0.2, 0.2, 0.2])).toBeGreaterThan(0.11);
-    expect(adaptTarget([0.2, 0.2, 0.2])).toBeLessThanOrEqual(0.14);
+    expect(adaptTarget([0.2, 0.2])).toBeCloseTo(0.05);
+    expect(adaptTarget([0.2, 0.2, 0.2])).toBeGreaterThan(0.05);
+    expect(adaptTarget([0.2, 0.2, 0.2])).toBeLessThanOrEqual(0.08);
   });
 
   it("scores a word-count profile the same way as tokens", () => {
@@ -205,7 +205,7 @@ describe("fitLabel", () => {
     ).toBe("hard");
   });
 
-  it("labels 7% as easy, 11% as just right, and 20% as hard", () => {
+  it("labels 1% as easy, 2–8% as just right, and 9%+ as hard (Dec 2026 bands)", () => {
     const row = (unknownLoad: number) => ({
       total: 100,
       known: Math.round((1 - unknownLoad) * 100),
@@ -217,8 +217,11 @@ describe("fitLabel", () => {
       uniqueUnknown: 6,
       uniqueShaky: 0,
     });
-    expect(fitLabel(row(0.07))).toBe("easy");
-    expect(fitLabel(row(0.11))).toBe("just-right");
+    expect(fitLabel(row(0.01))).toBe("easy");
+    expect(fitLabel(row(0.02))).toBe("just-right");
+    expect(fitLabel(row(0.05))).toBe("just-right");
+    expect(fitLabel(row(0.08))).toBe("just-right");
+    expect(fitLabel(row(0.09))).toBe("hard");
     expect(fitLabel(row(0.2))).toBe("hard");
   });
 

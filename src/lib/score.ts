@@ -43,12 +43,13 @@ export function scoreTokens(
 
 /**
  * Personal bands, from the reader's own word records.
- * Just right ≈ 8–14% unknown (center 11%). Easy is under 8% (about 2–7%).
+ * Just right ≈ 2–8% unknown (center 5%; Chad's pick from the Dec 29 2026 audit:
+ * comfortable extensive reading is ~92–98% known). Easy is under 2%. Over 8% is Harder.
  * Hard recommendations stop at 25%; above that is a wall, not a rec.
  */
-export const TARGET = 0.11;
-export const BAND_LO = 0.08;
-export const BAND_HI = 0.14;
+export const TARGET = 0.05;
+export const BAND_LO = 0.02;
+export const BAND_HI = 0.08;
 
 export function isFullyKnown(score: TextScore): boolean {
   if (score.total === 0) return false;

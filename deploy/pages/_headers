@@ -34,6 +34,10 @@
 /favicon.svg
   Cache-Control: public, max-age=3600
 
+# Service worker: always revalidated, so a deploy's new worker is found on the next check.
+/sw.js
+  Cache-Control: no-cache
+
 # Keep pages.dev / preview URLs out of search results (the custom domain is unaffected).
 https://:project.pages.dev/*
   X-Robots-Tag: noindex

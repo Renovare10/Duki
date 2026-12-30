@@ -190,8 +190,8 @@ describe("pickRecommendedTrio", () => {
       text({ id: "k", title: "K", category: "graded" }),
     ];
     const scores = new Map([
-      ["e", sc(0.03)],
-      ["j", sc(0.08)],
+      ["e", sc(0.01)],
+      ["j", sc(0.02)],
       ["h", sc(0.15)],
       ["k", sc(0, { uniqueUnknown: 0, uniqueShaky: 0 })],
     ]);
@@ -258,7 +258,7 @@ describe("pickRecommendedTrio", () => {
 
   it("recommends a finished story that still fits Easy", () => {
     const texts = [text({ id: "e", title: "E", category: "graded", readAt: 1 })];
-    const scores = new Map([["e", sc(0.03)]]);
+    const scores = new Map([["e", sc(0.01)]]);
     const trio = pickRecommendedTrio(texts, scores);
     expect(trio.easy?.id).toBe("e");
     expect(trio.justRight).toBeNull();
@@ -272,8 +272,8 @@ describe("pickRecommendedTrio", () => {
       text({ id: "j", title: "Unread JR", category: "graded" }),
     ];
     const scores = new Map([
-      ["e-read", sc(0.03)],
-      ["j", sc(0.08)],
+      ["e-read", sc(0.01)],
+      ["j", sc(0.02)],
     ]);
     const trio = pickRecommendedTrio(texts, scores);
     expect(trio.easy?.id).toBe("e-read");
@@ -288,8 +288,8 @@ describe("pickRecommendedTrio", () => {
       text({ id: "e-new", title: "New easy", category: "graded" }),
     ];
     const scores = new Map([
-      ["e-old", sc(0.03)],
-      ["e-new", sc(0.03)],
+      ["e-old", sc(0.01)],
+      ["e-new", sc(0.01)],
     ]);
     const trio = pickRecommendedTrio(texts, scores);
     expect(trio.easy?.id).toBe("e-new");
@@ -304,10 +304,10 @@ describe("pickRecommendedTrio", () => {
       text({ id: "new", title: "New", category: "story" }),
     ];
     const scores = new Map([
-      ["e", sc(0.03)],
-      ["j", sc(0.08)],
+      ["e", sc(0.01)],
+      ["j", sc(0.02)],
       ["h", sc(0.15)],
-      ["new", sc(0.09)],
+      ["new", sc(0.03)],
     ]);
     const trio = pickRecommendedTrio(texts, scores);
     expect(trio.easy?.id).toBe("e");
@@ -324,10 +324,10 @@ describe("pickRecommendedTrio", () => {
       text({ id: "other", title: "Other", category: "story" }),
     ];
     const scores = new Map([
-      ["e", sc(0.03)],
-      ["j", sc(0.11)],
+      ["e", sc(0.01)],
+      ["j", sc(0.05)],
       ["h", sc(0.18)],
-      ["other", sc(0.12)],
+      ["other", sc(0.06)],
     ]);
     const trio = pickRecommendedTrio(texts, scores);
     expect(trio.justRight?.id).toBe("j");
@@ -340,8 +340,8 @@ describe("pickRecommendedTrio", () => {
       text({ id: "j", title: "J", category: "story" }),
     ];
     const scores = new Map([
-      ["e", sc(0.03)],
-      ["j", sc(0.08)],
+      ["e", sc(0.01)],
+      ["j", sc(0.02)],
     ]);
     const trio = pickRecommendedTrio(texts, scores);
     expect(trio.justRight?.id).toBe("j");
@@ -360,9 +360,9 @@ describe("pickRecommendedTrio", () => {
       text({ id: "fresh", title: "Fresh", category: "story" }),
     ];
     const scores = new Map([
-      ["paste", sc(0.08)],
-      ["started", sc(0.08)],
-      ["fresh", sc(0.09)],
+      ["paste", sc(0.02)],
+      ["started", sc(0.02)],
+      ["fresh", sc(0.03)],
     ]);
     const trio = pickRecommendedTrio(texts, scores);
     expect(trio.justRight?.id).toBe("fresh");
@@ -376,8 +376,8 @@ describe("pickRecommendedTrio", () => {
       text({ id: "beta", title: "B", category: "story" }),
     ];
     const scores = new Map([
-      ["alpha", sc(0.11)],
-      ["beta", sc(0.11)],
+      ["alpha", sc(0.05)],
+      ["beta", sc(0.05)],
     ]);
     const seen = new Set<string>();
     for (let seed = 1; seed <= 40; seed++) {
@@ -394,9 +394,9 @@ describe("pickRecommendedTrio", () => {
       text({ id: "wiki-猫", title: "猫", category: "wiki", kind: "wiki", body: "" }),
     ];
     const scores = new Map([
-      ["ws-道德經", sc(0.11)],
-      ["story-jingyesi", sc(0.11)],
-      ["wiki-猫", sc(0.12)],
+      ["ws-道德經", sc(0.05)],
+      ["story-jingyesi", sc(0.05)],
+      ["wiki-猫", sc(0.06)],
     ]);
     const trio = pickRecommendedTrio(texts, scores);
     expect(trio.justRight?.id).toBe("wiki-猫");

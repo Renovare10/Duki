@@ -19,7 +19,7 @@ import {
   type LevelFilter,
 } from "./score";
 import { isContinue } from "./text";
-import { LIBRARY_TOPICS } from "../data/library/index";
+import { LIBRARY_TOPICS } from "../data/topic-index.generated";
 import { TEXT_TOPICS } from "../data/topics";
 
 export type { LevelFilter };

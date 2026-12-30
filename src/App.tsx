@@ -1,13 +1,12 @@
-import { useDeferredValue, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { lazy, Suspense, useDeferredValue, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { AddText } from "./components/AddText";
 import { Home } from "./components/Home";
-import { EN_SAMPLES } from "./data/en-samples";
 import { displayWordKey, isEnglishWordKey, languageWordsView, mandarinOnly, localOnlyBuild, readLanguage, wordStorageKey, writeLanguage } from "./lib/language";
 import { Reader } from "./components/Reader";
 import { Review } from "./components/Review";
-import { Stats } from "./components/Stats";
+// Stats and its charts are their own chunk (the launch bundle doesn't carry them).
+const Stats = lazy(() => import("./components/Stats").then((m) => ({ default: m.Stats })));
 import { ThemeToggle } from "./components/ThemeToggle";
-import { CATALOG } from "./data/catalog";
 import { findBook } from "./lib/books";
 import { documentTitle } from "./lib/page";
 import {
@@ -84,11 +83,13 @@ import {
   putWord,
 } from "./lib/db";
 import { makeWordEvent } from "./lib/history";
-import { seedDeviceFontSize, withDeviceFontSize, writeDeviceFontSize } from "./lib/device-font-size";
+import { sameExceptFontSize, seedDeviceFontSize, withDeviceFontSize, writeDeviceFontSize } from "./lib/device-font-size";
 import { mergeSnapshots, packSnapshot, pullSnapshotWithTag, pushSnapshot, retryOnConflict, SignInExpiredError, type SyncSnapshot } from "./lib/sync";
 import { ACCOUNT_STORAGE_BYTES, LOCAL_STORAGE_BYTES, assertNewStories, assertPlainText, assertStorageLimit, readTextImport, uploadedStoryBytes } from "./lib/storage-policy";
 import { dukiApiBase } from "./lib/gutenberg";
-import { hasWord, loadGlossary, MAX_WORD_LEN } from "./lib/glossary";
+import { glossaryLoaded, hasWord, loadGlossary, MAX_WORD_LEN, onGlossaryLoaded, setEnglishGlosses } from "./lib/glossary";
+import { readRandomWiki, readScoreSnapshot, requestPersistentStorage, whenIdle, writeRandomWiki, writeScoreSnapshot } from "./lib/launch-cache";
+import { HomeSkeleton, ReaderSkeleton } from "./components/Skeleton";
 import { loadClassic, type ClassicBody } from "./lib/classics";
 import { loadScriptChoice, saveScriptChoice, type ScriptChoice } from "./lib/script";
 import { profilesFrom, type WordSetFile } from "./lib/word-sets";
@@ -98,9 +99,11 @@ import { remainingUniques, scoreCounts, scoreTokens } from "./lib/score";
 import { segment } from "./lib/segment";
 import { createScoreCache } from "./lib/score-cache";
 import { applyReadingTap, applyReviewGrade } from "./lib/word";
+import { isDue } from "./lib/review";
 import { keepNewerWords, tapTime } from "./lib/word-merge";
 import { afterPaint } from "./lib/after-paint";
-import { keepShelfState, withContinueHidden } from "./lib/shelf-state";
+import { withContinueHidden } from "./lib/shelf-state";
+import { reconcileBuiltIns, sortTexts } from "./lib/builtins";
 import { demoCloudBuild, demoPull, demoPush } from "./lib/demo-cloud";
 import type {
   BackupFile,
@@ -122,6 +125,25 @@ import type {
 const LOCAL_DRAFT = localOnlyBuild();
 /** TEST preview: a fake slow account in this browser (see lib/demo-cloud.ts). Off in production. */
 const DEMO_CLOUD = LOCAL_DRAFT && demoCloudBuild();
+
+let contentPromise: Promise<typeof import("./data/content")> | null = null;
+/** The built-in library chunk (data/content.ts), loaded once, off the launch path. */
+function loadContent() {
+  if (!contentPromise) {
+    contentPromise = import("./data/content").then(
+      (m) => {
+        setEnglishGlosses(m.EN_GLOSSES);
+        return m;
+      },
+      (err) => {
+        contentPromise = null;
+        throw err;
+      },
+    );
+  }
+  return contentPromise;
+}
+
 
 type View =
   | { name: "home"; shelf?: string }
@@ -190,6 +212,11 @@ export default function App() {
   const [lang, setLang] = useState<Language>(() => readLanguage(window.localStorage));
   const [view, setView] = useState<View>(() => hashToView(window.location.hash));
   const [ready, setReady] = useState(false);
+  /** The built-in library chunk has loaded and the stored rows match it (see loadContent). */
+  const [contentReady, setContentReady] = useState(false);
+  /** The Mandarin dictionary has loaded (it is no longer on the launch path). */
+  const [glossaryReady, setGlossaryReady] = useState(() => glossaryLoaded());
+  const [glossaryError, setGlossaryError] = useState(false);
   const [bootError, setBootError] = useState<string | null>(null);
   const [texts, setTexts] = useState<LibraryText[]>([]);
   const [words, setWords] = useState<Map<string, WordRecord>>(new Map());
@@ -250,6 +277,10 @@ export default function App() {
   const [saveError, setSaveError] = useState<string | null>(null);
   const syncTimerRef = useRef<number | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  /** "I'm done": untapped words waiting to be marked Okay (Undo window). */
+  const [pendingKnown, setPendingKnown] = useState<{ textId: string; title: string; keys: string[] } | null>(null);
+  const pendingKnownRef = useRef<typeof pendingKnown>(null);
+  const pendingKnownTimerRef = useRef<number | null>(null);
   const importInputRef = useRef<HTMLInputElement>(null);
   const menuToggleRef = useRef<HTMLButtonElement>(null);
   const topbarRef = useRef<HTMLElement>(null);
@@ -744,34 +775,28 @@ export default function App() {
     }, 1500);
   }
 
+  // Launch (Dec 2026 speed work): render from IndexedDB at once. The built-in library chunk and
+  // the dictionary load in the background; only a first launch (empty IndexedDB) waits for the
+  // library, behind a skeleton.
   useEffect(() => {
     let cancelled = false;
+    const content = loadContent();
     (async () => {
       try {
-        const [, loaded] = await Promise.all([loadGlossary(), loadAll()]);
+        const loaded = await loadAll();
         if (cancelled) return;
-        const byId = new Map(loaded.texts.map((t) => [t.id, t]));
-        for (const item of [...CATALOG, ...EN_SAMPLES]) {
-          const existing = byId.get(item.id);
-          if (!existing) {
-            await putText(item);
-            byId.set(item.id, item);
-          } else if (existing.kind !== "paste") {
-            const merged: LibraryText = {
-              ...item,
-              readAt: existing.readAt,
-              bookmark: existing.bookmark,
-              ...keepShelfState(existing),
-              body:
-                item.wikiTitle && existing.body.trim() ? existing.body : item.body,
-              source: existing.sourceUrl ? existing.source : item.source,
-              sourceUrl: existing.sourceUrl || item.sourceUrl,
-            };
-            await putText(merged);
-            byId.set(item.id, merged);
+        const returning = loaded.texts.some((t) => t.kind !== "paste");
+        let rows = loaded.texts;
+        if (!returning) {
+          const c = await content;
+          if (cancelled) return;
+          const fresh = reconcileBuiltIns(rows, [...c.CATALOG, ...c.EN_SAMPLES]);
+          if (fresh) {
+            await Promise.all(fresh.writes.map((t) => putText(t)));
+            rows = fresh.texts;
           }
         }
-        const seeded = [...byId.values()].sort((a, b) => a.createdAt - b.createdAt || a.title.localeCompare(b.title));
+        const seeded = sortTexts([...rows]);
         textsRef.current = seeded;
         setTexts(seeded);
         setWords(new Map(loaded.words.map((w) => [w.hanzi, w])));
@@ -782,7 +807,22 @@ export default function App() {
         settingsLoadedRef.current = true;
         setSettingsLoaded(true);
         setReady(true);
-        void hydrateRemote(byId);
+        afterPaint(() => startGlossary());
+        if (returning) {
+          const c = await content;
+          if (cancelled) return;
+          // Against the live rows: a sync or an open may have changed them since boot.
+          const next = reconcileBuiltIns(textsRef.current, [...c.CATALOG, ...c.EN_SAMPLES]);
+          if (next) {
+            textsRef.current = next.texts;
+            setTexts(next.texts);
+            await Promise.all(next.writes.map((t) => putText(t)));
+          }
+        }
+        if (cancelled) return;
+        setContentReady(true);
+        hydrateRemote();
+        whenIdle(() => void requestPersistentStorage(), 5000);
       } catch (err) {
         setBootError(err instanceof Error ? err.message : "Could not open local storage.");
       }
@@ -792,10 +832,25 @@ export default function App() {
     };
   }, []);
 
+  function startGlossary() {
+    setGlossaryError(false);
+    loadGlossary().catch(() => setGlossaryError(true));
+  }
+
+  useEffect(() => onGlossaryLoaded(() => setGlossaryReady(true)), []);
+
+  // No dictionary yet (offline first launch): try again when the connection is back.
   useEffect(() => {
-    if (!ready || (!auth && !DEMO_CLOUD)) return;
+    if (!glossaryError) return;
+    window.addEventListener("online", startGlossary);
+    return () => window.removeEventListener("online", startGlossary);
+  }, [glossaryError]);
+
+  // Sync after the built-in rows are reconciled, so a merge never races the content update.
+  useEffect(() => {
+    if (!ready || !contentReady || (!auth && !DEMO_CLOUD)) return;
     void runCloudSync();
-  }, [ready, auth]);
+  }, [ready, contentReady, auth]);
 
   useEffect(() => {
     let cancel = false;
@@ -838,11 +893,19 @@ export default function App() {
   }
   const scoreCache = useRef<ReturnType<typeof createScoreCache> | null>(null);
   if (!scoreCache.current) scoreCache.current = createScoreCache();
+  /** Last session's scores on this device: shown until the dictionary has loaded (lib/launch-cache). */
+  const scoreSnapshot = useMemo(() => ({ zh: readScoreSnapshot("zh") }), []);
   const scores = useMemo(() => {
     const map = new Map<string, TextScore>();
     const profiles = profilesRef.current;
     for (const text of texts) {
       const profile = profiles?.get(text.id);
+      if (!glossaryReady && (text.lang ?? "zh") === "zh" && text.body.trim()) {
+        // Segmenting Mandarin needs the dictionary; never cache a dictionary-less score.
+        const snap = scoreSnapshot.zh.get(text.id);
+        if (snap) map.set(text.id, snap);
+        continue;
+      }
       map.set(text.id, scoreCache.current!.get(text, scoreStatuses, profile, () =>
         text.body.trim()
           ? scoreTokens(cachedTokens(text), scoreStatuses)
@@ -853,7 +916,21 @@ export default function App() {
     scoreCache.current!.retain(ids);
     for (const id of tokenCache.current.keys()) if (!ids.has(id)) tokenCache.current.delete(id);
     return map;
-  }, [texts, scoreStatuses, profileTick]);
+  }, [texts, scoreStatuses, profileTick, glossaryReady]);
+
+  // Keep the snapshot for the next launch, a few seconds after scores settle (idle, off the tap path).
+  useEffect(() => {
+    if (!glossaryReady || !contentReady) return;
+    const id = window.setTimeout(() => whenIdle(() => {
+      const zh = new Map<string, TextScore>();
+      for (const text of textsRef.current) {
+        const s = scores.get(text.id);
+        if (s && s.total > 0 && (text.lang ?? "zh") === "zh" && text.body.trim()) zh.set(text.id, s);
+      }
+      writeScoreSnapshot("zh", zh);
+    }), 4000);
+    return () => window.clearTimeout(id);
+  }, [scores, glossaryReady, contentReady]);
 
   const languageTexts = useMemo(() => texts.filter((t) => (t.lang ?? "zh") === lang), [texts, lang]);
   const languageTextIds = useMemo(() => new Set(languageTexts.map((t) => t.id)), [languageTexts]);
@@ -882,6 +959,15 @@ export default function App() {
         : undefined
       : currentRow;
   const personal = useMemo(() => personalReady(scoreStatuses), [scoreStatuses]);
+  const reviewDue = useMemo(() => {
+    if (view.name !== "home") return 0;
+    const now = Date.now();
+    let n = 0;
+    for (const w of languageWords.values()) if (isDue(w, now)) n += 1;
+    return n;
+  }, [languageWords, view.name]);
+  /** Mandarin taps need the dictionary; English taps need the content chunk's glosses. */
+  const readerReady = current ? ((current.lang ?? "zh") === "en" ? contentReady || isWorkRowId(current.id) : glossaryReady) : false;
 
   function mergeIncoming(incoming: LibraryText[]) {
     if (incoming.length === 0) return;
@@ -899,15 +985,26 @@ export default function App() {
     setTexts(next);
   }
 
-  async function hydrateRemote(seeded: Map<string, LibraryText>) {
-    void seeded;
-    try {
-      const extra = await randomWikipedia();
-      mergeIncoming(extra);
-    } catch {
-      /* random wiki optional */
-    }
+  /**
+   * The random-Wikipedia row used to cost a zh.wikipedia call on every launch. Now its titles are
+   * kept on this device for a day and refreshed when the browser is idle.
+   */
+  function hydrateRemote() {
+    const cached = readRandomWiki();
+    const now = Date.now();
+    if (cached.titles.length) mergeIncoming(cached.titles.map((title, i) => wikiStub(title, now + i)));
     mergeIncoming(wikisourceStubs(800));
+    if (!cached.stale || !navigator.onLine) return;
+    window.setTimeout(() => whenIdle(() => {
+      randomWikipedia()
+        .then((extra) => {
+          writeRandomWiki(extra.map((t) => t.wikiTitle).filter((t): t is string => Boolean(t)));
+          mergeIncoming(extra);
+        })
+        .catch(() => {
+          /* random wiki optional */
+        });
+    }), 8000);
   }
 
   async function onRemoteSearch(query: string) {
@@ -1213,7 +1310,10 @@ export default function App() {
   async function onBookmark(id: string, bookmark: Bookmark) {
     const text = textsRef.current.find((t) => t.id === id);
     if (!text) return;
-    const next = { ...text, bookmark };
+    const prev = text.bookmark;
+    if (prev && prev.tokenIndex === bookmark.tokenIndex && prev.scrollY === bookmark.scrollY) return;
+    // A move counts as reading now: the latest position wins a sync merge (lib/sync.ts pickBookmark).
+    const next = { ...text, bookmark, openedAt: Date.now() };
     textsRef.current = textsRef.current.map((t) => (t.id === id ? next : t));
     setTexts(textsRef.current);
     await putText(next);
@@ -1228,6 +1328,9 @@ export default function App() {
     const body = isWorkRowId(id) ? workBodiesRef.current.get(id) ?? "" : text.body;
     const tokens = segment(body, hasWord, MAX_WORD_LEN, text.lang);
     const remaining = remainingUniques(tokens, statusesFrom(wordsRef.current));
+    // Words read without a tap are words you know: mark them Okay, scoped to this story, with
+    // an Undo before anything is saved (see queueUntappedKnown).
+    queueUntappedKnown(text, tokens);
     const session: ReadingSession = {
       id: crypto.randomUUID(),
       textId: id,
@@ -1247,6 +1350,76 @@ export default function App() {
     else navigate({ name: "home" });
   }
 
+  /**
+   * "I'm done" marks the words in this story that were never tapped (no record at all) as Okay.
+   * Words you already marked keep their status. Nothing is saved for a few seconds so Undo leaves
+   * no trace (no delete has to sync); the change saves when the toast ends or the app is hidden.
+   */
+  function queueUntappedKnown(text: LibraryText, tokens: ReturnType<typeof segment>) {
+    commitUntappedKnown();
+    const textLang = text.lang ?? "zh";
+    const keys = new Set<string>();
+    for (const token of tokens) {
+      if (!token.isWord) continue;
+      const key = wordStorageKey(textLang, token.key ?? token.text);
+      if (!wordsRef.current.has(key)) keys.add(key);
+    }
+    if (keys.size === 0) return;
+    const pending = { textId: text.id, title: text.title, keys: [...keys] };
+    pendingKnownRef.current = pending;
+    setPendingKnown(pending);
+    if (pendingKnownTimerRef.current) window.clearTimeout(pendingKnownTimerRef.current);
+    pendingKnownTimerRef.current = window.setTimeout(commitUntappedKnown, 7000);
+  }
+
+  function commitUntappedKnown() {
+    const pending = pendingKnownRef.current;
+    if (pendingKnownTimerRef.current) window.clearTimeout(pendingKnownTimerRef.current);
+    pendingKnownTimerRef.current = null;
+    pendingKnownRef.current = null;
+    setPendingKnown(null);
+    if (!pending) return;
+    const now = Date.now();
+    const next = new Map(wordsRef.current);
+    const records: WordRecord[] = [];
+    for (const key of pending.keys) {
+      if (next.has(key)) continue; // tapped since
+      const rec = applyReadingTap(undefined, key, "known", now);
+      next.set(key, rec);
+      records.push(rec);
+    }
+    if (records.length === 0) return;
+    wordsRef.current = next;
+    setWords(next);
+    if (syncingRef.current) resyncRef.current = true;
+    wordWritesRef.current = wordWritesRef.current
+      .then(() => Promise.all(records.map((r) => putWord(r))).then(() => undefined))
+      .then(
+        () => setSaveError(null),
+        () => setSaveError("Couldn’t save the words from “I’m done” on this device."),
+      );
+    scheduleCloudPush();
+  }
+
+  function undoUntappedKnown() {
+    if (pendingKnownTimerRef.current) window.clearTimeout(pendingKnownTimerRef.current);
+    pendingKnownTimerRef.current = null;
+    pendingKnownRef.current = null;
+    setPendingKnown(null);
+  }
+
+  useEffect(() => {
+    function flush() {
+      if (document.visibilityState === "hidden") commitUntappedKnown();
+    }
+    document.addEventListener("visibilitychange", flush);
+    window.addEventListener("pagehide", commitUntappedKnown);
+    return () => {
+      document.removeEventListener("visibilitychange", flush);
+      window.removeEventListener("pagehide", commitUntappedKnown);
+    };
+  }, []);
+
   async function onMarkRead(id: string, read: boolean) {
     const text = textsRef.current.find((t) => t.id === id);
     if (!text) return;
@@ -1262,9 +1435,23 @@ export default function App() {
     }
   }
 
+  const fontSaveTimerRef = useRef<number | null>(null);
   async function onSettings(next: ReaderSettings) {
-    if (next.fontSize !== settingsRef.current.fontSize) writeDeviceFontSize(next.fontSize);
+    const prev = settingsRef.current;
+    const sizeChanged = next.fontSize !== prev.fontSize;
+    if (sizeChanged) writeDeviceFontSize(next.fontSize);
+    settingsRef.current = next;
     setSettings(next);
+    if (sizeChanged && sameExceptFontSize(next, prev)) {
+      // Font size is per device and no other device reads it: no cloud push, and the slider's
+      // stream of changes is saved locally once it settles.
+      if (fontSaveTimerRef.current) window.clearTimeout(fontSaveTimerRef.current);
+      fontSaveTimerRef.current = window.setTimeout(() => {
+        fontSaveTimerRef.current = null;
+        void putSettings(settingsRef.current);
+      }, 600);
+      return;
+    }
     await putSettings(next);
     scheduleCloudPush();
   }
@@ -1290,7 +1477,12 @@ export default function App() {
       return;
     }
     const stored = settingsRef.current;
-    void onSettings({ ...next, theme: stored.theme, themeSetAt: stored.themeSetAt, readerSetAt: Date.now() });
+    // Only a font, highlight or width choice is stamped to win across devices; the size is per device.
+    const shared =
+      next.fontFamily !== stored.fontFamily ||
+      (next.highlightStyle ?? "color-coded") !== (stored.highlightStyle ?? "color-coded") ||
+      (next.textWidth ?? "medium") !== (stored.textWidth ?? "medium");
+    void onSettings({ ...next, theme: stored.theme, themeSetAt: stored.themeSetAt, readerSetAt: shared ? Date.now() : stored.readerSetAt });
   }
 
   async function onAdd(event: FormEvent) {
@@ -1420,12 +1612,12 @@ export default function App() {
       }
       const raw = JSON.parse(imported.content) as unknown;
       const backup = parseBackup(raw);
+      const { CATALOG } = await loadContent();
       const next = await importBackup(backup, CATALOG, storageCap);
       setTexts(next.texts.sort((a, b) => a.createdAt - b.createdAt || a.title.localeCompare(b.title)));
       setWords(new Map(next.words.map((w) => [w.hanzi, w])));
       setSessions(next.sessions);
-      // A backup restored on this device sets this device's font size.
-      if (backup.settings) writeDeviceFontSize(next.settings.fontSize);
+      // Font size is per device: a backup (maybe made on another device) never changes it here.
       setSettings(withDeviceFontSize(next.settings));
       scheduleCloudPush();
     } catch (err) {
@@ -1697,10 +1889,16 @@ export default function App() {
         </p>
       ) : null}
 
-      {!ready && !bootError ? (
-        <div className="splash">
-          <span className="seal">读</span>
-          <p>Opening the shelves…</p>
+      {!ready && !bootError ? (view.name === "reader" || view.name === "share" ? <ReaderSkeleton /> : <HomeSkeleton />) : null}
+
+      {pendingKnown ? (
+        <div className="undo-toast known-toast" role="status" aria-live="polite">
+          <span className="undo-text">
+            Marked {pendingKnown.keys.length} untapped {pendingKnown.keys.length === 1 ? "word" : "words"} in “{pendingKnown.title}” as Okay
+          </span>
+          <button type="button" className="undo-btn" onClick={undoUntappedKnown}>
+            Undo
+          </button>
         </div>
       ) : null}
 
@@ -1730,6 +1928,8 @@ export default function App() {
           onHideContinue={(ids, hidden) => void onHideContinue(ids, hidden)}
           onAddText={() => navigate({ name: "add" })}
           onRemoteSearch={lang === "zh" ? (q) => void onRemoteSearch(q) : undefined}
+          reviewDue={reviewDue}
+          onReview={() => navigate({ name: "review" })}
         />
       ) : null}
 
@@ -1793,7 +1993,18 @@ export default function App() {
         />
       ) : null}
 
-      {ready && (view.name === "reader" || view.name === "share") && current?.body.trim() ? (
+      {ready && (view.name === "reader" || view.name === "share") && current?.body.trim() && !readerReady ? (
+        glossaryError ? (
+          <div className="shell">
+            <p className="wiki-error">Couldn’t load the dictionary. Check the connection.</p>
+            <button className="primary" type="button" onClick={startGlossary}>Try again</button>
+          </div>
+        ) : (
+          <ReaderSkeleton />
+        )
+      ) : null}
+
+      {ready && (view.name === "reader" || view.name === "share") && current?.body.trim() && readerReady ? (
         <Reader
           key={current.id}
           text={current}
@@ -1862,6 +2073,7 @@ export default function App() {
       ) : null}
 
       {ready && view.name === "stats" ? (
+        <Suspense fallback={<HomeSkeleton />}>
         <Stats
           lang={lang}
           words={languageWords}
@@ -1874,6 +2086,7 @@ export default function App() {
           onScore={(id) => void onScoreCard(id)}
           onMarkRead={(id, readFlag) => void onMarkRead(id, readFlag)}
         />
+        </Suspense>
       ) : null}
     </div>
   );

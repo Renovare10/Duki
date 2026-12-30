@@ -1,4 +1,5 @@
-import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import type {
   Bookmark,
   Gloss,
@@ -19,8 +20,8 @@ import { tokensInRange } from "../lib/speech";
 import { throttle } from "../lib/throttle";
 import { wordTint, type WordTint } from "../lib/tint";
 import { VoicePlayer } from "./VoicePlayer";
-import { useScrollHide } from "./useScrollHide";
-import { SCROLL_HIDE_MEDIA } from "../lib/scroll-hide";
+import { maxFontSizeFor, PHONE_MEDIA } from "../lib/device-font-size";
+import { placePopover, type PopoverPlacement } from "../lib/popover";
 
 type Props = {
   text: LibraryText;
@@ -230,19 +231,57 @@ export function Reader({
     };
   }, [text.id]);
 
-  // Mobile/touch: scrolling down pushes the word sheet off 1:1 with the page;
-  // once fully off it stays hidden until a word is tapped. Called after the
-  // bookmark-restore effect so the restore scroll isn't counted as reading.
-  const sheetRef = useRef<HTMLDivElement>(null);
-  const sheet = useScrollHide({ media: SCROLL_HIDE_MEDIA, resetKey: text.id, sheetRef });
-  const revealSheet = sheet.reveal;
-  const selectWord = useCallback(
-    (sel: Sel) => {
-      setSelected(sel);
-      revealSheet();
-    },
-    [revealSheet],
-  );
+  // Word help sits next to the tapped word (Chad, Dec 29 2026), not in a bottom sheet: a card
+  // anchored below the word, flipped above when there is no room, and shifted to stay on screen.
+  const popRef = useRef<HTMLDivElement>(null);
+  const [popPos, setPopPos] = useState<PopoverPlacement | null>(null);
+  const selectWord = useCallback((sel: Sel) => setSelected(sel), []);
+  const isPhone = typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia(PHONE_MEDIA).matches;
+  const maxSize = maxFontSizeFor(isPhone);
+  const fontSize = Math.min(settings.fontSize, maxSize);
+  const [toolsOpen, setToolsOpen] = useState(false);
+
+  useLayoutEffect(() => {
+    if (!selected) {
+      setPopPos(null);
+      return;
+    }
+    const sel = selected;
+    function place() {
+      const word = document.querySelector<HTMLElement>(`.reader-page [data-sel="${sel.zone}-${sel.index}"]`);
+      const pop = popRef.current;
+      if (!word || !pop) return;
+      const vv = window.visualViewport;
+      const chrome = document.querySelector(".reader-chrome")?.getBoundingClientRect();
+      setPopPos(placePopover({
+        anchor: word.getBoundingClientRect(),
+        size: { width: pop.offsetWidth, height: pop.offsetHeight },
+        viewport: { width: vv?.width ?? window.innerWidth, height: vv?.height ?? window.innerHeight },
+        topInset: chrome && chrome.bottom > 0 ? chrome.bottom : 0,
+        scroll: { x: window.scrollX, y: window.scrollY },
+      }));
+    }
+    place();
+    window.addEventListener("resize", place);
+    window.visualViewport?.addEventListener("resize", place);
+    return () => {
+      window.removeEventListener("resize", place);
+      window.visualViewport?.removeEventListener("resize", place);
+    };
+  }, [selected, selectedGloss?.english, selectedGloss?.pinyin, fontSize, saveError]);
+
+  // A tap anywhere but a word or the card closes the card.
+  useEffect(() => {
+    if (!selected) return;
+    function onDown(event: PointerEvent) {
+      const node = event.target;
+      if (!(node instanceof Element)) return;
+      if (node.closest(".word-pop") || node.closest(".word")) return;
+      setSelected(null);
+    }
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, [selected]);
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
@@ -291,7 +330,7 @@ export function Reader({
   ), [bodyView, words, selected, resumeIndex, selectWord, speakingTokens, lang]);
 
   return (
-    <div className={`reader-page highlights-${settings.highlightStyle ?? "color-coded"} width-${settings.textWidth ?? "medium"}`}>
+    <div className={`reader-page highlights-${settings.highlightStyle ?? "color-coded"} width-${settings.textWidth ?? "medium"}${toolsOpen ? " tools-open" : " tools-collapsed"}`}>
       <div className="reader-chrome">
         <header className="reader-head">
           <div>
@@ -327,13 +366,23 @@ export function Reader({
             {text.readAt ? <p className="read-line">Read</p> : null}
           </div>
           <div className="reader-tools">
+            {/* Phone: the reading settings fold behind "Aa" so the text gets the screen. */}
+            <button
+              type="button"
+              className="ghost aa-btn"
+              aria-expanded={toolsOpen}
+              aria-label="Reading settings"
+              onClick={() => setToolsOpen((v) => !v)}
+            >
+              Aa
+            </button>
             <label className="font-size">
               <span>Size</span>
               <input
                 type="range"
                 min={18}
-                max={96}
-                value={settings.fontSize}
+                max={maxSize}
+                value={fontSize}
                 onChange={(e) =>
                   onSettings({ ...settings, fontSize: Number(e.target.value) })
                 }
@@ -416,7 +465,7 @@ export function Reader({
           </span>
           <span>Okay is plain text</span></>}
         </div>
-        {lang === "zh" ? <VoicePlayer body={spoken} lang={lang} onSpeaking={setSpeaking} /> : null}
+        {lang === "zh" ? <div className="reader-voice"><VoicePlayer body={spoken} lang={lang} onSpeaking={setSpeaking} /></div> : null}
       </div>
 
       <article
@@ -425,67 +474,79 @@ export function Reader({
         onMouseLeave={() => setHover(null)}
         style={{
           fontFamily,
-          fontSize: `${settings.fontSize}px`,
+          fontSize: `${fontSize}px`,
         }}
       >
         {bodyContent}
       </article>
-      {footer ? <div className="reader-footer">{footer(() => Date.now() - openedAt.current)}</div> : null}
+      {footer ? (
+        <div className="reader-footer">{footer(() => Date.now() - openedAt.current)}</div>
+      ) : (
+        <div className="reader-end">
+          <button type="button" className="primary done-btn" onClick={() => onDone(Date.now() - openedAt.current)}>
+            I’m done
+          </button>
+        </div>
+      )}
 
-      <div
-        ref={sheetRef}
-        className={`dock${sheet.hidden ? " dock-hidden" : ""}`}
-        role="region"
-        aria-label="Word status"
-        aria-hidden={sheet.hidden || undefined}
-        inert={sheet.hidden}
-      >
-        {selectedToken?.isWord && selectedGloss && selectedTint ? (
-          <>
-            <div className="dock-word">{selectedSurface}</div>
-            {saveError ? <p className="dock-save-error" role="alert">{saveError}</p> : null}
-            <div className="status-btns">
-              <StatusButton
-                label="Don’t know"
-                shortcut="1"
-                status="unknown"
-                active={selectedTint === "unknown"}
-                pop={pulse?.status === "unknown" ? pulse.n : null}
-                onClick={() => mark("unknown")}
-              />
-              <StatusButton
-                label="Barely"
-                shortcut="2"
-                status="shaky"
-                active={selectedTint === "shaky"}
-                pop={pulse?.status === "shaky" ? pulse.n : null}
-                onClick={() => mark("shaky")}
-              />
-              <StatusButton
-                label="Okay"
-                shortcut="3"
-                status="known"
-                active={selectedTint === "known"}
-                pop={pulse?.status === "known" ? pulse.n : null}
-                onClick={() => mark("known")}
-              />
-            </div>
-            {lang === "zh" ? <div className="dock-pinyin">{selectedGloss.pinyin}</div> : null}
-            <div className="dock-en">{selectedGloss.english}</div>
-            <div className="dock-counts">
-              Don’t know {selectedWord?.dontKnowCount ?? 0}
-              <span aria-hidden="true"> · </span>
-              Barely {selectedWord?.barelyCount ?? 0}
-              <span aria-hidden="true"> · </span>
-              Okay {selectedWord?.okayCount ?? 0}
-            </div>
-          </>
-        ) : (
-          <div className="dock-hint">
-            {lang === "en" ? "Tap a word for its Chinese meaning, then mark how well you know it." : "Tap a word. Hover for pinyin and English."} Status never changes unless you press a button.
-          </div>
-        )}
-      </div>
+      {selectedToken?.isWord && selectedGloss && selectedTint
+        ? createPortal(
+            <div
+              ref={popRef}
+              className={`dock word-pop${popPos?.above ? " above" : ""}`}
+              role="dialog"
+              aria-label="Word status"
+              lang={lang === "en" ? "en-US" : undefined}
+              style={{
+                top: popPos?.top ?? 0,
+                left: popPos?.left ?? 0,
+                visibility: popPos ? "visible" : "hidden",
+                ["--arrow-x" as string]: `${popPos?.arrowX ?? 20}px`,
+              }}
+            >
+              <div className="pop-head">
+                <div className="dock-word" lang={lang === "en" ? "en-US" : "zh-CN"}>{selectedSurface}</div>
+                {lang === "zh" ? <div className="dock-pinyin">{selectedGloss.pinyin}</div> : null}
+              </div>
+              <div className="dock-en">{selectedGloss.english}</div>
+              {saveError ? <p className="dock-save-error" role="alert">{saveError}</p> : null}
+              <div className="status-btns">
+                <StatusButton
+                  label="Don’t know"
+                  shortcut="1"
+                  status="unknown"
+                  active={selectedTint === "unknown"}
+                  pop={pulse?.status === "unknown" ? pulse.n : null}
+                  onClick={() => mark("unknown")}
+                />
+                <StatusButton
+                  label="Barely"
+                  shortcut="2"
+                  status="shaky"
+                  active={selectedTint === "shaky"}
+                  pop={pulse?.status === "shaky" ? pulse.n : null}
+                  onClick={() => mark("shaky")}
+                />
+                <StatusButton
+                  label="Okay"
+                  shortcut="3"
+                  status="known"
+                  active={selectedTint === "known"}
+                  pop={pulse?.status === "known" ? pulse.n : null}
+                  onClick={() => mark("known")}
+                />
+              </div>
+              <div className="dock-counts">
+                Don’t know {selectedWord?.dontKnowCount ?? 0}
+                <span aria-hidden="true"> · </span>
+                Barely {selectedWord?.barelyCount ?? 0}
+                <span aria-hidden="true"> · </span>
+                Okay {selectedWord?.okayCount ?? 0}
+              </div>
+            </div>,
+            document.body,
+          )
+        : null}
 
       {hover &&
       !(selected && selected.zone === hover.zone && selected.index === hover.token.index) ? (
@@ -585,6 +646,7 @@ const WordToken = memo(function WordToken({
   return (
     <span
       data-index={zone === "body" ? token.index : undefined}
+      data-sel={`${zone}-${token.index}`}
       className={`word ${status}${selected ? " selected" : ""}${resume ? " resume" : ""}${marked ? " speaking" : ""}`}
       onClick={() => {
         onSelect({ zone, index: token.index });

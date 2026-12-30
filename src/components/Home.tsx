@@ -59,6 +59,9 @@ type Props = {
   onRemoteSearch?: (query: string) => void;
   wikiErrors?: Record<string, string>;
   wikiLoading?: string | null;
+  /** Words due for review now (phone: shown first, with Continue reading). */
+  reviewDue?: number;
+  onReview?: () => void;
 };
 
 const FITS: { id: LevelFilter; label: string }[] = [
@@ -130,7 +133,11 @@ export function Home({
   onRemoteSearch,
   wikiErrors,
   wikiLoading,
+  reviewDue = 0,
+  onReview,
 }: Props) {
+  /** Phone: topics and filters fold behind a Filters chip so daily reading starts at the top. */
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [undo, setUndo] = useState<{ title: string; ids: string[] } | null>(null);
   useEffect(() => {
     if (!undo) return;
@@ -321,7 +328,22 @@ export function Home({
   );
 
   return (
-    <div className="home" lang={lang === "en" ? "en" : undefined}>
+    <div className={`home${filtersOpen ? " filters-open" : ""}`} lang={lang === "en" ? "en" : undefined}>
+      <div className="home-today">
+        {reviewDue > 0 && onReview ? (
+          <button type="button" className="chip on today-review" onClick={onReview}>
+            Review · {reviewDue} due
+          </button>
+        ) : null}
+        <button
+          type="button"
+          className={`chip filters-chip${active ? " on" : ""}`}
+          aria-expanded={filtersOpen}
+          onClick={() => setFiltersOpen((v) => !v)}
+        >
+          {filtersOpen ? "Hide filters" : active ? "Filters · on" : "Filters"}
+        </button>
+      </div>
       <div className="home-hero-copy">
         <h1>{lang === "en" ? "Read English at your level." : "Read real Chinese at your level."}</h1>
         <p>Every card shows its level, length, and how much of it you already know.</p>
